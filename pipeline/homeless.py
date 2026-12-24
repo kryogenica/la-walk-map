@@ -1,7 +1,7 @@
 """Street homelessness on a 100 m grid, from two public sources.   python3 homeless.py RAW_DIR OUT_DIR
 
 Count: people, tents or makeshift shelters, and lived-in vehicles seen on the January 2026 homeless count, by census tract (LAHSA, republished by the
-Economic Roundtable). Reports: days in the last 90 with at least one MyLA311 encampment report nearby, and the same weeks two years earlier.
+Economic Roundtable). Reports: days in the last 90 with at least one MyLA311 encampment report nearby, and the same weeks a year earlier.
 Everything is within a quarter mile of the square. Needs graph.py's output. Reports are downloaded afresh on every run, so rerun it to bring them up to date.
 """
 import csv, datetime as dt, io, json, os, sys, urllib.parse, urllib.request, zipfile
@@ -12,7 +12,8 @@ from graph import UNIT, to_xy
 COUNT_YEAR = 2026
 COUNT = "https://economicrt.org/wp-content/uploads/2026/12/2026-Street-Count-by-Census-Tract.xlsx"
 TRACTS = "https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_06_tract_500k.zip"
-REPORTS = {2024: ("b7dx-7gc3", "requesttype", "latitude", "longitude"), 2026: ("2cy6-i7zn", "type", "geolocation__latitude__s", "geolocation__longitude__s")}  # 2025 has no usable locations
+OLD, NEW = ("requesttype", "latitude", "longitude"), ("type", "geolocation__latitude__s", "geolocation__longitude__s")
+REPORTS = {2025: [("h73f-gn57", *OLD), ("73a2-6ar5", *NEW)], 2026: [("2cy6-i7zn", *NEW)]}   # the city changed systems in March 2025; later years are looked up by name
 CELL, NEAR, DAYS = 100, 402, 90
 
 def fetch(url, path=None):
@@ -21,13 +22,26 @@ def fetch(url, path=None):
     if path: open(path, "wb").write(b)
     return b
 
+def dataset(y):
+    if y not in REPORTS:
+        name = f"MyLA311 Cases {y}"; found = json.loads(fetch("https://data.lacity.org/api/catalog/v1?" + urllib.parse.urlencode({"names": name, "domains": "data.lacity.org"})))["results"]
+        REPORTS[y] = [(r["resource"]["id"], *NEW) for r in found if r["resource"]["name"] == name]
+    return REPORTS[y]
+
+def newest(today):                                       # the last full day the city has published
+    for y in (today.year, today.year - 1):
+        if not dataset(y): continue
+        d, kind, *_ = dataset(y)[-1]; v = json.loads(fetch(f"https://data.lacity.org/resource/{d}.json?" + urllib.parse.urlencode({"$select": "max(createddate) as d", "$where": f"{kind}='Homeless Encampment' and createddate<'{today}'"})))
+        if v and v[0].get("d"): return dt.date.fromisoformat(v[0]["d"][:10])
+    raise SystemExit("No encampment reports found: the city may have renamed the dataset or its columns")
+
 def reports(first, last):
     out = []
     for y in range(first.year, last.year + 1):
-        if y not in REPORTS: raise SystemExit(f"Add the {y} MyLA311 dataset to REPORTS")
-        d, kind, la, lo = REPORTS[y]
-        q = {"$select": f"createddate,{la} as la,{lo} as lo", "$where": f"{kind}='Homeless Encampment' and createddate>='{first}' and createddate<'{last + dt.timedelta(1)}' and {la} is not null", "$limit": 500000}
-        out += [(dt.date.fromisoformat(r["createddate"][:10]), float(r["lo"]), float(r["la"])) for r in csv.DictReader(io.StringIO(fetch(f"https://data.lacity.org/resource/{d}.csv?" + urllib.parse.urlencode(q)).decode()))]
+        if not dataset(y): raise SystemExit(f"No MyLA311 dataset found for {y}")
+        for d, kind, la, lo in dataset(y):
+            q = {"$select": f"createddate,{la} as la,{lo} as lo", "$where": f"{kind}='Homeless Encampment' and createddate>='{first}' and createddate<'{last + dt.timedelta(1)}' and {la} is not null", "$limit": 500000}
+            out += [(dt.date.fromisoformat(r["createddate"][:10]), float(r["lo"]), float(r["la"])) for r in csv.DictReader(io.StringIO(fetch(f"https://data.lacity.org/resource/{d}.csv?" + urllib.parse.urlencode(q)).decode()))]
     return out
 
 def main(raw, out):
@@ -58,9 +72,10 @@ def main(raw, out):
     cover = (flag(seen) * 1 + flag(la) * 2 + (np.bincount(cell, minlength=nx * ny) > 0).reshape(ny, nx) * 4).astype(np.uint8)   # 1 counted, 2 City of LA, 4 has streets
 
     # the reports: distinct days, so one person reporting the same spot a hundred times counts once
-    last = dt.datetime.now(dt.timezone(dt.timedelta(hours=-8))).date() - dt.timedelta(1); then = last.replace(year=last.year - 2); days = []
+    last = newest(dt.datetime.now(dt.timezone(dt.timedelta(hours=-8))).date()); span = dt.timedelta(DAYS - 1); days = []
+    then = last.replace(year=last.year - 1, day=min(last.day, 28) if last.month == 2 else last.day)
     for end in (last, then):
-        first = end - dt.timedelta(DAYS - 1); R = reports(first, end); p = to_xy(np.array([r[1:] for r in R])); grid = np.zeros((DAYS, ny, nx), bool); on = np.array([(r[0] - first).days for r in R]); c = (p // CELL).astype(int)
+        first = end - span; R = reports(first, end); assert len(R) > 5000, f"only {len(R)} reports from {first} to {end}: leave the old data in place"; p = to_xy(np.array([r[1:] for r in R])); grid = np.zeros((DAYS, ny, nx), bool); on = np.array([(r[0] - first).days for r in R]); c = (p // CELL).astype(int)
         for di in range(-r - 1, r + 2):
             for dj in range(-r - 1, r + 2):            # every square whose middle is within a quarter mile of the report
                 i, j = c[:, 0] + di, c[:, 1] + dj; ok = (i >= 0) & (j >= 0) & (i < nx) & (j < ny) & (np.hypot((i + .5) * CELL - p[:, 0], (j + .5) * CELL - p[:, 1]) <= NEAR); grid[on[ok], j[ok], i[ok]] = True
@@ -74,4 +89,4 @@ if __name__ == "__main__":
     c, d, cover = main(*sys.argv[1:3]); t = sum(x.astype(int) for x in c)
     for name, x, m in (("count", t, cover & 1 > 0), ("days", d[0], cover & 2 > 0)): print(name, "percentiles 50 75 90 95 98 99.5", np.percentile(x[m], [50, 75, 90, 95, 98, 99.5]).round())
     for n, la, lo in (("Hollywood/Highland", 34.1017, -118.3387), ("Skid Row", 34.0437, -118.2447), ("Venice", 33.9870, -118.4730), ("MacArthur Park", 34.0577, -118.2775), ("Culver City", 34.0211, -118.3965), ("Beverly Hills", 34.0670, -118.4000), ("Pasadena", 34.1478, -118.1445), ("Park La Brea", 34.0660, -118.3530)):
-        i, j = (to_xy(np.array([[lo, la]]))[0] // CELL).astype(int); print(f"{n:20s} people {c[0][j, i]}, shelters {c[1][j, i]}, vehicles {c[2][j, i]} | report days {d[0][j, i]}, two years earlier {d[1][j, i]} | cover {cover[j, i]}")
+        i, j = (to_xy(np.array([[lo, la]]))[0] // CELL).astype(int); print(f"{n:20s} people {c[0][j, i]}, shelters {c[1][j, i]}, vehicles {c[2][j, i]} | report days {d[0][j, i]}, a year earlier {d[1][j, i]} | cover {cover[j, i]}")

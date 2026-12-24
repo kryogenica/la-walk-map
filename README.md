@@ -27,9 +27,9 @@ node verify.js ../web/data ../sample.json && python3 verify.py ../raw ../web/dat
 **Street homelessness** is a layer for information; it never changes the score. `pipeline/homeless.py` combines two sources, both as totals within a quarter mile of each 100 m square:
 
 - *Counted*: people, tents or makeshift shelters, and vehicles that looked lived in, from the January 2026 Greater Los Angeles Homeless Count by census tract (LAHSA, published by the [Economic Roundtable](https://economicrt.org/publication/los-angeles-county-homeless-count-data-library/)). Tract totals are spread along the tract's streets, so local numbers are estimates. People under 25 living outside on their own, Long Beach, Glendale and Pasadena are not in it, and [RAND](https://www.rand.org/pubs/research_reports/RRA4438-1.html) found the official count misses people, most of all in Skid Row.
-- *Reported*: how many of the last 90 days had an encampment request in [MyLA311](https://data.lacity.org/City-Infrastructure-Service-Requests/MyLA311-Cases-2026/2cy6-i7zn/about_data) (City of LA only), against the same weeks two years earlier. It shows where people complain, not how many live there. Most 2025 records have no location, and the 311 system changed in between.
+- *Reported*: how many of the last 90 days had an encampment request in [MyLA311](https://data.lacity.org/City-Infrastructure-Service-Requests/MyLA311-Cases-2026/2cy6-i7zn/about_data) (City of LA only), against the same weeks a year earlier. It shows where people complain, not how many live there.
 
-The city updates its 311 data daily: rerun `homeless.py` alone to refresh it. Each year needs its dataset id in `REPORTS`, and its count file in `COUNT`.
+The city updates its 311 data daily: rerun `homeless.py` alone to refresh it. New years are found by name (`MyLA311 Cases 2027`); a new homeless count needs its file in `COUNT` and its year in `COUNT_YEAR`.
 
 **Colours** are the `RAMPS` list at the top of the map section in `web/app.js`: five stops each for light and dark. New entries appear in the legend's menu; the first is the default.
 
