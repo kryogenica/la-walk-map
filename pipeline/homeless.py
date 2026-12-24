@@ -1,0 +1,77 @@
+"""Street homelessness on a 100 m grid, from two public sources.   python3 homeless.py RAW_DIR OUT_DIR
+
+Count: people, tents or makeshift shelters, and lived-in vehicles seen on the January 2026 homeless count, by census tract (LAHSA, republished by the
+Economic Roundtable). Reports: days in the last 90 with at least one MyLA311 encampment report nearby, and the same weeks two years earlier.
+Everything is within a quarter mile of the square. Needs graph.py's output. Reports are downloaded afresh on every run, so rerun it to bring them up to date.
+"""
+import csv, datetime as dt, io, json, os, sys, urllib.parse, urllib.request, zipfile
+from collections import defaultdict
+import numpy as np, openpyxl, shapefile, shapely
+from graph import UNIT, to_xy
+
+COUNT_YEAR = 2026
+COUNT = "https://economicrt.org/wp-content/uploads/2026/12/2026-Street-Count-by-Census-Tract.xlsx"
+TRACTS = "https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_06_tract_500k.zip"
+REPORTS = {2024: ("b7dx-7gc3", "requesttype", "latitude", "longitude"), 2026: ("2cy6-i7zn", "type", "geolocation__latitude__s", "geolocation__longitude__s")}  # 2025 has no usable locations
+CELL, NEAR, DAYS = 100, 402, 90
+
+def fetch(url, path=None):
+    if path and os.path.exists(path): return open(path, "rb").read()
+    b = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=120).read()
+    if path: open(path, "wb").write(b)
+    return b
+
+def reports(first, last):
+    out = []
+    for y in range(first.year, last.year + 1):
+        if y not in REPORTS: raise SystemExit(f"Add the {y} MyLA311 dataset to REPORTS")
+        d, kind, la, lo = REPORTS[y]
+        q = {"$select": f"createddate,{la} as la,{lo} as lo", "$where": f"{kind}='Homeless Encampment' and createddate>='{first}' and createddate<'{last + dt.timedelta(1)}' and {la} is not null", "$limit": 500000}
+        out += [(dt.date.fromisoformat(r["createddate"][:10]), float(r["lo"]), float(r["la"])) for r in csv.DictReader(io.StringIO(fetch(f"https://data.lacity.org/resource/{d}.csv?" + urllib.parse.urlencode(q)).decode()))]
+    return out
+
+def main(raw, out):
+    os.makedirs(f"{raw}/homeless", exist_ok=True); meta = json.load(open(f"{out}/graph.json")); buf = open(f"{out}/graph.bin", "rb").read()
+    s = meta["sections"]["nodes"]; nodes = np.frombuffer(buf, s[0], s[2], s[1]).reshape(-1, 2) * UNIT
+    nx, ny = int(np.ceil(meta["width"] / CELL)), int(np.ceil(meta["height"] / CELL)); cell = np.minimum(nodes // CELL, [nx - 1, ny - 1]).astype(int); cell = cell[:, 1] * nx + cell[:, 0]
+    r = int(np.ceil(NEAR / CELL)); near = [(i, j) for i in range(-r, r + 1) for j in range(-r, r + 1) if np.hypot(i, j) * CELL <= NEAR]
+    def around(a):                                     # add up everything within a quarter mile
+        t = np.zeros_like(a)
+        for i, j in near: t[max(0, j):ny + min(0, j), max(0, i):nx + min(0, i)] += a[max(0, -j):ny - max(0, j), max(0, -i):nx - max(0, i)]
+        return t
+
+    # the count: tract totals spread over the tract's walkable streets
+    rows = openpyxl.load_workbook(io.BytesIO(fetch(COUNT, f"{raw}/homeless/count.xlsx")), read_only=True)["Counts"].iter_rows(values_only=True); h = next(rows)
+    tot, city = defaultdict(lambda: np.zeros(3)), defaultdict(bool); n = lambda r, *k: sum(r[x] or 0 for x in k)
+    for v in rows:
+        q = dict(zip(h, v))
+        if not q["Tract_Split"]: continue
+        t = str(q["Tract_Split"])[:6]; city[t] |= q["LACity"] == 1
+        tot[t] += [n(q, "totStreetSingAdult", "totStreetFamMem"), n(q, "totTents", "totEncamp"), n(q, "totCars", "totVans", "totCampers")]
+    z = zipfile.ZipFile(io.BytesIO(fetch(TRACTS, f"{raw}/homeless/tracts.zip"))); f = {e: io.BytesIO(z.read(next(x for x in z.namelist() if x.endswith(e)))) for e in (".shp", ".shx", ".dbf")}
+    tr = {x.record["TRACTCE"]: shapely.transform(shapely.make_valid(shapely.geometry.shape(x.shape.__geo_interface__)), to_xy) for x in shapefile.Reader(shp=f[".shp"], shx=f[".shx"], dbf=f[".dbf"]).shapeRecords() if x.record["COUNTYFP"] == "037"}
+    ids = list(tr); a, b = shapely.STRtree([tr[i] for i in ids]).query(shapely.points(nodes), predicate="within"); per = np.bincount(b, minlength=len(ids))
+    print("tracts counted", len(tot), "| without a boundary", sorted(set(tot) - set(tr))[:10], "| without streets", sum(per[k] == 0 and tot[i].sum() > 0 for k, i in enumerate(ids) if i in tot))
+    share = np.array([tot[i] / max(1, per[k]) if i in tot else np.zeros(3) for k, i in enumerate(ids)]); seen = np.array([i in tot for i in ids]); la = np.array([city[i] if i in tot else False for i in ids])
+    count = [np.round(around(np.bincount(cell[a], share[b, k], nx * ny).reshape(ny, nx))).astype(np.uint16) for k in range(3)]
+    flag = lambda m: (np.bincount(cell[a], m[b], nx * ny) * 2 >= np.maximum(1, np.bincount(cell[a], minlength=nx * ny))).reshape(ny, nx)
+    cover = (flag(seen) * 1 + flag(la) * 2 + (np.bincount(cell, minlength=nx * ny) > 0).reshape(ny, nx) * 4).astype(np.uint8)   # 1 counted, 2 City of LA, 4 has streets
+
+    # the reports: distinct days, so one person reporting the same spot a hundred times counts once
+    last = dt.datetime.now(dt.timezone(dt.timedelta(hours=-8))).date() - dt.timedelta(1); then = last.replace(year=last.year - 2); days = []
+    for end in (last, then):
+        first = end - dt.timedelta(DAYS - 1); R = reports(first, end); p = to_xy(np.array([r[1:] for r in R])); grid = np.zeros((DAYS, ny, nx), bool); on = np.array([(r[0] - first).days for r in R]); c = (p // CELL).astype(int)
+        for di in range(-r - 1, r + 2):
+            for dj in range(-r - 1, r + 2):            # every square whose middle is within a quarter mile of the report
+                i, j = c[:, 0] + di, c[:, 1] + dj; ok = (i >= 0) & (j >= 0) & (i < nx) & (j < ny) & (np.hypot((i + .5) * CELL - p[:, 0], (j + .5) * CELL - p[:, 1]) <= NEAR); grid[on[ok], j[ok], i[ok]] = True
+        days.append(grid.sum(0).astype(np.uint8)); print(first, "to", end, len(R), "reports")
+    with open(f"{out}/homeless.bin", "wb") as o:
+        for x in (*count, *days, cover): o.write(x.tobytes())
+    json.dump({"cell": CELL, "nx": nx, "ny": ny, "days": DAYS, "count": f"January {COUNT_YEAR}", "to": str(last), "before": str(then)}, open(f"{out}/homeless.json", "w"))
+    return count, days, cover
+
+if __name__ == "__main__":
+    c, d, cover = main(*sys.argv[1:3]); t = sum(x.astype(int) for x in c)
+    for name, x, m in (("count", t, cover & 1 > 0), ("days", d[0], cover & 2 > 0)): print(name, "percentiles 50 75 90 95 98 99.5", np.percentile(x[m], [50, 75, 90, 95, 98, 99.5]).round())
+    for n, la, lo in (("Hollywood/Highland", 34.1017, -118.3387), ("Skid Row", 34.0437, -118.2447), ("Venice", 33.9870, -118.4730), ("MacArthur Park", 34.0577, -118.2775), ("Culver City", 34.0211, -118.3965), ("Beverly Hills", 34.0670, -118.4000), ("Pasadena", 34.1478, -118.1445), ("Park La Brea", 34.0660, -118.3530)):
+        i, j = (to_xy(np.array([[lo, la]]))[0] // CELL).astype(int); print(f"{n:20s} people {c[0][j, i]}, shelters {c[1][j, i]}, vehicles {c[2][j, i]} | report days {d[0][j, i]}, two years earlier {d[1][j, i]} | cover {cover[j, i]}")
