@@ -2,6 +2,8 @@
 
 Scores every grid square of Los Angeles by real walking time to the places you care about.
 
+**Open it:** https://kryogenica.github.io/la-walk-map/ (GitHub Pages, from the root of `main`; the root page forwards to `web/`). Settings and saved spots stay in your browser.
+
 - `web/` is the app: `engine.js` (routing, runs in a Web Worker), `app.js` (map, scoring, editing), `data/` (streets, starter lists, place directory). Serve the folder with any static server, e.g. `python3 -m http.server`.
 - `pipeline/` rebuilds `web/data` from Overture Maps, LA Metro GTFS, the California Protected Areas Database (CPAD, www.calands.org, December 2025) and CAL FIRE's land ownership layer (CC BY 4.0), with street homelessness from LAHSA and MyLA311:
 
@@ -27,7 +29,7 @@ node verify.js ../web/data ../sample.json && python3 verify.py ../raw ../web/dat
 **Street homelessness** is drawn as gray and black dots and takes points off the score: the user's weight (0 to 100, default 100) times how much is near.
 
 - *Near* means within the user's distance (10 m to ¼ mile, default 200 m). A sighting counts 1 beside you and fades in a straight line to 0 at that distance. Sightings within reach of the same spot add up.
-- The sum is divided by the average of the worst 25 squares on the map at that distance, which are in Skid Row, so the result runs from 0 to 1. Grid squares use their average, a clicked spot its exact position.
+- The sum is divided by the average of the worst 25 squares on the map at that distance, which are in Skid Row, so the result runs from 0 to 1. `curve` in `web/app.js` then bends it: a few sightings take little of the weight, many take nearly all (at 200 m: Hollywood and Highland 7%, MacArthur Park 90%, Skid Row 100%). Grid squares use their average, a clicked spot its exact position.
 - A place reported to 311 counts `sqrt(days) / 2`: half a counted person for one day of reports, three times that for nine days.
 - Unticking it leaves the score alone. Places without data lose nothing, so Long Beach, Glendale and Pasadena look better than they may be, and cities outside LA have the count but no reports.
 

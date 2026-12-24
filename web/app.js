@@ -269,7 +269,7 @@ function render() {
 }
 /* ---------- street homelessness: dots on the map, and points off the score ---------- */
 let home = null, haze = document.createElement("canvas"), fieldT;
-const SAMPLES = [["Skid Row", 34.0437, -118.2447], ["Venice boardwalk", 33.9870, -118.4730], ["Hollywood and Highland", 34.1017, -118.3387]], GRAY = "#6b6b6b", BLACK = "#0c0c0c";
+const SAMPLES = [["Skid Row", 34.0437, -118.2447], ["MacArthur Park", 34.0577, -118.2775], ["Venice boardwalk", 33.9870, -118.4730], ["Hollywood and Highland", 34.1017, -118.3387]], GRAY = "#6b6b6b", BLACK = "#0c0c0c";
 const homeN = q => home.people[q] + home.tents[q] + home.vehicles[q];
 function readHome(m, buf) {                              // same order as homeless.py writes them
   const n = m.nx * m.ny; let o = 0; const take = (T, k) => { const a = new T(buf, o, k); o += a.byteLength; return a; }, w = k => take(Uint16Array, k), b = k => take(Uint8Array, k), U = meta.unit;
@@ -291,16 +291,19 @@ function field() {
   for (let t = 0; t < P; t++) { const d = Math.sqrt((t + .5) / P), a = t * 2.39996, x = far * d * Math.cos(a), y = far * d * Math.sin(a), w = (1 - d) * area; for (let i = 0; i < kg.length; i++) { const u = (said[2 * i] + x) / cell | 0, v = (said[2 * i + 1] + y) / cell | 0; if (u >= 0 && v >= 0 && u < nx && v < ny) f[v * nx + u] += w * kg[i]; } }
   home.full = Float32Array.from(f).sort().subarray(-25).reduce((s, v) => s + v, 0) / 25; home.far = far; home.count_ = count; home.f = f; return home;
 }
+/* How much of the weight a share of the worst takes: little for a few sightings, then climbing fast and levelling off.
+   Set so that at 200 m Hollywood and Highland (.066) gets 7%, MacArthur Park (.59) 90% and Skid Row (1) 100%. */
+const curve = s => { s = Math.min(1, s); return s * s / (s * s + .065) * 1.065; };
 function minusAt(x, y) {                                 // points off at an exact spot
   if (!home || !conf.home.minus) return 0; const { far, count_: c, full, nx, ny, cell, said, kg } = field(), u = x / cell - .5, v = y / cell - .5, i = Math.floor(u), j = Math.floor(v), g = u - i, h = v - j, at = (a, b) => a < 0 || b < 0 || a >= nx || b >= ny ? 0 : c[b * nx + a];
   let s = (at(i, j) * (1 - g) + at(i + 1, j) * g) * (1 - h) + (at(i, j + 1) * (1 - g) + at(i + 1, j + 1) * g) * h;
   for (let k = 0; k < kg.length; k++) { const d = Math.hypot(said[2 * k] - x, said[2 * k + 1] - y); if (d < far) s += (1 - d / far) * kg[k]; }
-  return conf.home.pts * Math.min(1, s / full);
+  return conf.home.pts * curve(s / full);
 }
 function minusGrid() {                                   // points off for every grid square: its average
-  const out = new Float32Array(grid.nx * grid.ny); if (!home || !conf.home.minus || !conf.home.pts) return out; const { f, full, nx, ny, cell } = field(), k = grid.size / cell, m = conf.home.pts / full / k / k;
-  for (let q = 0; q < f.length; q++) { const i = q % nx / k | 0, j = (q / nx | 0) / k | 0; if (i < grid.nx && j < grid.ny) out[j * grid.nx + i] += f[q] * m; }
-  for (let q = 0; q < out.length; q++) out[q] = Math.min(conf.home.pts, out[q]); return out;
+  const out = new Float32Array(grid.nx * grid.ny); if (!home || !conf.home.minus || !conf.home.pts) return out; const { f, full, nx, ny, cell } = field(), k = grid.size / cell, m = conf.home.pts / k / k;
+  for (let q = 0; q < f.length; q++) { const i = q % nx / k | 0, j = (q / nx | 0) / k | 0; if (i < grid.nx && j < grid.ny) out[j * grid.nx + i] += curve(f[q] / full) * m; }
+  return out;
 }
 const off = n => n < .05 ? "0" : "−" + (n < 9.95 ? n.toFixed(1).replace(".0", "") : Math.round(n)), farText = m => `${m} m (${m > 380 ? "¼ mile" : `${Math.round(m * 3.281 / 10) * 10} ft`})`;
 const noData = () => { const n = Math.round(7 * dpr), t = document.createElement("canvas"), x = t.getContext("2d"); t.width = t.height = n; x.strokeStyle = "#555"; x.globalAlpha = .55; x.lineWidth = .8 * dpr; x.beginPath(); for (const o of [-n, 0, n]) { x.moveTo(o - n, 2 * n); x.lineTo(o + 2 * n, -n); } x.stroke(); return t; };
@@ -334,7 +337,7 @@ function homeAt(lat, lon) {                              // [what was counted, w
 function drawHomeKey() {
   $("home2").hidden = !home; const { on: o, minus: m, pts, far, dots } = conf.home, on = !!(home && o); $("homk").hidden = !on; $("homeon").checked = o; $("homeby").value = dots; $("homeby").hidden = !on; $("homefar").value = far; $("homefarv").textContent = `Keep my distance: ${farText(far)}`;
   $("homeminus").checked = m; $("homepts").value = pts; $("homepts").disabled = !m; $("homeptsv").textContent = m ? `Weight: up to ${pts} points off` : "Weight: not in the score"; if (!home) return;
-  $("homeeg").textContent = m ? `${SAMPLES.map(([n, la, lo]) => `${n} ${off(minusAt(...toM(la, lo)))}`).join(", ")}. The weight is multiplied by how many sightings are within your distance and how close they are, compared with the worst blocks in LA.` : "";
+  $("homeeg").textContent = m ? `${SAMPLES.map(([n, la, lo]) => `${n} ${off(minusAt(...toM(la, lo)))}`).join(", ")}. The weight is multiplied by how many sightings are within your distance and how close they are, compared with the worst blocks in LA. A few sightings take little; many take nearly all of it.` : "";
   $("homenote").textContent = !on ? "Click any spot to read what was seen and reported near it." : [dots !== "reports" && `Gray: one dot for each person, tent or lived-in vehicle in the ${home.count} count. The count only gives the census tract, so dots are scattered along its streets.`, dots !== "count" && `Black: a place reported to the City of LA’s 311 line in the ${home.days} days to ${day(home.to)}, bigger when reported on more days.`].filter(Boolean).join(" ");
   if (on) $("homk").replaceChildren(...[dots !== "reports" && [GRAY, 7, `One seen, ${home.count}`], dots !== "count" && [BLACK, 9, `Reported, last ${home.days} days`]].filter(Boolean).map(([c, d, t]) => el("span", {}, el("i", { style: `background:${c};width:${d}px;height:${d}px` }), t)), el("span", {}, el("i", { className: "reach" }), `Within ${far} m, darker where they add up`), dots !== "reports" ? el("span", {}, el("i", { className: "none" }), "Not counted here") : "");
 }
