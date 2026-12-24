@@ -12,12 +12,21 @@ const STARTERS = [
   { id: "supermarkets", name: "Supermarkets", unit: "stores", good: 5, max: 20, k: 1 },
   { id: "shops", name: "Shops and restaurants", unit: "places", good: 4, max: 15, k: 20 },
   { id: "coffee", name: "Coffee shops", unit: "shops", good: 5, max: 15, k: 3 },
-  { id: "gyms", name: "LA Fitness", unit: "gyms", good: 10, max: 30, k: 1 },
+  { id: "gyms", name: "Gyms", unit: "gyms", good: 10, max: 30, k: 1, kinds: ["la-fitness"] },
   { id: "rail", name: "Metro rail entrances", unit: "entrances", good: 6, max: 20, k: 1 },
   { id: "bus", name: "Frequent bus stops", unit: "stops", good: 4, max: 12, k: 1 },
   { id: "parks", name: "Parks", unit: "ways in", good: 5, max: 20, k: 1 },
   { id: "hikes", name: "Trailheads", unit: "trailheads", good: 15, max: 45, k: 1 }];
-const FIELDS = ["name", "unit", "w", "good", "max", "k", "must", "on", "show", "base", "order", "added", "removed"];
+const FIELDS = ["name", "unit", "w", "good", "max", "k", "must", "on", "show", "base", "order", "added", "removed", "kinds"];
+/* Kinds a starter list is split into, to tick in the category's own tab; the ids are the first column of its CSV (pipeline/gyms.py). */
+const KINDS = { gyms: [
+  ["Budget", [["planet", "Planet Fitness"], ["crunch", "Crunch Fitness"], ["eos", "EōS Fitness"], ["fitness19", "Fitness 19"], ["chuze", "Chuze Fitness"], ["blink", "Blink Fitness"]]],
+  ["Mid-range", [["la-fitness", "LA Fitness"], ["24hour", "24 Hour Fitness"], ["ymca", "YMCA"], ["anytime", "Anytime Fitness"], ["golds", "Gold’s Gym"], ["ufc", "UFC Gym"], ["snap", "Snap Fitness"], ["powerhouse", "Powerhouse"], ["worldgym", "World Gym"], ["curves", "Curves"]]],
+  ["Premium", [["equinox", "Equinox"], ["johnreed", "John Reed"], ["clubstudio", "Club Studio"], ["bay", "Bay Club"]]],
+  ["Independent", [["independent", "Mom and pop gyms"], ["private", "Private and personal training"], ["studio", "Yoga, pilates and boxing studios"]]],
+  ["Class chains", [["orangetheory", "Orangetheory"], ["f45", "F45"], ["barrys", "Barry’s"], ["crossfit", "CrossFit"], ["clubpilates", "Club Pilates"], ["purebarre", "Pure Barre"], ["corepower", "CorePower Yoga"], ["solidcore", "[solidcore]"], ["cycling", "Cycling and rowing"], ["boxing", "Boxing"]]]] };
+const kindName = id => Object.values(KINDS).flat().flatMap(g => g[1]).find(k => k[0] === id)?.[1];
+const ticked = c => c.base && KINDS[c.id] ? c.kinds : [];
 /* Map symbols: a colour and an icon drawn in a 24-unit box. Your own categories take a colour from SPARE and show their first letter. */
 const MARKS = {
   supermarkets: ["#6a2fb0", "M4 5h2.5l2 10h9l2-7.5H7.5M10 19h.01M16.5 19h.01"],
@@ -39,7 +48,7 @@ let spot = null, colour = "all", editing = null, adding = false, focusLeg = null
 const files = {};                                       // starter places by category id
 const cat = id => cats.find(c => c.id === id);
 const key = p => p.name + "|" + p.lat + "|" + p.lon;
-const places = c => { const gone = new Set(c.removed); return [...(c.base && files[c.id] || []).filter(p => !gone.has(key(p))), ...c.added]; };
+const places = c => { const gone = new Set(c.removed); return [...(c.base && files[c.id] || []).filter(p => (!p.kind || c.kinds.includes(p.kind)) && !gone.has(key(p))), ...c.added]; };
 const tally = c => c.list ? c.list.reduce((s, p) => s + (p.count || 1), 0) : 0;
 const mins = dm => dm / 10 / (conf.speed * 1000 / 60);
 const points = (m, c) => m <= c.good ? 1 : m >= c.max ? 0 : (c.max - m) / (c.max - c.good);
@@ -81,6 +90,7 @@ const store = {
       let c = cat(id); if (d.deleted) { cats = cats.filter(x => x !== c); } else {
         if (!c) cats.push(c = { id, must: false, on: true, show: false, base: false, order: 99, added: [], removed: [], w: null, good: 5, max: 20, k: 1, unit: "places", name: id });
         for (const f of FIELDS) if (f in d) c[f] = d[f];
+        if (KINDS[id]) { if (id === "gyms" && !d.kinds && c.name === "LA Fitness") c.name = "Gyms"; c.kinds = Array.isArray(c.kinds) ? c.kinds.filter(kindName) : ["la-fitness"]; }   // saves from when the category was LA Fitness alone
         if (!("w" in d) && "weight" in d) c.w = d.weight === (OLD[id] ?? 5) ? null : d.weight / 6;
         c.w = c.w == null || !(c.w >= 0) ? null : +c.w;
         c.added = (c.added || []).map(p => ({ name: String(p.name), lat: +p.lat, lon: +p.lon })).filter(p => isFinite(p.lat) && isFinite(p.lon));
@@ -112,7 +122,7 @@ function toast(text, undo) {
 }
 
 /* ---------- scoring ---------- */
-const sig = c => JSON.stringify([c.base, c.added, c.removed, c.k, conf.size]);
+const sig = c => JSON.stringify([c.base, c.kinds, c.added, c.removed, c.k, conf.size]);
 async function refresh(list) {                          // re-measure the categories whose places changed
   for (const c of [...list].sort((a, b) => wt(b) - wt(a))) {
     const s = sig(c); c.sig = s; busy(1, "Walking to " + c.name + "…");
@@ -522,7 +532,7 @@ async function drawPins() {
   rows.sort((a, b) => (b[1]?.score ?? 0) - (a[1]?.score ?? 0));
   $("pins").replaceChildren(...(rows.length ? rows.map(([p, r]) => {
     const worst = r?.legs.filter(l => wt(l.c) > 0).sort((a, b) => (a.p - 1) * wt(a.c) - (b.p - 1) * wt(b.c))[0];
-    return el("div", { className: "pin" }, el("button", { onclick: () => { const [x, y] = toM(p.lat, p.lon); flyTo(x, y, .25); inspect(p.lat, p.lon); } }, p.name, el("small", { textContent: r?.out ? "Ruled out by a must-have" : r && r.less > (worst ? 100 * (1 - worst.p) * wt(worst.c) / r.W : 0) && r.less >= 1 ? `Held back most by homelessness (${off(r.less)})` : worst && worst.p < .95 ? `Held back most by ${worst.c.name.toLowerCase().replace("la fit", "LA Fit").replace("metro", "Metro")}` : "Strong on everything" })), el("strong", { textContent: r ? Math.round(r.score) : "–" }),
+    return el("div", { className: "pin" }, el("button", { onclick: () => { const [x, y] = toM(p.lat, p.lon); flyTo(x, y, .25); inspect(p.lat, p.lon); } }, p.name, el("small", { textContent: r?.out ? "Ruled out by a must-have" : r && r.less > (worst ? 100 * (1 - worst.p) * wt(worst.c) / r.W : 0) && r.less >= 1 ? `Held back most by homelessness (${off(r.less)})` : worst && worst.p < .95 ? `Held back most by ${worst.c.name.toLowerCase().replace("metro", "Metro")}` : "Strong on everything" })), el("strong", { textContent: r ? Math.round(r.score) : "–" }),
       el("button", { className: "text", textContent: "Remove", onclick: () => { pins = pins.filter(q => q !== p); store.put("spots/" + p.id, { deleted: true }); drawPins(); draw(); toast(`Removed ${p.name}.`, () => { pins.push(p); store.put("spots/" + p.id, { name: p.name, lat: p.lat, lon: p.lon }); drawPins(); draw(); }); } }));
   }) : [el("p", { className: "dim", textContent: "Click an address on the map and save it here to compare apartments side by side." })]));
 }
@@ -530,7 +540,8 @@ async function drawPins() {
 /* ---------- panel ---------- */
 function drawColour() { $("colour").replaceChildren(el("option", { value: "all", textContent: "Overall score" }), ...cats.map(c => el("option", { value: c.id, textContent: "Walk to " + c.name }))); if (!cat(colour)) colour = "all"; $("colour").value = colour; }
 $("colour").onchange = e => { colour = e.target.value; paint(); drawKey(); };
-const about = c => { const n = tally(c); return `${n.toLocaleString()} ${n === 1 ? c.unit.replace(/s$/, "") : c.unit}, ${c.k > 1 ? c.k + " " : ""}within ${c.good} to ${c.max} min${c.must ? ", must-have" : ""}`; };
+const which = c => { const k = ticked(c).map(kindName); return !k.length ? "" : k.length < 3 ? ` (${k.join(" and ")})` : ` (${k.length} kinds)`; };
+const about = c => { const n = tally(c); return KINDS[c.id] && !n && c.list ? "No gyms picked yet. Press Choose." : `${n.toLocaleString()} ${n === 1 ? c.unit.replace(/s$/, "") : c.unit}${which(c)}, ${c.k > 1 ? c.k + " " : ""}within ${c.good} to ${c.max} min${c.must ? ", must-have" : ""}`; };
 /* shares of the score */
 function shares() {                                     // percent of the score; for one that is off, what it would take if switched on
   const sum = cats.reduce((s, c) => s + (c.on ? wt(c) : 0), 0), out = new Map();
@@ -570,7 +581,7 @@ function drawCats() {
       el("input", { type: "checkbox", id: "on-" + c.id, checked: c.on, "aria-label": "Include " + c.name, onchange: e => { c.on = e.target.checked; store.cat(c); drawCats(); rescore(); if (spot) inspect(spot.lat, spot.lon, true); } }),
       el("button", { className: "nm", title: "Colour the map by this", onclick: () => { colour = colour === c.id ? "all" : c.id; $("colour").value = colour; paint(); drawKey(); } }, c.name, el("small", { textContent: c.list ? about(c) : "Loading…" })),
       eye(c),
-      el("button", { className: "text edit", textContent: "Edit", "aria-label": "Edit " + c.name, onclick: () => openEditor(c) }),
+      el("button", { className: "text edit", textContent: KINDS[c.id] ? "Choose" : "Edit", "aria-label": (KINDS[c.id] ? "Choose which count: " : "Edit ") + c.name, onclick: () => openEditor(c) }),
       el("div", { className: "w" }, el("input", { type: "range", id: "w-" + c.id, min: 0, max: 100, step: .5, "aria-label": c.name + ", share of the score", oninput: e => setShare(c, +e.target.value) }),
         el("label", { className: "pc" }, el("input", { type: "number", id: "p-" + c.id, min: 0, max: 100, step: "any", inputMode: "decimal", "aria-label": c.name + ", percent of the score", onchange: e => e.target.value === "" ? syncShares() : setShare(c, +e.target.value) }), "%")));
   }));
@@ -592,7 +603,7 @@ $("size").onchange = async e => { conf.size = +e.target.value; store.put("settin
 async function layGrid() { busy(1, "Laying out the grid…"); for (const c of cats) { c.dist = null; c.pts = null; } total = null; try { grid = await ask("setGrid", conf.size); } finally { busy(-1); } }
 
 /* ---------- editing one category ---------- */
-let editT; const changed = c => { store.cat(c); c.list = places(c); clearTimeout(editT); editT = setTimeout(() => refresh([c]), 250); drawList(); drawCats(); draw(); };
+let editT; const changed = c => { store.cat(c); c.list = places(c); clearTimeout(editT); editT = setTimeout(() => refresh([c]), 250); drawKinds(); drawList(); drawCats(); draw(); };
 function addPlaces(c, list) {
   const have = new Set(places(c).map(key)), back = new Set(list.map(key)), before = { added: c.added, removed: c.removed };
   c.removed = c.removed.filter(k => !back.has(k)); const now = new Set(places(c).map(key));
@@ -611,6 +622,7 @@ function openEditor(c) {
   box.replaceChildren(
     el("button", { className: "text", textContent: "‹ Back to all categories", onclick: closeEditor }),
     el("input", { type: "text", id: "ename", value: c.name, maxLength: 40, "aria-label": "Category name", style: "font-size:24px;font-weight:800;margin-top:4px", onchange: e => { c.name = e.target.value.trim() || c.name; store.cat(c); drawColour(); drawKey(); } }),
+    ...(KINDS[c.id] && files[c.id] ? [el("section", { id: "kinds" })] : []),
     ...good, ...max, ...slide("ek", v => v === 1 ? "Only the nearest one counts" : `Average over the nearest ${v}, for choice`, 1, 25, () => c.k, v => { c.k = v; }),
     el("label", { className: "row", style: "margin-top:14px;cursor:pointer;min-height:44px" }, el("input", { type: "checkbox", id: "emust", className: "fix", checked: c.must, onchange: e => { c.must = e.target.checked; store.cat(c); rescore(); } }), el("span", { textContent: "Must-have: rule out squares beyond the limit" })),
     el("section", {}, el("h2", { textContent: "Add places" }),
@@ -620,14 +632,25 @@ function openEditor(c) {
       el("input", { type: "file", id: "csv", accept: ".csv,.txt,text/csv,text/plain", hidden: true, onchange: async e => { const f = e.target.files[0]; if (f) readPaste(await f.text()); e.target.value = ""; } })),
     el("section", {}, el("header", {}, el("h2", { id: "lcount" })), el("input", { type: "search", id: "filter", placeholder: "Filter this list", "aria-label": "Filter this list", oninput: drawList }), el("div", { className: "row", id: "bulk", style: "margin-top:8px" }), el("div", { className: "list", id: "elist" })),
     el("section", {}, el("button", { className: "text", textContent: "Delete this category", onclick: () => { const old = c; cats = cats.filter(x => x !== c); store.put("categories/" + c.id, { deleted: true }); closeEditor(); rescore(); drawCats(); toast(`Deleted ${c.name}.`, () => { cats.push(old); cats.sort((a, b) => a.order - b.order); store.cat(old); drawCats(); rescore(); }); } })));
-  drawList(); draw();
+  drawKinds(); drawList(); draw();
+}
+let kindT;
+function drawKinds() {                                   // which kinds count, from KINDS; a kind's number is what is in the starter list
+  const c = editing, box = $("kinds"); if (!c || !box) return; const on = new Set(ticked(c)), many = {}, at = document.activeElement?.id; for (const p of files[c.id]) many[p.kind] = (many[p.kind] || 0) + 1;
+  const set = next => { c.kinds = KINDS[c.id].flatMap(g => g[1].map(k => k[0])).filter(k => next.has(k)); c.base = true; drawKinds(); clearTimeout(kindT); kindT = setTimeout(() => changed(c), 250); };
+  box.replaceChildren(el("header", {}, el("h2", { textContent: "Which gyms count" })), el("p", { className: "dim", textContent: "The nearest one you tick is the one scored." }), ...KINDS[c.id].flatMap(([title, list]) => {
+    const all = list.every(k => on.has(k[0]));
+    return [el("div", { className: "kindhead" }, el("h3", { textContent: title }), el("button", { className: "text", id: "all-" + list[0][0], textContent: all ? "Untick all" : "Tick all", "aria-label": `${all ? "Untick" : "Tick"} all: ${title}`, onclick: () => { const n = new Set(on); for (const [k] of list) all ? n.delete(k) : n.add(k); set(n); } })),
+      el("div", { className: "kinds" }, ...list.map(([k, name]) => el("label", { className: title === "Independent" ? "wide" : "" }, el("input", { type: "checkbox", id: "kind-" + k, checked: on.has(k), onchange: e => { const n = new Set(on); e.target.checked ? n.add(k) : n.delete(k); set(n); } }), el("span", { textContent: name }), el("small", { textContent: many[k] || 0 }))))];
+  }));
+  if (at && box.contains($(at))) $(at).focus({ preventScroll: true });
 }
 function setAdding(on) { adding = on; const b = $("clickadd"); b.className = on ? "go" : ""; b.textContent = on ? "Stop adding" : "Click on map"; b.setAttribute("aria-pressed", on); if (on) toast("Click the map to drop places."); }
 const row = (p, sub, label, act) => el("div", {}, el("button", { className: "go2", title: "Show on map", onclick: () => { const [x, y] = toM(p.lat, p.lon); flyTo(x, y, .3); } }, p.name, sub ? el("small", { textContent: sub }) : null), el("button", { className: "text", textContent: label, "aria-label": `${label} ${p.name}`, onclick: act }));
 function drawList() {
   const c = editing; if (!c) return; const f = $("filter").value.trim().toLowerCase(), all = places(c), hit = f ? all.filter(p => p.name.toLowerCase().includes(f)) : all, mine = new Set(c.added);
   $("lcount").textContent = `${hit.length.toLocaleString()} ${f ? "matching" : "in this list"}${c.missed && !f ? ` (${c.missed} too far from a street)` : ""}`;
-  const swap = (msg, next) => { const was = { base: c.base, added: c.added, removed: c.removed }; Object.assign(c, next); $("filter").value = ""; changed(c); toast(msg, () => { Object.assign(c, was); changed(c); }); };
+  const swap = (msg, next) => { const was = { base: c.base, added: c.added, removed: c.removed, kinds: c.kinds }; Object.assign(c, next); $("filter").value = ""; changed(c); toast(msg, () => { Object.assign(c, was); changed(c); }); };
   $("bulk").replaceChildren(...(f && hit.length && hit.length < all.length ? [el("button", { textContent: `Keep only these ${hit.length.toLocaleString()}`, disabled: hit.length > 3000, onclick: () => swap(`Kept ${hit.length}.`, { base: false, added: hit.map(({ name, lat, lon }) => ({ name, lat, lon })), removed: [] }) }),
       el("button", { textContent: "Remove these", disabled: hit.length > 3000, onclick: () => swap(`Removed ${hit.length}.`, { added: c.added.filter(p => !hit.includes(p)), removed: [...c.removed, ...hit.filter(p => !mine.has(p)).map(key)] }) })]
     : f ? [] : [all.length ? el("button", { textContent: "Empty the list", onclick: () => swap("List emptied.", { base: false, added: [], removed: [] }) }) : null, c.starter && (!c.base || c.removed.length) ? el("button", { textContent: "Restore starter list", onclick: () => swap("Starter list restored.", { base: true, removed: [] }) }) : null].filter(Boolean)));
@@ -693,7 +716,7 @@ async function start(was = {}) {
     json("data/transit.json").then(t => { transit = t; paths.bus = {}; for (const l of [1, 2, 3]) { const p = paths.bus[l] = new Path2D(); for (const b of t.bus) if (b[0] === l) for (let i = 2; i < b.length; i += 2) i > 2 ? p.lineTo(b[i], b[i + 1]) : p.moveTo(b[i], b[i + 1]); } drawKey(); draw(); }).catch(e => { console.error(e); toast("Couldn’t load the transit lines."); });
     Promise.all([json("data/homeless.json"), get("data/homeless.bin")]).then(([m, b]) => { readHome(m, b); drawHomeKey(); if (booted) { rescore(); drawPins(); } if (spot) drawSpot(); draw(); }).catch(e => { console.error(e); toast("Couldn’t load the homelessness data."); });
     await layGrid();
-    await Promise.all(cats.filter(c => c.starter).map(async c => { files[c.id] = readCSV(new TextDecoder().decode(await get(`data/sets/${c.id}.csv`))).slice(1).filter(r => r.length === 4).map(r => ({ name: r[0], lat: +r[1], lon: +r[2], count: +r[3] })); }));
+    await Promise.all(cats.filter(c => c.starter).map(async c => { files[c.id] = readCSV(new TextDecoder().decode(await get(`data/sets/${c.id}.csv`))).slice(1).filter(r => r.length === (KINDS[c.id] ? 5 : 4)).map(r => { const kind = KINDS[c.id] && r.shift(); return { name: r[0], lat: +r[1], lon: +r[2], count: +r[3], ...(kind ? { kind } : {}) }; }); }));
     for (const c of cats) c.list = places(c); drawCats(); booted = true;
     if (was.spot) { spot = null; }
     await refresh(cats); if (was.spot) inspect(...was.spot, true); drawCats(); drawPins();

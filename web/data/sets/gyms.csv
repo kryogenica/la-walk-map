@@ -1,52 +1,2011 @@
-name,lat,lon,count
-"LA Fitness, 3508 Rosemead Blvd",34.07301,-118.06998,1
-"LA Fitness, 2222 W Beverly Blvd",34.02229,-118.12382,1
-"LA Fitness, 5810 Downey Ave",33.86147,-118.14996,1
-"LA Fitness, 412 E Main St",34.09687,-118.12216,1
-"LA Fitness, 3400 Cahuenga Blvd W",34.13238,-118.35199,1
-"LA Fitness, 7230 Firestone Blvd",33.94655,-118.15392,1
-"LA Fitness, 2180 N Bellflower Blvd",33.79483,-118.12411,1
-"LA Fitness, 5950 Wilshire Blvd",34.06223,-118.35906,1
-"LA Fitness, 144 S Brand Blvd",34.14524,-118.25460,1
-"LA Fitness, 3827 Overland Ave",34.01750,-118.40700,1
-"LA Fitness, 9100 Wilshire Blvd Ste 100E",34.06683,-118.39005,1
-"LA Fitness, 201 S Lake Ave",34.14233,-118.13293,1
-"LA Fitness, 416 S Atlantic Blvd Bldg B",34.05743,-118.13301,1
-"LA Fitness, 1914 S Bundy Dr",34.03480,-118.45605,1
-"LA Fitness, 3531 W Century Blvd",33.94627,-118.33343,1
-"LA Fitness, 355 N Rosemead Blvd",34.15245,-118.07730,1
-"LA Fitness, 5300 Coldwater Canyon Ave",34.16701,-118.41346,1
-"LA Fitness, 920 S Fremont Ave",34.08355,-118.15148,1
-"LA Fitness, 1628 N El Centro Ave",34.10044,-118.32341,1
-"LA Fitness, 10921 Wilshire Blvd",34.05881,-118.44477,1
-"LA Fitness, 8601 Lincoln Blvd",33.95933,-118.41926,1
-"LA Fitness, 2140 E Carson St",33.83088,-118.16627,1
-"LA Fitness, 5570 Lincoln Blvd",33.97285,-118.43011,1
-"LA Fitness, 18679 Devonshire St",34.25843,-118.53992,1
-"LA Fitness, 7021 Hollywood Blvd",34.10195,-118.34275,1
-"LA Fitness, 6150 Laurel Canyon Blvd",34.18026,-118.39389,1
-"LA Fitness, 28901 S Western Ave",33.75548,-118.31078,1
-"LA Fitness, 4949 W 147th St",33.89815,-118.36435,1
-"LA Fitness, 1833 S La Cienega Blvd Ste C",34.04361,-118.37925,1
-"LA Fitness, 3081 E Slauson Ave",33.98939,-118.21352,1
-"LA Fitness, 13069 Victory Blvd",34.18881,-118.41812,1
-"LA Fitness, 8400 Balboa Blvd",34.22298,-118.50178,1
-"LA Fitness, 12545 Imperial Hwy",33.91856,-118.06475,1
-"LA Fitness, 700 W 7th St Ste G300",34.04767,-118.25957,1
-"LA Fitness, 18620 Ventura Blvd",34.17010,-118.53963,1
-"LA Fitness, 12074 Lakewood Blvd",33.92551,-118.12639,1
-"LA Fitness, 8909 Washington Blvd",33.98524,-118.09774,1
-"LA Fitness, 908 Sepulveda Blvd",33.80928,-118.29155,1
-"LA Fitness, 6161 Sepulveda Blvd",34.18135,-118.46676,1
-"LA Fitness, 6401 Canoga Ave",34.18660,-118.59855,1
-"LA Fitness, 4438 E Pacific Coast Hwy",33.78791,-118.14096,1
-"LA Fitness, 10802 Alondra Blvd",33.88505,-118.10343,1
-"LA Fitness, 11703 Rosecrans Ave",33.90224,-118.08437,1
-"LA Fitness, 3550 W Carson St Ste 404",33.82984,-118.34691,1
-"LA Fitness, 2240 S Atlantic Blvd",34.03799,-118.14540,1
-"LA Fitness, 9143 De Soto Ave",34.23666,-118.58913,1
-"LA Fitness, 11301 Ventura Blvd",34.14106,-118.37664,1
-"LA Fitness, 17401 Ventura Blvd",34.16155,-118.51234,1
-"LA Fitness, 450 North Brand Blvd",34.15242,-118.25516,1
-"LA Fitness, 19350 Nordhoff Street Unit D",34.23397,-118.55702,1
-"LA Fitness, 20040 Hawthorne Blvd",33.85002,-118.35198,1
+kind,name,lat,lon,count
+la-fitness,"LA Fitness, 3508 Rosemead Blvd",34.07301,-118.06998,1
+la-fitness,"LA Fitness, 2222 W Beverly Blvd",34.02229,-118.12382,1
+la-fitness,"LA Fitness, 412 E Main St",34.09687,-118.12216,1
+la-fitness,"LA Fitness, 3400 Cahuenga Blvd W",34.13238,-118.35199,1
+la-fitness,"LA Fitness, 7230 Firestone Blvd",33.94655,-118.15392,1
+la-fitness,"LA Fitness, 2180 N Bellflower Blvd",33.79483,-118.12411,1
+la-fitness,"LA Fitness, 5950 Wilshire Blvd",34.06223,-118.35906,1
+la-fitness,"LA Fitness, 144 S Brand Blvd",34.14524,-118.25460,1
+la-fitness,"LA Fitness, 3827 Overland Ave",34.01750,-118.40700,1
+la-fitness,"LA Fitness, 9100 Wilshire Blvd Ste 100E",34.06683,-118.39005,1
+la-fitness,"LA Fitness, 201 S Lake Ave",34.14233,-118.13293,1
+la-fitness,"LA Fitness, 416 S Atlantic Blvd Bldg B",34.05743,-118.13301,1
+la-fitness,"LA Fitness, 1914 S Bundy Dr",34.03480,-118.45605,1
+la-fitness,"LA Fitness, 3531 W Century Blvd",33.94627,-118.33343,1
+la-fitness,"LA Fitness, 355 N Rosemead Blvd",34.15245,-118.07730,1
+la-fitness,"LA Fitness, 5300 Coldwater Canyon Ave",34.16701,-118.41346,1
+la-fitness,"LA Fitness, 920 S Fremont Ave",34.08355,-118.15148,1
+la-fitness,"LA Fitness, 1628 N El Centro Ave",34.10044,-118.32341,1
+la-fitness,"LA Fitness, 10921 Wilshire Blvd",34.05881,-118.44477,1
+la-fitness,"LA Fitness, 2140 E Carson St",33.83088,-118.16627,1
+la-fitness,"LA Fitness, 5570 Lincoln Blvd",33.97285,-118.43011,1
+la-fitness,"LA Fitness, 18679 Devonshire St",34.25843,-118.53992,1
+la-fitness,"LA Fitness, 7021 Hollywood Blvd",34.10195,-118.34275,1
+la-fitness,"LA Fitness, 6150 Laurel Canyon Blvd",34.18026,-118.39389,1
+la-fitness,"LA Fitness, 28901 S Western Ave",33.75548,-118.31078,1
+la-fitness,"LA Fitness, 4949 W 147th St",33.89815,-118.36435,1
+la-fitness,"LA Fitness, 1833 S La Cienega Blvd Ste C",34.04361,-118.37925,1
+la-fitness,"LA Fitness, 3081 E Slauson Ave",33.98939,-118.21352,1
+la-fitness,"LA Fitness, 13069 Victory Blvd",34.18881,-118.41812,1
+la-fitness,"LA Fitness, 8400 Balboa Blvd",34.22298,-118.50178,1
+la-fitness,"LA Fitness, 12545 Imperial Hwy",33.91856,-118.06475,1
+la-fitness,"LA Fitness, 700 W 7th St Ste G300",34.04767,-118.25957,1
+la-fitness,"LA Fitness, 18620 Ventura Blvd",34.17010,-118.53963,1
+la-fitness,"LA Fitness, 12074 Lakewood Blvd",33.92551,-118.12639,1
+la-fitness,"LA Fitness, 8909 Washington Blvd",33.98524,-118.09774,1
+la-fitness,"LA Fitness, 908 Sepulveda Blvd",33.80928,-118.29155,1
+la-fitness,"LA Fitness, 6161 Sepulveda Blvd",34.18135,-118.46676,1
+la-fitness,"LA Fitness, 6401 Canoga Ave",34.18660,-118.59855,1
+la-fitness,"LA Fitness, 4438 E Pacific Coast Hwy",33.78791,-118.14096,1
+la-fitness,"LA Fitness, 10802 Alondra Blvd",33.88505,-118.10343,1
+la-fitness,"LA Fitness, 2240 S Atlantic Blvd",34.03799,-118.14540,1
+la-fitness,"LA Fitness, 450 North Brand Blvd",34.15242,-118.25516,1
+la-fitness,"LA Fitness, 19350 Nordhoff Street Unit D",34.23397,-118.55702,1
+planet,"Planet Fitness, 9825 Mason Ave",34.24845,-118.58049,1
+planet,"Planet Fitness, 2700 W Imperial Hwy",33.92961,-118.32286,1
+planet,"Planet Fitness, 437 S Broadway",34.04876,-118.25041,1
+planet,"Planet Fitness, 1122 W Washington Blvd",34.03817,-118.28285,1
+planet,"Planet Fitness, 235 E Compton Blvd",33.89752,-118.22121,1
+planet,"Planet Fitness, 610 E Valley Blvd",34.07815,-118.11622,1
+planet,"Planet Fitness, 9055 Artesia Blvd",33.87563,-118.14028,1
+planet,"Planet Fitness, 240 N Brand Blvd Unit 200",34.14971,-118.25445,1
+planet,"Planet Fitness, 13119 Hawthorne Blvd",33.91328,-118.35295,1
+planet,"Planet Fitness, 5400 Cherry Ave",33.85470,-118.16702,1
+planet,"Planet Fitness, 11130 Washington Blvd",33.97175,-118.07289,1
+planet,"Planet Fitness, 7010 S Alameda St",33.97562,-118.23354,1
+planet,"Planet Fitness, 10950 Sherman Way",34.20013,-118.36806,1
+planet,"Planet Fitness, 17401 Ventura Blvd",34.16171,-118.51270,1
+planet,"Planet Fitness, 4050 W Washington Blvd",34.03947,-118.32828,1
+planet,"Planet Fitness, 16930 Parthenia St",34.22785,-118.50131,1
+planet,"Planet Fitness, 504 Carson Town Center N",33.84047,-118.28349,1
+planet,"Planet Fitness, 3170 E Imperial Hwy Unit B4 Ste E",33.92897,-118.21404,1
+planet,"Planet Fitness, 11740 Wilmington Ave",33.92703,-118.23788,1
+planet,"Planet Fitness, 7241 Sepulveda Blvd",34.20269,-118.46695,1
+planet,"Planet Fitness, 9501 Lakewood Blvd",33.95443,-118.11444,1
+planet,"Planet Fitness, 1890 Ximeno Ave",33.79089,-118.13742,1
+planet,"Planet Fitness, 11122 Balboa Blvd",34.27288,-118.50074,1
+planet,"Planet Fitness, 14601 Lakewood Blvd",33.90073,-118.14525,1
+planet,"Planet Fitness, 11950 Foothill Blvd",34.27554,-118.39731,1
+planet,"Planet Fitness, 12050 Ventura Blvd Fl 2",34.14295,-118.39432,1
+planet,"Planet Fitness, 21101 Norwalk Blvd",33.83818,-118.07308,1
+planet,"Planet Fitness, 123 E Lomita Blvd",33.79960,-118.27479,1
+planet,"Planet Fitness, 9055 E Las Tunas Dr Ste 160",34.10467,-118.07208,1
+planet,"Planet Fitness, 345 S Lake Ave",34.13994,-118.13264,1
+planet,"Planet Fitness, 3230 W Slauson Ave",33.98820,-118.32876,1
+planet,"Planet Fitness, 4645 Venice Blvd.",34.04773,-118.33843,1
+planet,"Planet Fitness, 6657 Laurel Canyon Blvd",34.19161,-118.39737,1
+planet,"Planet Fitness, 1000 E Washington Blvd Ste 120",34.02503,-118.25219,1
+planet,"Planet Fitness, 8724 Garfield Ave",33.95081,-118.16234,1
+planet,"Planet Fitness, 345 Pine Ave",33.77149,-118.19276,1
+planet,"Planet Fitness, 500 E Manchester Blvd Ste A",33.96020,-118.34878,1
+planet,"Planet Fitness, 20040 Hawthorne Blvd",33.84977,-118.35166,1
+planet,"Planet Fitness, 2647 W Foothill Blvd",34.22295,-118.23632,1
+planet,"Planet Fitness, 2150 S Atlantic Blvd",34.03800,-118.14434,1
+planet,"Planet Fitness, 802 W Beverly Blvd",34.02012,-118.10572,1
+crunch,"Crunch Fitness, 6723 Van Nuys Blvd",34.19272,-118.44908,1
+crunch,"Crunch Fitness, 100 Oceangate",33.76665,-118.19881,1
+crunch,"Crunch Fitness, 761 N San Fernando Blvd",34.18500,-118.31520,1
+crunch,"Crunch Fitness, 22235 Sherman Way",34.20189,-118.61173,1
+crunch,"Crunch Fitness, 11029 Alondra Blvd",33.88787,-118.09849,1
+crunch,"Crunch Fitness, 20914 Nordhoff St",34.23465,-118.58942,1
+crunch,"Crunch Fitness, 8000 W Sunset Blvd",34.09747,-118.36513,1
+crunch,"Crunch Fitness, 4280 Long Beach Blvd",33.83598,-118.18893,1
+crunch,"Crunch Fitness, 5815 Bellflower Blvd",33.86100,-118.12605,1
+crunch,"Crunch Fitness, 11881 Del Amo Blvd",33.84676,-118.08036,1
+crunch,"Crunch Fitness, 10155 Reseda Blvd",34.25535,-118.53708,1
+eos,"EōS Fitness, 9301 Tampa Ave",34.23866,-118.55529,1
+eos,"EōS Fitness, 12120 E Carson St",33.83006,-118.07362,1
+eos,"EōS Fitness, 75 Aquarium Way",33.76428,-118.19439,1
+eos,"EōS Fitness, 5810 Downey Ave",33.86133,-118.14996,1
+eos,"EōS Fitness, 735 S Figueroa St",34.04907,-118.26134,1
+eos,"EōS Fitness, 1016 Cole Ave",34.08942,-118.32972,1
+eos,"EōS Fitness, 3211 Galleria Way",34.14645,-118.25722,1
+eos,"EōS Fitness, 6233 Laurel Canyon Blvd",34.18408,-118.39671,1
+eos,"EōS Fitness, 701 W Cesar Estrada Chavez Ave",34.06128,-118.24412,1
+eos,"EōS Fitness, 8500 Beverly Blvd",34.07531,-118.37742,1
+chuze,"Chuze Fitness, 2185 East South Street",33.86141,-118.16662,1
+chuze,"Chuze Fitness, 5665 Rosemead Blvd",34.10270,-118.07474,1
+chuze,"Chuze Fitness, 8017 Atlantic Ave",33.96158,-118.18744,1
+fitness19,"Fitness 19, 1310 W Rosecrans Ave",33.90141,-118.29922,1
+fitness19,"Fitness 19, 2700 Colorado Blvd",34.14115,-118.22519,1
+fitness19,"Fitness 19, 4427 Slauson Ave #14",33.98803,-118.18686,1
+fitness19,"Fitness 19, 10130 Mason Ave",34.25468,-118.57896,1
+fitness19,"Fitness 19, 13227 Gladstone Ave",34.31082,-118.42995,1
+fitness19,"Fitness 19, 8676 Whittier Blvd",34.00140,-118.08732,1
+24hour,"24 Hour Fitness, 3699 Wilshire Blvd",34.06192,-118.30619,1
+24hour,"24 Hour Fitness, 2180 Lincoln Avenue",34.18316,-118.15955,1
+24hour,"24 Hour Fitness, 2685 Pacific Coast Hwy",33.79188,-118.33254,1
+24hour,"24 Hour Fitness, 945 E. Dominguez St.",33.84062,-118.25839,1
+24hour,"24 Hour Fitness, 17970 Studebaker Road",33.86764,-118.09828,1
+24hour,"24 Hour Fitness, 15301 Ventura Blvd",34.15507,-118.46653,1
+24hour,"24 Hour Fitness, 2831 West 120th Street",33.92453,-118.32327,1
+24hour,"24 Hour Fitness, 5045 W. Slauson Ave.",33.98799,-118.36674,1
+24hour,"24 Hour Fitness, 2929 31st Street",34.01957,-118.45072,1
+24hour,"24 Hour Fitness, 8810 Apollo Way",33.92084,-118.13302,1
+24hour,"24 Hour Fitness, 10400 Sepulveda Blvd",34.25929,-118.46637,1
+24hour,"24 Hour Fitness, 6220 Topanga Canyon Blvd",34.18363,-118.60501,1
+24hour,"24 Hour Fitness, 525 East Colorado Blvd",34.14632,-118.13944,1
+24hour,"24 Hour Fitness, 5300 Lankershim Blvd Ste 100",34.16754,-118.37560,1
+24hour,"24 Hour Fitness, 4821 Del Amo Blvd.",33.84748,-118.13631,1
+24hour,"24 Hour Fitness, 6380 West Sunset Blvd.",34.09716,-118.32851,1
+24hour,"24 Hour Fitness, 21501 Hawthorne Blvd.",33.83347,-118.35414,1
+24hour,"24 Hour Fitness, 8350 Van Nuys Blvd",34.22353,-118.44703,1
+24hour,"24 Hour Fitness, 110 Towne Center Drive",33.87780,-118.22099,1
+24hour,"24 Hour Fitness, 3030 N Bellflower Blvd",33.81131,-118.12479,1
+24hour,"24 Hour Fitness, 1903 W. Empire Avenue",34.19237,-118.33168,1
+24hour,"24 Hour Fitness, 6653 Fallbrook Ave.",34.19122,-118.62566,1
+24hour,"24 Hour Fitness, 1601 Pacific Coast Highway Suite 100",33.86701,-118.39431,1
+24hour,"24 Hour Fitness, 1 World Trade Center 110",33.76814,-118.20042,1
+24hour,"24 Hour Fitness, 500 N. Atlantic Blvd. Suite A-102-1",34.06870,-118.13365,1
+24hour,"24 Hour Fitness, 1300 Crusado Ln",34.05672,-118.19599,1
+equinox,"Equinox, 207 Goode Avenue",34.15721,-118.25626,1
+equinox,"Equinox, 550 Deep Valley Drive",33.77286,-118.37405,1
+equinox,"Equinox, 9601 Wilshire Blvd",34.06781,-118.40359,1
+equinox,"Equinox, 21530 Oxnard St",34.17884,-118.59883,1
+equinox,"Equinox, 5400 W Rosecrans Ave",33.90139,-118.37498,1
+equinox,"Equinox, 444 S Flower St",34.05147,-118.25511,1
+equinox,"Equinox, 10000 W. Washington Boulevard",34.02078,-118.39785,1
+equinox,"Equinox, 300 E. Colorado Boulevard",34.14498,-118.14549,1
+equinox,"Equinox, 12833 Ventura Blvd. Unit 101",34.14600,-118.41354,1
+equinox,"Equinox, 1835 S Sepulveda Blvd",34.04544,-118.44276,1
+equinox,"Equinox, 5750 Wilshire Blvd",34.06117,-118.35479,1
+equinox,"Equinox, 8590 W Sunset Blvd",34.09251,-118.37882,1
+equinox,"Equinox, 10250 Santa Monica Blvd Ste 3750",34.06000,-118.41944,1
+equinox,"Equinox, 13455 Maxella Ave",33.98667,-118.44204,1
+equinox,"Equinox, 16830 Ventura Blvd",34.15888,-118.50077,1
+equinox,"Equinox, 10960 Wilshire Blvd",34.05783,-118.44603,1
+equinox,"Equinox, 1550 N. Vine Street",34.09947,-118.32632,1
+equinox,"Equinox, 201 Santa Monica Boulevard",34.01531,-118.49691,1
+equinox,"Equinox, 3400 W Riverside Dr Ste 150",34.15213,-118.33644,1
+equinox,"Equinox, 700 Broadway",34.01741,-118.49047,1
+johnreed,"John Reed Fitness, 1200 S Hill St",34.03858,-118.26112,1
+johnreed,"John Reed Fitness, 8612 Santa Monica Blvd",34.08769,-118.37880,1
+johnreed,"John Reed Fitness, 1202 3rd Street Promenade",34.01793,-118.49930,1
+clubstudio,"Club Studio, 6310A E Pacific Coast Hwy",33.76061,-118.11544,1
+clubstudio,"Club Studio, 8601 Lincoln Blvd",33.95929,-118.41910,1
+bay,"Bay Club, 819 N Harbor Dr",33.84963,-118.39618,1
+bay,"Bay Club, 2425 Olympic Blvd",34.02800,-118.47087,1
+golds,"Gold's Gym, 360 Hampton Dr",33.99530,-118.47540,1
+anytime,"Anytime Fitness, 7230 Foothill Blvd",34.24889,-118.28976,1
+anytime,"Anytime Fitness, 300 Pacific Coast Hwy",33.85721,-118.39055,1
+anytime,"Anytime Fitness, 300 E Colorado St",34.14239,-118.25222,1
+anytime,"Anytime Fitness, 19235 Ventura Blvd",34.17314,-118.55250,1
+anytime,"Anytime Fitness, 630 Ca-1",33.92448,-118.39493,1
+anytime,"Anytime Fitness, 6337 E Spring St",33.81143,-118.10856,1
+anytime,"Anytime Fitness, 600 E Colorado Blvd",34.14533,-118.13806,1
+anytime,"Anytime Fitness, 890 Town Center Dr Ste B Ste B",34.20392,-118.19741,1
+anytime,"Anytime Fitness, 4130 Sepulveda Blvd",34.00653,-118.41220,1
+anytime,"Anytime Fitness, 2920 Westminster Blvd",33.75913,-118.08049,1
+anytime,"Anytime Fitness, 21525 Devonshire St",34.25763,-118.59909,1
+ufc,"UFC Gym, 8920 Glendon Wy",34.07319,-118.07428,1
+ufc,"UFC Gym, 19800 Hawthorne Blvd",33.85083,-118.35258,1
+ufc,"UFC Gym, 1785 Lewis Ave",33.78935,-118.18021,1
+ufc,"UFC Gym, 9150 Reseda Blvd",34.23681,-118.53550,1
+ymca,"Lakewood Family YMCA, 5835 E Carson St",33.83271,-118.11790,1
+ymca,"South Pasadena San Marino YMCA, 1605 Garfield Ave",34.10764,-118.13665,1
+ymca,"Ketchum-Downtown YMCA, 401 S Hope St",34.05198,-118.25432,1
+ymca,"Montebello-Commerce YMCA, 2000 W Beverly Blvd",34.02073,-118.12041,1
+ymca,"YMCA, 140 N Louise St",34.14761,-118.25248,1
+ymca,"Burbank YMCA, 321 E Magnolia Blvd",34.18445,-118.31057,1
+ymca,"Kolar Family YMCA (Formerly Downey Family YMCA), 11531 Downey Ave",33.93692,-118.13562,1
+ymca,"San Pedro & Peninsula YMCA, 301 S Bandini St",33.74084,-118.29956,1
+ymca,"YMCA, 3605 Long Beach Blvd Ste 210",33.81068,-118.13655,1
+ymca,"Weingart East Los Angeles YMCA, 2900 Whittier Blvd",34.03097,-118.20889,1
+ymca,"Westchester Family YMCA, 8015 S Sepulveda Blvd",33.96665,-118.39705,1
+ymca,"YMCA of West San Gabriel Valley, 401 Corto St",34.09069,-118.11882,1
+ymca,"Los Altos Family YMCA, 1720 N Bellflower Blvd",33.78756,-118.12335,1
+ymca,"Anderson Munger Family Ymca, 4301 W 3rd St",34.06927,-118.30817,1
+ymca,"Ymca Of The Foothills, 1930 Foothill Blvd",34.21235,-118.21869,1
+ymca,"Mid Valley Family YMCA, 6901 Lennox Ave",34.19659,-118.44612,1
+ymca,"Santa Monica Family YMCA, 1332 6th St",34.01853,-118.49433,1
+ymca,"Collins & Katz Family YMCA, 1466 S Westgate Ave",34.04329,-118.45925,1
+ymca,"North Valley Family YMCA, 11336 Corbin Ave",34.27822,-118.56405,1
+ymca,"YMCA of The Foothills SGT, 3931 Lowell Ave",34.23032,-118.26665,1
+ymca,"YMCA, 4116 South St",33.85952,-118.14380,1
+orangetheory,"Orangetheory, 14006 Riverside Dr Ste 120",34.15668,-118.43859,1
+orangetheory,"Orangetheory, 4250 Via Marina #10",33.97758,-118.45881,1
+orangetheory,"Orangetheory, 639 Foothill Blvd",34.20214,-118.19251,1
+orangetheory,"Orangetheory, 5524 Hollywood Blvd",34.10166,-118.31044,1
+orangetheory,"Orangetheory, 409 N Pacific Coast Hwy #205",33.84814,-118.38931,1
+orangetheory,"Orangetheory, 3730 Pacific Coast Hwy #101",33.80443,-118.35074,1
+orangetheory,"Orangetheory, 687 S Hobart Blvd Ste B",34.06164,-118.30561,1
+orangetheory,"Orangetheory, 2091 E Colorado Blvd",34.14634,-118.10726,1
+orangetheory,"Orangetheory, 515 S Figueroa St #102",34.05243,-118.25785,1
+orangetheory,"Orangetheory, 3850 Worsham Ave #420",33.82936,-118.14550,1
+orangetheory,"Orangetheory, 101 N Brand Blvd Unit 140",34.14679,-118.25516,1
+orangetheory,"Orangetheory, 5200 Lankershim Blvd",34.16514,-118.37452,1
+orangetheory,"Orangetheory, 9229 Winnetka Ave Ste A",34.23805,-118.57156,1
+orangetheory,"Orangetheory, 2041 Rosecrans Ave",33.90229,-118.38949,1
+orangetheory,"Orangetheory, 11924 W Washington Blvd",33.99771,-118.42051,1
+orangetheory,"Orangetheory, 8770 Washington Blvd Ste d",34.02833,-118.38549,1
+orangetheory,"Orangetheory, 12746 W Jefferson Blvd Building 3",33.97710,-118.41634,1
+orangetheory,"Orangetheory, 10250 Santa Monica Blvd Ste 1420",34.05825,-118.41753,1
+orangetheory,"Orangetheory, 21841 Ventura Blvd",34.16950,-118.60356,1
+orangetheory,"Orangetheory, 11661 San Vicente Blvd #103",34.05409,-118.46433,1
+orangetheory,"Orangetheory, 6451 E Pacific Coast Hwy Suite C17",33.75811,-118.10906,1
+orangetheory,"Orangetheory, 139 N San Fernando Blvd",34.18126,-118.30989,1
+f45,"F45, 4720 Lincoln Boulevard",33.98032,-118.43775,1
+f45,"F45, 12950 Culver Blvd",33.98215,-118.42733,1
+f45,"F45, 2321 Abbot Kinney Blvd Ste 102",33.98771,-118.45881,1
+f45,"F45, 236 California St",33.91886,-118.40124,1
+f45,"F45, 13050 San Vicente Blvd",34.04811,-118.49102,1
+f45,"F45, 13752 Ventura Blvd",34.14805,-118.43296,1
+f45,"F45, 410 W Main St Unit 300",34.09270,-118.13187,1
+f45,"F45, 1200 S Grand Ave",34.03922,-118.26380,1
+f45,"F45, 745 N San Vicente Blvd",34.08446,-118.38405,1
+f45,"F45, 11055 Ventura Blvd",34.14115,-118.37137,1
+f45,"F45, 2000 Main St Ste B",34.00658,-118.48884,1
+f45,"F45, 11194 Washington Pl",34.00879,-118.41350,1
+f45,"F45, 678 E Walnut St",34.14948,-118.13643,1
+f45,"F45, 300 S Santa Fe Ave",34.04447,-118.23244,1
+f45,"F45, 1038 Hermosa Ave",33.86126,-118.39963,1
+f45,"F45, 23693 Calabasas Rd",34.15631,-118.64385,1
+f45,"F45, 611 N Brand Blvd",34.15532,-118.25623,1
+f45,"F45, 6499 E Pacific Coast Hwy",33.75764,-118.10933,1
+f45,"F45, 3965 Pacific Coast Hwy",33.80704,-118.35549,1
+f45,"F45, 213 E Orange Grove Ave",34.18198,-118.30955,1
+f45,"F45, 19300 Rinaldi St",34.27368,-118.55477,1
+barrys,"Barry's, 1500 Lincoln Blvd",33.99761,-118.45969,1
+barrys,"Barry's, 12950 Ventura Blvd",34.14498,-118.41532,1
+barrys,"Barry's, 6480 E Pacific Coast Hwy Unit 155",33.75526,-118.11027,1
+barrys,"Barry's, 326 S Lake Ave",34.14014,-118.13211,1
+barrys,"Barry's, 11677 San Vicente Blvd Ste 105",34.05400,-118.46490,1
+barrys,"Barry's, 8383 Santa Monica Blvd",34.09095,-118.37237,1
+barrys,"Barry's, 14622 Ventura Blvd",34.15104,-118.45215,1
+barrys,"Barry's, 700 S Allied Way",33.90657,-118.39087,1
+crossfit,"Paradiso CrossFit Venice, 711 Hampton Dr",33.99392,-118.47460,1
+crossfit,"CrossFit Signal Hill, Inc., 3262 E Willow St",33.80311,-118.15426,1
+crossfit,"CrossFit Echo Park, 1016 N Alvarado St",34.07682,-118.26372,1
+crossfit,"CrossFit 626, 2456 Huntington Dr",34.12300,-118.10168,1
+crossfit,"Estlr Crossfit, 431 S Hewitt St",34.04245,-118.23557,1
+crossfit,"West La Athletics Home Of Do More Crossfit, 2260 S Centinela Ave",34.02982,-118.45651,1
+crossfit,"CrossFit Hollywood, 5818 W 3rd St Suite 1",34.06889,-118.34692,1
+crossfit,"Training Yard CrossFit, 4730 Lankershim Blvd",34.15661,-118.36934,1
+crossfit,"InglewoodFit (formerly CrossFit Inglewood), 229 E Spruce Ave",33.95794,-118.35131,1
+crossfit,"Jewel City Crossfit, 654 Hawthorne St",34.14468,-118.26900,1
+crossfit,"CrossFit 5150, 1480 E 28th St",33.80794,-118.17331,1
+crossfit,"Blue Republic CrossFit Gym, 3328 Pico Blvd",34.02709,-118.45446,1
+crossfit,"CrossFit Dark Horse, 5638 Van Nuys Blvd",34.17327,-118.44835,1
+crossfit,"Crossfit Tsac, 2711 Plaza Del Amo Ste 514",33.82869,-118.33338,1
+crossfit,"Crossfit Altadena, 2030 Lincoln Ave",34.18065,-118.15935,1
+crossfit,"CrossFit Horsepower, 11559 Ventura Blvd",34.14011,-118.38396,1
+crossfit,"Crossfit, 547 N Western Ave",34.08137,-118.30927,1
+crossfit,"CrossFit Beach Box, 2415 Artesia Blvd",33.87316,-118.36720,1
+crossfit,"CrossFit South Bay, 725 5th St #1",33.85869,-118.39218,1
+crossfit,"LAX CrossFit, 12000 S La Cienega Blvd",33.92417,-118.36973,1
+crossfit,"CrossFit Reality, 2445 N Palm Dr #105",33.80202,-118.15788,1
+crossfit,"Highland Park CrossFit, 5917 N Figueroa St",34.11096,-118.19031,1
+crossfit,"CrossFit SandBox Santa Monica, 925 Wilshire Blvd",34.02368,-118.49313,1
+crossfit,"Strange CrossFit, 11127 Vanowen St.",34.19449,-118.37330,1
+crossfit,"Crossfit Synapse, 18750 Oxnard St Ste 402",34.17930,-118.54267,1
+crossfit,"K2 Crossfit, 3377 Wilshire Blvd Unit 310 Fl 2",34.06234,-118.29752,1
+crossfit,"RBA CrossFit, 360 N Arroyo Blvd",34.15179,-118.16502,1
+crossfit,"Crossfit Montrose, 3601 Ocean View Blvd",34.20479,-118.22838,1
+crossfit,"Dawg Pack CrossFit, 1122 E Washington Blvd D",33.99587,-118.12009,1
+crossfit,"CrossFit 626, 2456 Huntington Dr",34.12562,-118.15052,1
+crossfit,"CrossFit Provoke, 2312 Pacific Coast Hwy",33.78888,-118.32279,1
+crossfit,"Crossfit Muse, 1354 Margo St",34.03708,-118.26482,1
+crossfit,"K2 CrossFit, 3910 Wilshire Blvd",34.06152,-118.31163,1
+crossfit,"Golden State Crossfit, 11174 La Grange Ave",34.04227,-118.44132,1
+crossfit,"CrossFit Malibu, 3728 Cross Creek Rd",34.03799,-118.68442,1
+crossfit,"Crossfit DTA, 101 E Main St",34.09600,-118.12547,1
+crossfit,"Crossfit Aviator, 6216 W Manchester Ave",33.95969,-118.39424,1
+crossfit,"Heyday Elite Fitness & CrossFit | Gym & Personal Training San Pedro, 279 W 7th St",33.73768,-118.28312,1
+crossfit,"CrossFit Redondo, 1206 S Pacific Coast Hwy",33.82400,-118.38535,1
+crossfit,"Backyard CrossFit, 716 S Vail Ave #4954",34.00369,-118.12204,1
+crossfit,"CrossFit Burbank, 219 W Palm Ave",34.17661,-118.31711,1
+crossfit,"CrossFit Downey, 8232 Firestone Blvd",33.94033,-118.13407,1
+crossfit,"CrossFit 310, 811 N Catalina Ave",33.85005,-118.39220,1
+crossfit,"CrossFit Modern, 1180 N Studebaker Rd",33.78081,-118.10237,1
+crossfit,"Vault Crossfit, 14942 Delano St",34.18224,-118.45895,1
+crossfit,"Crossfit, 110 Lincoln Blvd",34.00246,-118.46959,1
+crossfit,"Do More Crossfit, 2660 S Centinela Ave",34.02342,-118.44883,1
+crossfit,"Crossfit, 11400 W Olympic Blvd",34.03611,-118.44278,1
+crossfit,"Dogtown Crossfit, 2900 La Cienega Blvd",34.03280,-118.37426,1
+crossfit,"CrossFit Culver City, 3961 Sepulveda Blvd.",34.00954,-118.41488,1
+crossfit,"CrossFit Intellect, 4505 W. Jefferson Blvd",34.02578,-118.34525,1
+crossfit,"CrossFit RepScheme, 20933 Plummer St.",34.24303,-118.58971,1
+crossfit,"CrossFit Beach Box, 1262 Beryl Street",33.85495,-118.37851,1
+crossfit,"DogTown CrossFit, 11022 Culver Blvd.",34.00788,-118.40692,1
+crossfit,"CrossFit Los Angeles (LA), 1715 18th St.",34.02273,-118.47622,1
+crossfit,"AMP CrossFit Santa Monica, 1715 14th st",34.01967,-118.47999,1
+crossfit,"Valley CrossFit, 14551 Erwin St.",34.18376,-118.45057,1
+crossfit,"CrossFit P.A.C., 2101 Artesia Blvd",33.87305,-118.37469,1
+crossfit,"LAX CrossFit, 3818 W Imperial Hwy",33.93086,-118.34038,1
+crossfit,"Brick CrossFit, 7811 Santa Monica Blvd",34.09081,-118.35947,1
+clubpilates,"Club Pilates, 209 E Orange Grove Ave",34.18205,-118.30950,1
+clubpilates,"Club Pilates, 15230 Sunset Blvd",34.04654,-118.52509,1
+clubpilates,"Club Pilates, 3701 S La Brea Ave",34.01964,-118.35611,1
+clubpilates,"Club Pilates, 703 Pier Ave Ste D",33.86498,-118.39475,1
+clubpilates,"Club Pilates, 13727 Ventura Blvd",34.14839,-118.43213,1
+clubpilates,"Club Pilates, 5939 E Spring St",33.81154,-118.11573,1
+clubpilates,"Club Pilates, 4146 Woodruff Ave",33.83379,-118.11580,1
+clubpilates,"Club Pilates, 637 Foothill Blvd Ste 637",34.20202,-118.19260,1
+clubpilates,"Club Pilates, 1123 Fair Oaks Ave",34.11324,-118.15133,1
+clubpilates,"Club Pilates, 7318 Santa Monica Blvd Ste 20",34.09033,-118.34887,1
+clubpilates,"Club Pilates, 5077 Lankershim Blvd Suite F",34.16263,-118.37355,1
+clubpilates,"Club Pilates, 200 S Los Angeles St Suite E",34.04981,-118.24348,1
+clubpilates,"Club Pilates, 10732 Jefferson Blvd",34.00199,-118.39261,1
+clubpilates,"Club Pilates, 724 S La Brea Ave",34.06126,-118.34430,1
+clubpilates,"Club Pilates, 1720 W Sunset Blvd",34.07737,-118.25915,1
+clubpilates,"Club Pilates, 4940 W 190th St",33.85775,-118.36366,1
+clubpilates,"Club Pilates, 2539 Pacific Coast Hwy d",33.79037,-118.32973,1
+clubpilates,"Club Pilates, 11900 South St",33.85737,-118.07948,1
+clubpilates,"Club Pilates, 19520 Nordhoff St Ste 16",34.23381,-118.55832,1
+clubpilates,"Club Pilates, 13175 Mindanao Wy Suite A3",33.98428,-118.43847,1
+clubpilates,"Club Pilates, 2614 Arthur St",34.11239,-118.23522,1
+clubpilates,"Club Pilates, 11677 San Vicente Blvd #304",34.05425,-118.46515,1
+clubpilates,"Club Pilates, 329 N Brand Blvd",34.15100,-118.25547,1
+clubpilates,"Club Pilates, 1106 N La Cienega Blvd Ste 106",34.09099,-118.37599,1
+clubpilates,"Club Pilates, 10955 W Pico Blvd",34.03902,-118.43139,1
+clubpilates,"Club Pilates, 3735 E Foothill Blvd",34.15141,-118.07325,1
+clubpilates,"Club Pilates, 1914 S Pacific Coast Hwy Space 2C",33.81615,-118.37621,1
+clubpilates,"Club Pilates, 4010 Atlantic Ave",33.83111,-118.18475,1
+clubpilates,"Club Pilates, 18741 Ventura Blvd",34.17163,-118.54183,1
+clubpilates,"Club Pilates, 6236 Pacific Cst Hwy-California's Rte 1",33.76635,-118.11735,1
+clubpilates,"Club Pilates, 12830 Seal Beach Blvd Unit C",33.77656,-118.07244,1
+clubpilates,"Club Pilates, 6528 Platt Ave",34.18888,-118.64152,1
+clubpilates,"Club Pilates, 18037 Chatsworth St",34.26588,-118.52620,1
+clubpilates,"Club Pilates, 59 Peninsula Center",33.77363,-118.37613,1
+purebarre,"Pure Barre, 231 S La Cienega Blvd",34.06420,-118.37640,1
+purebarre,"Pure Barre, 13175 Mindanao Wy Ste A-2",33.98414,-118.43852,1
+purebarre,"Pure Barre, 21728 Ventura Blvd",34.16822,-118.60173,1
+purebarre,"Pure Barre, 28134 S Western Ave",33.76354,-118.31025,1
+purebarre,"Pure Barre, 403 N Pacific Coast Hwy Suite 200",33.84708,-118.38902,1
+purebarre,"Pure Barre, 201 Wilshire Blvd",34.01806,-118.49996,1
+purebarre,"Pure Barre, 8985 Venice Blvd. Suite E&F",34.02774,-118.39215,1
+purebarre,"Pure Barre, 4929 Lankershim Blvd",34.16056,-118.37238,1
+purebarre,"Pure Barre, 16112 Ventura Blvd",34.15628,-118.48432,1
+purebarre,"Pure Barre, 11819 Wilshire Blvd Suite 213",34.04839,-118.46305,1
+corepower,"CorePower Yoga, 3575 Cahuenga Blvd W Suite 222",34.13362,-118.35800,1
+corepower,"CorePower Yoga, 11819 Wilshire Blvd Ste 214-217",34.04812,-118.46289,1
+corepower,"CorePower Yoga, 3131 S Hoover St Unit 9-D",34.02618,-118.28400,1
+corepower,"CorePower Yoga, 17175 Ventura Blvd B",34.16107,-118.50781,1
+corepower,"CorePower Yoga, 1540 2nd St Suite 109",34.01235,-118.49440,1
+corepower,"CorePower Yoga, 13920 Ventura Blvd",34.14852,-118.43580,1
+corepower,"CorePower Yoga, 9300 Culver Blvd #102",34.02471,-118.39324,1
+corepower,"CorePower Yoga, 6420 Wilshire Blvd 2200 LL",34.06370,-118.36920,1
+corepower,"CorePower Yoga, 4371 Glencoe Ave",33.98455,-118.43940,1
+corepower,"CorePower Yoga, 7080 Hollywood Blvd",34.10128,-118.34449,1
+corepower,"CorePower Yoga, 1559 Pacific Coast Hwy Unit 103",33.86635,-118.39368,1
+corepower,"CorePower Yoga, 831 S Hope St",34.04590,-118.25980,1
+corepower,"CorePower Yoga, 1031 Glendon Ave",34.06199,-118.44433,1
+corepower,"CorePower Yoga, 24329 Crenshaw Blvd Ste E",33.80470,-118.32855,1
+corepower,"CorePower Yoga, 11740 San Vicente Blvd",34.05308,-118.46695,1
+corepower,"CorePower Yoga, 965 Foothill Blvd Ste C",34.20429,-118.19908,1
+corepower,"CorePower Yoga, 4640 Pacific Coast Hwy",33.78647,-118.13900,1
+solidcore,"[solidcore], 6677 Santa Monica Blvd Ste 103",34.09084,-118.33541,1
+solidcore,"[solidcore], 8900 Venice Blvd. Ste 106",34.02871,-118.38889,1
+solidcore,"[solidcore], 127 N Fair Oaks Ave Ste 30",34.14831,-118.15070,1
+solidcore,"[solidcore], 9001 Santa Monica Blvd",34.08287,-118.38727,1
+solidcore,"[solidcore], 12101 W Olympic Blvd Ste 109",34.03242,-118.45427,1
+solidcore,"[solidcore], 16417 Ventura Blvd",34.15755,-118.49053,1
+solidcore,"[solidcore], 20929 Ventura Blvd Suite 2",34.16757,-118.58944,1
+solidcore,"[solidcore], 4708 Admiralty Way",33.97952,-118.43860,1
+solidcore,"[solidcore], 712 North Glendale Avenue",34.15658,-118.24126,1
+cycling,"SoulCycle West Hollywood, 8570 Sunset Blvd",34.09272,-118.37805,1
+cycling,"SoulCycle Santa Monica, 201 Santa Monica Blvd",34.01535,-118.49694,1
+cycling,"SoulCycle Pasadena, 140 S Lake Ave",34.14351,-118.13162,1
+cycling,"SoulCycle Brentwood, 11640 San Vicente Blvd",34.05353,-118.46295,1
+cycling,"CycleBar Culver City, 4130 Sepulveda Blvd C",34.00664,-118.41225,1
+cycling,"CycleBar, 21207 Hawthorne Blvd",33.83727,-118.35541,1
+cycling,"Row House, 18127 Chatsworth St",34.26503,-118.52656,1
+cycling,"CycleBar, 1847 Ximeno Ave",33.79060,-118.14028,1
+cycling,"CycleBar, 14622 Ventura Blvd #201",34.15112,-118.45242,1
+cycling,"Row House Fitness Sherman Oaks, 14396 Ventura Blvd",34.15022,-118.44561,1
+boxing,"BoxUnion Sherman Oaks, 14006 Riverside Dr Ste 25",34.15682,-118.43731,1
+boxing,"9Round Kickboxing Fitness, 430 W Pico Blvd",34.03929,-118.26537,1
+boxing,"Boxunion Robertson, 120 N Robertson Blvd",34.07605,-118.38293,1
+boxing,"BoxUnion, 1755 Ocean Ave",34.00883,-118.49136,1
+boxing,"Rumble Boxing, 6420 E Pacific Coast Hwy Ste 165",33.75682,-118.11154,1
+boxing,"Rumble Boxing, 127 N Fair Oaks Ave Ste 20",34.14824,-118.15072,1
+boxing,"9Round Kickboxing Fitness, 6502 E Spring St",33.80980,-118.10601,1
+boxing,"9Round Fitness, 1109 Aviation Blvd",33.86554,-118.38769,1
+boxing,"9Round Kickboxing Fitness, 11140 Washington Blvd",34.00851,-118.41209,1
+blink,"Blink Fitness, 15519 Normandie Ave",33.88992,-118.29960,1
+snap,"Snap Fitness, 807 Meridian Ave",34.11617,-118.15723,1
+snap,"Snap Fitness, 2451 Mission St",34.11652,-118.14017,1
+snap,"Snap Fitness, 2000 Huntington Dr",34.12022,-118.10977,1
+powerhouse,"Powerhouse Gym, 5130 W 190th St",33.85771,-118.36734,1
+powerhouse,"Powerhouse Gym, 10950 Sherman Way",34.20021,-118.36813,1
+worldgym,"World Gym, 1001 E Colorado St",34.14293,-118.24289,1
+curves,"Curves, 316 Lincoln Blvd",34.00109,-118.46685,1
+curves,"Curves, 16535 Bellflower Blvd",33.88385,-118.12541,1
+curves,"Curves, 3535 Torrance Blvd Ste 13",33.83820,-118.34864,1
+curves,"Curves, 4870 Eagle Rock Blvd",34.13451,-118.21508,1
+curves,"Curves, 12740 Culver Blvd",33.98545,-118.42471,1
+curves,"Curves, 1633 E Washington Blvd",34.16921,-118.11688,1
+curves,"Curves, 8409 S 8th Ave",33.96230,-118.32701,1
+independent,"Coreology Fitness, 704 Deep Valley Dr",33.77008,-118.37047,1
+independent,"USA Fitness, 13784 Foothill Blvd",34.30887,-118.43450,1
+independent,"Speakeasy Fitness, 39 S Altadena Dr",34.14530,-118.09878,1
+independent,"Coreology, 3160 N Sepulveda Blvd S-130",33.89888,-118.39433,1
+independent,"Speakeasy Fitness - North Hollywood, 7500 Lankershim Blvd",34.20700,-118.38740,1
+independent,"Coreology - Downtown Los Angeles, 777 S Alameda St Ste 136 Bldg 1",34.03085,-118.23901,1
+independent,"Speakeasy Fitness - Canoga Park, 21035 Sherman Way",34.20234,-118.59191,1
+independent,"Speakeasy Fitness - Los Angeles, 1645 S Western Ave",34.04315,-118.30982,1
+independent,"Speakeasy Fitness, 7869 Van Nuys Blvd",34.21407,-118.44922,1
+independent,"The Yard Gym West Hollywood, 8110 Beverly Blvd",34.07582,-118.36619,1
+independent,"Coreology, 1335 4th St #101",34.01711,-118.49558,1
+independent,"USA Fitness Mega Center - Reseda, 18420 Hart St",34.19720,-118.53424,1
+independent,"Speakeasy Fitness - DTLA Skyline, 1730 W Olympic Blvd",34.04997,-118.27646,1
+independent,"The Yard Gym Culver City, 3975 Landmark St",34.02632,-118.38575,1
+independent,Nela Athletics,34.12906,-118.21684,1
+independent,Unlimited Fitness,33.87618,-118.40645,1
+independent,Pendulum Fitness,34.15462,-118.10834,1
+independent,Global Fitness Studio,33.90298,-118.30638,1
+independent,Easton Gym Co,34.07627,-118.36485,1
+independent,Strut Fitness Studio,34.20582,-118.20276,1
+independent,The Yard Fitness Center,33.86155,-118.39962,1
+independent,Training Mate Santa Monica,34.01834,-118.49016,1
+independent,Lift Society,34.09753,-118.34991,1
+independent,SUDA Fitness,33.91757,-118.13816,1
+independent,LA Flex,33.95966,-118.39429,1
+independent,Long Beach Fit Club,33.83288,-118.12689,1
+independent,310 Fitness,34.06996,-118.40237,1
+independent,Shape It Fitness,34.16035,-118.50453,1
+independent,IRON Santa Monica,34.02701,-118.47919,1
+independent,BFT Huntington Beach,33.72501,-118.07702,1
+independent,FYT GYM Los Alamitos,33.80274,-118.07003,1
+independent,In Shape Personal Fitness,34.20150,-118.51706,1
+independent,Trinity Training Facility Long Beach | Personal Fitness Center,33.77305,-118.19279,1
+independent,Backyard Fitness DTLA,34.03154,-118.23128,1
+independent,Strength Academy Gym,34.18534,-118.46556,1
+independent,The Belmont Athletic Club,33.76098,-118.13710,1
+independent,Burbank Athletic Club,34.18265,-118.31019,1
+independent,Roocket Fitness,33.95689,-118.18540,1
+independent,Milad's Beach Body Fitness,33.91432,-118.35232,1
+independent,1440 Athletics and Fitness,33.79942,-118.31506,1
+independent,Life Gym Brentwood,34.04143,-118.47057,1
+independent,The Peace Center Gym,34.08366,-118.30314,1
+independent,Tone Body Fitness,33.91843,-118.32677,1
+independent,L A Clippers Training Facility,33.98316,-118.39911,1
+independent,LifeFit Center,33.78315,-118.11191,1
+independent,ATP Specific Training,34.10436,-118.14230,1
+independent,Fast Lean Fit,34.06372,-118.29277,1
+independent,Iron Method,34.15006,-118.44534,1
+independent,DC Fitness La,34.07561,-118.27117,1
+independent,HSC Fitness Center,34.06577,-118.19722,1
+independent,NEO Performance Lab,34.14581,-118.12545,1
+independent,Hero's Journey Fitness,34.17540,-118.34780,1
+independent,Fitness & Sports Centers - Los Angeles AFB,33.92035,-118.38199,1
+independent,Barbarian Barbell,34.20824,-118.50006,1
+independent,Training Mate,34.14293,-118.40411,1
+independent,Performance Academy,34.12150,-118.25211,1
+independent,We 2 Can Do Training & Fitness,34.16207,-118.25522,1
+independent,LM Fitness Center,34.11522,-118.26416,1
+independent,Hardcore Fitness Burbank,34.18156,-118.31269,1
+independent,STLA Gym,34.04838,-118.32989,1
+independent,Easton Gym Co. El Segundo,33.92245,-118.41617,1
+independent,Estrada Fitness Clubs,33.91712,-118.41361,1
+independent,Function Fitness Gym,34.04331,-118.25062,1
+independent,Reflex Performance,34.13857,-118.15279,1
+independent,Afterburn Athletic Club,33.87383,-118.39512,1
+independent,Str8 Performance,34.15174,-118.09905,1
+independent,Mission Fitness Center,34.08318,-118.14763,1
+independent,MackFit Training Gym,34.16952,-118.37008,1
+independent,Northridge FIT,34.23685,-118.53731,1
+independent,Show Up Fitness,34.01899,-118.49790,1
+independent,Fit Nation Gym,33.90262,-118.08423,1
+independent,Iso Fitness,34.00912,-118.28711,1
+independent,Basecamp Fitness Santa Monica,34.02072,-118.49228,1
+independent,Old Town Gymnasium,34.14559,-118.15244,1
+independent,Ultra Body Fitness,34.08614,-118.34391,1
+independent,Calabasas Fitness Center,34.15438,-118.65576,1
+independent,Zoo Culture Gym,34.15835,-118.49388,1
+independent,Do It Now ! Fitness Club,33.99697,-118.43321,1
+independent,Rodeo Athletic Club,34.10468,-118.27292,1
+independent,The Gym Venice,34.00449,-118.43237,1
+independent,Uplifted Athletics,34.28147,-118.44231,1
+independent,Pasadena Strength & Conditioning,34.15074,-118.09563,1
+independent,HardWorx Fitness,33.78906,-118.14300,1
+independent,Red Bull Athlete Performance Center,34.03007,-118.46870,1
+independent,BnB Fitness,34.16461,-118.37783,1
+independent,Sandbox Fitness Club,33.85032,-118.38925,1
+independent,Trident Fitness,34.04014,-118.43834,1
+independent,WILFIT,34.06096,-118.30054,1
+independent,Crossroads Gym,34.02355,-118.47798,1
+independent,Onix Fitness,33.76076,-118.13643,1
+independent,Pharos Athletic Club,33.87313,-118.37464,1
+independent,Impact One Fitness,34.16920,-118.57533,1
+independent,Raw Performance Strength And Conditioning,33.80962,-118.06351,1
+independent,All-One Gym,33.85573,-118.11529,1
+independent,Straight-Up Fitness,33.83212,-118.07146,1
+independent,The Lab Athletic Club,34.09654,-118.37094,1
+independent,Strong House Fitness,34.08401,-118.34396,1
+independent,Vertical Sports Performance,34.01823,-118.48301,1
+independent,LM Fitness Center Simi Valley,34.27062,-118.68008,1
+independent,national wushu training center,34.06409,-118.24095,1
+independent,Slim Body Fitness,34.24678,-118.58448,1
+independent,Iron Pile,34.18376,-118.45059,1
+independent,Fitstop Santa Monica,34.03950,-118.47255,1
+independent,Allegiate Gym,34.01787,-118.49029,1
+independent,DEUCE Gym,34.00257,-118.46956,1
+independent,GymTonic,34.02896,-118.37443,1
+independent,BFT Brentwood LA,34.05303,-118.46644,1
+independent,Hardcore Training Gym,33.96020,-118.28889,1
+independent,Phitlossophy Gym,33.82226,-118.10728,1
+independent,HYPE Fitness,34.09782,-118.27497,1
+independent,Studeo Beverly Hills,34.06020,-118.36800,1
+independent,SixPax Gym,34.00427,-118.40978,1
+independent,Fitness Covered,34.09831,-118.31671,1
+independent,IconFit,34.03196,-118.45421,1
+independent,Slay,34.10279,-118.32407,1
+independent,USA GYM,34.24677,-118.27756,1
+independent,Annex Training Center,33.80171,-118.17663,1
+independent,Athlos Iron Lair,33.82219,-118.35201,1
+independent,Burn Fitness,34.01799,-118.49801,1
+independent,RPT Fitness,34.06208,-118.38358,1
+independent,The Strength Code,34.15247,-118.34833,1
+independent,Iconix Fitness Inglewood,33.94657,-118.34102,1
+independent,Hardworx Fitness,33.77166,-118.16798,1
+independent,IKON Strength & Performance,33.83825,-118.31794,1
+independent,Training Mate,34.09096,-118.36004,1
+independent,Stronger Fitness Studio,33.80349,-118.07542,1
+independent,Barbell Brigade,34.06609,-118.22384,1
+independent,The Gym LA,34.04496,-118.45398,1
+independent,GoTribe Fitness,34.15193,-118.36642,1
+independent,Pro Motivation Fitness,34.01315,-118.12402,1
+independent,Enrichfit,34.18401,-118.33752,1
+independent,Indigo Fitness,34.09107,-118.27836,1
+independent,South Bay Fitness Focus,33.79906,-118.31091,1
+independent,South Pas Fitness,34.11238,-118.17057,1
+independent,Pharos Athletic Club,34.07856,-118.25991,1
+independent,San Fernando Fitness,34.28265,-118.44238,1
+independent,Fred Fitness,34.01665,-118.49586,1
+independent,Allegiate Gym,33.86717,-118.38428,1
+independent,Platefit,34.04828,-118.49114,1
+independent,Transform Fitness,34.07219,-118.36762,1
+independent,Triton Gym,33.86678,-118.38451,1
+independent,Valley Strong,34.19471,-118.59785,1
+independent,Revision Fitness & Wellness Club,34.18302,-118.59208,1
+independent,American Martyrs Gym,33.88976,-118.40585,1
+independent,Fuerza Gym,33.89700,-118.32635,1
+independent,Hollywood Gym,34.09950,-118.34478,1
+independent,Sweat Equity Fitness,34.10668,-118.33080,1
+independent,Paradiso Gym - Culver City Fitness Facility,33.99453,-118.39512,1
+independent,FunXional Fitness,34.16839,-118.32275,1
+independent,KTFIT GYM,33.84730,-118.24092,1
+independent,Sculpt Fitness,33.86048,-118.15359,1
+independent,G-Train Fitness Center,34.16437,-118.39631,1
+independent,Monarch Athletic Club,34.05410,-118.46281,1
+independent,Bolder Fitness,34.05464,-118.38421,1
+independent,South Bay Strength Company,33.77997,-118.30905,1
+independent,Core X Fitness,33.94627,-118.11754,1
+independent,TFL Fitness Center,33.94631,-118.15015,1
+independent,Flex Base Training,33.92398,-118.39231,1
+independent,Downtown Fitness Center,34.05342,-118.23936,1
+independent,Strong Sports Gym,34.14608,-118.13005,1
+independent,Port Town Fitness,33.73849,-118.28594,1
+independent,Evolution Fitness,33.98425,-118.40122,1
+independent,iROW Fitness Studio,34.02754,-118.41340,1
+independent,Sweat City Fitness,34.02304,-118.44941,1
+independent,Game Time Strength Gts - Los Angeles,33.95969,-118.39385,1
+independent,Gfc Fitness,34.13926,-118.25530,1
+independent,Nimble Athletics,34.08540,-118.14768,1
+independent,So Fit Academy,34.20922,-118.23566,1
+independent,Fit Annex,34.14928,-118.12181,1
+independent,Surfcore Fitness,34.04544,-118.37627,1
+independent,Saban Center Fitness and Aquatic,34.15823,-118.63605,1
+independent,FTF Training Center,33.84175,-118.25387,1
+independent,Top Speed Athletics,33.82969,-118.09883,1
+independent,Orale Strength,34.18433,-118.32077,1
+independent,Iron Island Fitness,33.85173,-118.14484,1
+independent,Beach Box Training Co.,33.85449,-118.37920,1
+independent,D1 Training Sherman Oaks,34.17267,-118.44837,1
+independent,Results Sports and Fitness Academy,33.78173,-118.41385,1
+independent,LIFT Society,34.13011,-118.34907,1
+independent,The Foothills Gym,34.22506,-118.24172,1
+independent,Studio City Fitness Gym,34.14519,-118.41065,1
+independent,BFit Bruin Fitness Center,34.07159,-118.44977,1
+independent,Iconix Fitness,33.75910,-118.14522,1
+independent,Workout Time,34.18088,-118.30849,1
+independent,AHF Fitness,34.10197,-118.29696,1
+independent,Guillen Strength And Conditioning,33.94438,-118.18039,1
+independent,Barbell Brigade Gym,34.04626,-118.16519,1
+independent,OG Fit Studios,34.16714,-118.37464,1
+independent,Beefit,34.15459,-118.32528,1
+independent,Aviation Gymnasium,33.88936,-118.37675,1
+independent,Coast Fitness - South Bay,33.91699,-118.36609,1
+independent,Helix,34.14311,-118.39700,1
+independent,Torrance Training Lab,33.81425,-118.33731,1
+independent,BFT West Hollywood,34.09772,-118.35407,1
+independent,Cocreate Polefitness,34.04635,-118.25601,1
+independent,Herbalife Fit Club,33.81993,-118.30868,1
+independent,Strikefit,34.02554,-118.39042,1
+independent,Iron Addicts Gym,33.79808,-118.17724,1
+independent,Center for Health & Fitness,33.85322,-118.37918,1
+independent,Strange Strength and Conditioning,34.19556,-118.37331,1
+independent,Jeffrey Adams Fitness Studio,34.05141,-118.36532,1
+independent,Brick Los Angeles,34.09099,-118.35975,1
+independent,Killer Fitness,34.16531,-118.34542,1
+independent,Flex Gym,34.17406,-118.59096,1
+independent,CJ's Functional Fitness,33.88841,-118.35990,1
+independent,Wing Warriors Fitness,34.18358,-118.60301,1
+independent,Terrain Functional Fitness,33.76415,-118.14513,1
+independent,Fitness Health Quest,34.04817,-118.25896,1
+independent,Chucks Gym,33.84902,-118.38729,1
+independent,Velocity Sports Performance - Southbay,33.91877,-118.40125,1
+independent,Monterey Park Fitness Club,34.03963,-118.14334,1
+independent,WellRock Strength & Conditioning,34.16881,-118.15861,1
+independent,Max Fitness Academy,34.15323,-118.46088,1
+independent,BioMechanix Strength and Conditioning Clinic,34.02921,-118.40647,1
+independent,Kathy Hensel Gym,34.00848,-118.11415,1
+independent,Sony Pictures Athletic Club,34.01772,-118.40003,1
+independent,The Gym | DIRECTV,33.93038,-118.38462,1
+independent,Executive Personal Fitness,34.15604,-118.39689,1
+independent,HWD Fitness Long Beach,33.81131,-118.12480,1
+independent,Happy & Fit,34.04755,-118.32211,1
+independent,Alex Friedman's A-Game Fitness,34.02923,-118.40642,1
+independent,Neo Performance Lab,34.14552,-118.11248,1
+independent,Squatbox Gym,34.02008,-118.46772,1
+independent,Athletic Society,34.20213,-118.61145,1
+independent,Game Time Strength (gts),33.88710,-118.37162,1
+independent,Meta-fitness,34.21242,-118.59800,1
+independent,Kiwi Fitness And Wellness Center,34.19408,-118.43075,1
+independent,The Edge Fitness Training,33.88698,-118.38483,1
+independent,Too Factor Athletics,33.81906,-118.18132,1
+independent,Standout Performance,33.88651,-118.27038,1
+independent,Brave Training,34.15242,-118.45880,1
+independent,Yayo Fitness,33.97567,-118.35215,1
+independent,Code 3 Athletics,33.88750,-118.29220,1
+independent,Gym No. 4,33.77197,-118.15944,1
+independent,Pauly Solo Athletics,34.06919,-118.37562,1
+independent,Athletic Gaines,34.07648,-118.36489,1
+independent,Function Fitness Gym Inc,34.02832,-118.26524,1
+independent,Fearless Fitness,34.03816,-118.25929,1
+independent,Pulse Fitness Studio,34.15023,-118.44567,1
+independent,Groundwork Fitness,33.77128,-118.19276,1
+independent,YoDále Fitness Center,34.02610,-118.14393,1
+independent,Zone7 Fitness Center,33.86964,-118.38290,1
+independent,Fit by Fabian,34.00798,-118.48895,1
+independent,Noho Wellness Fitness Gladys Menendez,34.18818,-118.39864,1
+independent,Gardena Municipal Gym,33.88379,-118.30702,1
+independent,Takano Weightlifting,34.18058,-118.59214,1
+independent,Enrichfit Gym,34.18767,-118.39898,1
+independent,At1 Fitness,34.16670,-118.37295,1
+independent,Substance Fitness,33.80980,-118.06470,1
+independent,Warner Bros Fitness Studio,34.14821,-118.33844,1
+independent,Diane Bollinger Memorial Gym,33.89064,-118.34655,1
+independent,"Huff ""n"" Puff",33.97895,-118.35808,1
+independent,Vitality Fitness,33.96949,-118.06621,1
+independent,BDXChange,34.04633,-118.44961,1
+independent,Gym Zito,34.04168,-118.35848,1
+independent,LSL Fitness,33.79827,-118.15259,1
+independent,Cross Fit Tough Angel,33.78930,-118.31719,1
+independent,Red Crown Fitness,33.94780,-118.21712,1
+independent,BreakthruYOU,34.14956,-118.09452,1
+independent,Trojan Weightlifting,34.04252,-118.23552,1
+independent,6 Degree Fitness,33.83292,-118.09967,1
+independent,BenjoFitness,33.97113,-118.19731,1
+independent,Jungle Gym,33.76668,-118.16091,1
+independent,BB Fitness Studio,34.06342,-118.29857,1
+independent,Pure Function Fitness Center,34.16779,-118.59783,1
+independent,Results Sports and Fitness Academy,33.77887,-118.30863,1
+independent,First Step Fitness,33.78342,-118.15055,1
+independent,Body One Fitness,33.85425,-118.39180,1
+independent,VCF Athletics,34.18375,-118.45056,1
+independent,Real Fitness,33.95668,-118.44239,1
+independent,Bishoy's Gym,34.04471,-118.41959,1
+independent,Keen Fitness,34.20973,-118.23747,1
+independent,JV Training Center,34.05239,-118.38456,1
+independent,Wreck-it Gym,33.92178,-118.41617,1
+independent,Ionix,34.18865,-118.59349,1
+independent,Game Time Strength GTS - El Segundo,33.92185,-118.41580,1
+independent,Power Fitness Studio,34.22814,-118.52700,1
+independent,Dungeon Of Discipline Gym,34.05694,-118.39619,1
+independent,STRIDE Fitness,34.13682,-118.13138,1
+independent,TMW Barbell,33.80595,-118.06484,1
+independent,Ganbatte Fitness,34.11742,-118.24736,1
+independent,You vs You Fitness,34.04899,-118.19403,1
+independent,TerraNova Studio,33.97202,-118.16403,1
+independent,Always More Fitness,34.20186,-118.60165,1
+independent,Health and Fitness,33.77740,-118.26188,1
+independent,Lekfit,34.06748,-118.34371,1
+independent,Top Level Athletes,34.09339,-118.14870,1
+independent,Journey II Fit,33.84614,-118.15920,1
+independent,Flawless Fitness,34.16899,-118.12049,1
+independent,Los Angeles Gym,34.09769,-118.35264,1
+independent,Fit From The Ground Up,33.99456,-118.11984,1
+independent,RoxBri Fitness Studio,34.09101,-118.31427,1
+independent,Body Werk Fit,33.90432,-118.20799,1
+independent,Grant Roberts Fitness Inc.,34.06824,-118.40730,1
+independent,Gym center,34.05308,-118.25099,1
+independent,Laura P Fitness,34.14114,-118.37576,1
+independent,The Source For Your Body,34.22138,-118.51039,1
+independent,Kekoa Strength Training,34.06378,-118.28867,1
+independent,Queen's Fitness Studio,34.00341,-118.28738,1
+independent,Fighter Fit Training Center,33.84061,-118.17664,1
+independent,Rivafit,34.14266,-118.40369,1
+independent,The Power Fitness,33.77990,-118.26165,1
+independent,Design The Body Fitness Llc,34.06670,-118.39556,1
+independent,Ztrongteam Fitness,34.02352,-118.21755,1
+independent,Top My Workout,33.79974,-118.15359,1
+independent,VTLTY Fitness,33.81672,-118.38698,1
+independent,Executive Fitness,33.75670,-118.12274,1
+independent,Club arleta fitness,34.25590,-118.43664,1
+independent,Rise Athletics LA,34.04549,-118.25474,1
+independent,Code 3 Athletics,33.90213,-118.33810,1
+independent,Peak 5 Fitness,34.08347,-118.29390,1
+independent,NRG Fitness,33.90343,-118.17932,1
+independent,E2 Fitness & Performance,33.86639,-118.09249,1
+independent,Fit Golis,33.93040,-118.20750,1
+independent,Alternative Fitness Concepts,34.02321,-118.47575,1
+independent,Mamba Fitness,33.97038,-118.10509,1
+independent,Premier Fitness CA,33.91738,-118.13905,1
+independent,Nation Fit Studio,34.20088,-118.59238,1
+independent,4th Quarter Fitness and Performance,33.83373,-118.14196,1
+independent,Iron Works Fitness Studio,33.81738,-118.36079,1
+independent,Pasadena Elite Fitness,34.14456,-118.15378,1
+independent,Givestrength,34.14605,-118.25405,1
+independent,Lightning Fit,34.05286,-118.46700,1
+independent,Studio Life Fitness,34.01597,-118.15621,1
+independent,Sandbox Fitness,34.14796,-118.42903,1
+independent,Park East Fitness,33.78299,-118.13143,1
+independent,Elite Fitness Northridge,34.22890,-118.56016,1
+independent,INSPIRE SOUTH BAY FITNESS,33.87301,-118.37804,1
+independent,Action Fitness,34.16806,-118.53371,1
+independent,West Coast Sports and Fitness Center,33.84608,-118.26585,1
+independent,Beach Fitness,33.74119,-118.10465,1
+independent,Harbor House Athletic Club,33.73545,-118.28104,1
+independent,Active Impact Fitness,34.15039,-118.44412,1
+independent,Lunar Fitness,33.90429,-118.29045,1
+independent,Hardcore Fitness,34.23337,-118.56131,1
+independent,Allegiate Gym,34.06077,-118.41516,1
+independent,Alpha Uno Athletics,33.95282,-118.35627,1
+independent,Gary P McCaughan Gymnasium,33.92632,-118.15527,1
+independent,Rose Gold Fitness,34.20844,-118.20910,1
+independent,Rudy's Health and Fitness,33.80784,-118.16253,1
+independent,No Limits Sports & Fitness,33.80784,-118.17360,1
+independent,GO Fitness Studio,34.09052,-118.30830,1
+independent,LIFT west hollywood,34.08294,-118.37628,1
+independent,Naturalee Fit Training,34.24278,-118.58649,1
+independent,M&M Fitness,33.78252,-118.19425,1
+independent,One 30 fitness,33.91457,-118.23610,1
+independent,House Of Fitness,34.00653,-118.41208,1
+independent,Bichotas Workouts,34.02169,-118.16480,1
+independent,Fit Squad LA Studio,34.20029,-118.53647,1
+independent,S2 Performance Training,33.82732,-118.08956,1
+independent,Exotic Image Fitness Center,34.24315,-118.53532,1
+independent,ProEffect Fitness Training Gym,33.86615,-118.31738,1
+independent,DEFCON Athletics,34.20412,-118.22269,1
+independent,Gaims Fitness Company,34.18679,-118.48630,1
+independent,Logic Fitness Studios,33.99089,-118.39504,1
+independent,Extreme Results Fitness,34.23150,-118.54528,1
+independent,David Barton Gym,34.06061,-118.41340,1
+independent,"New Age Fitness, Inc.",34.17576,-118.34636,1
+independent,ENERGYZ Gym,33.82162,-118.35009,1
+independent,Trifecta Fit Sport,34.12975,-118.14683,1
+independent,Coach Sam's Cozy Corner Fitness Center,34.15778,-118.40464,1
+independent,San Fernando Strength & Conditioning,34.29465,-118.42602,1
+independent,YAS Fitness Centers,33.98748,-118.44175,1
+independent,San Pedro Fit Works,33.73708,-118.30908,1
+independent,Unbreakable Performance Center,34.09784,-118.36878,1
+independent,KP Fit,34.24865,-118.60558,1
+independent,Jayfit,33.90324,-118.16093,1
+independent,Most Hated Gym,34.17832,-118.46197,1
+independent,Smart Fitness 44,34.17523,-118.37878,1
+independent,Naples Fitness,33.75735,-118.12609,1
+independent,Dynamic Grit Fitness,33.85844,-118.36745,1
+independent,Dfit,34.27153,-118.67487,1
+independent,Pledge Fitness,33.93099,-118.14718,1
+independent,Precision Gym,34.13285,-118.25804,1
+independent,Diego's Fit Club,34.05414,-118.26762,1
+independent,Evolution training facility,34.01635,-118.15764,1
+independent,Recreation Fitness,33.83341,-118.18463,1
+independent,Gary Heshiki Performance Therapy,34.14771,-118.09648,1
+independent,Güeritas Fitness,33.97483,-118.24583,1
+independent,Ritual Fitness,34.11913,-118.19573,1
+independent,Sandbox Fitness WEHO,34.07635,-118.37061,1
+independent,Fitness Forum,34.11448,-118.24970,1
+independent,Lightning Fit,33.85962,-118.39917,1
+independent,The Workout Revolution,34.14680,-118.42152,1
+independent,True Warrior Fitness,34.08294,-118.34426,1
+independent,Lukan Fit,33.91708,-118.41385,1
+independent,Fitnesslifeguide,33.86861,-118.06164,1
+independent,The Los Al Gym,33.80752,-118.07122,1
+independent,Ignite 310 Athletics,33.95882,-118.39364,1
+independent,G-Way Fitness,34.16220,-118.63248,1
+independent,Party Fit Club,34.10679,-118.20365,1
+independent,Surface Fitness,34.20248,-118.22781,1
+independent,Fitness Club,33.81911,-118.38439,1
+independent,West Coast Barbell,33.76145,-118.29384,1
+independent,Spark Fitness,34.20299,-118.42209,1
+independent,GetMooreFitness,33.79486,-118.10734,1
+independent,SoCalSport and Fitness,33.95472,-118.39687,1
+independent,GymRatz L.A.,33.90221,-118.32749,1
+independent,Ultimate Fitness Breakthrough,34.12622,-118.15053,1
+independent,Duffy Lewis Gymnasium,34.16150,-118.06905,1
+independent,The Bunker Athletics,33.87201,-118.09239,1
+independent,Liquid Athlete - Functional Performance Training,34.00145,-118.43896,1
+independent,Stallion Steel Fitness,33.78417,-118.19923,1
+independent,Fit Industreez,33.81039,-118.34884,1
+independent,Fearless Fitness La,34.04695,-118.31930,1
+independent,High Voltage Fitness,34.17654,-118.31698,1
+independent,LA Urban Fitness,33.98637,-118.44390,1
+independent,Maximum Performance,34.16703,-118.59435,1
+independent,Full Strength Fitness,34.22821,-118.44983,1
+independent,Yoli's Fitness Club,33.94660,-118.14882,1
+independent,Breathe by Sage Fitness,34.20682,-118.23142,1
+independent,Danny Joe Fitness,34.06397,-118.28691,1
+independent,International Fitness,34.25520,-118.53622,1
+independent,Saffron iFitness,34.16146,-118.37871,1
+independent,Sage Fitness,34.16550,-118.28698,1
+independent,Lakewood Fit Body Forever,33.85680,-118.11744,1
+independent,WNRS Circle Training Facility,34.18048,-118.30332,1
+independent,California Fitness Center,34.23696,-118.53566,1
+independent,Gate 14 Fitness,33.91846,-118.41506,1
+independent,The Perfect Workout,33.80981,-118.15443,1
+independent,Transform Fitness,34.03253,-118.29732,1
+independent,Let's Move Fitness,33.96266,-118.18542,1
+independent,Blue Star Fitness,34.03238,-118.33359,1
+independent,Painful Pleasure Fitness,33.78923,-118.31420,1
+independent,Liberta fitness,34.27396,-118.44777,1
+independent,Radiance Fitness,33.81147,-118.32998,1
+independent,KC Fitness Beverly Hills,34.05543,-118.38843,1
+independent,Beyond Fitness La,34.04587,-118.43377,1
+independent,Wilshire Center Health Club,34.06133,-118.29880,1
+independent,Tyler's Gym,34.16529,-118.35344,1
+independent,Robust Fitness,33.97646,-118.20437,1
+independent,Metroflex Gym Long Beach,33.86258,-118.15534,1
+independent,The Workout,33.89355,-118.15996,1
+independent,Elite Fitness Club,34.28091,-118.44024,1
+independent,Breakthru Fitness,34.13936,-118.13370,1
+independent,GI Fit Studio,33.91558,-118.35230,1
+independent,Universal Fitness Club,34.22120,-118.44822,1
+independent,Redondo Beach Fitness,33.82399,-118.38526,1
+independent,LP Fitness,33.90248,-118.20783,1
+independent,Rising Wave Athletics,33.91849,-118.40134,1
+independent,Pro Fitness Network,34.12819,-118.14604,1
+independent,Power Fitness,34.21980,-118.45213,1
+independent,626 Strength and Conditioning,34.12322,-118.10185,1
+independent,The Compound Gym,34.16662,-118.58312,1
+independent,Jazzercise Long Beach Fitness Center,33.82988,-118.09898,1
+independent,Commit 2 Fit,33.83573,-118.18466,1
+independent,Basecamp Fitness Pasadena,34.14496,-118.13676,1
+independent,Sanctuary Fitness,34.08691,-118.38029,1
+independent,Optimus Fitness,34.01076,-118.29017,1
+independent,Double Ops Encino Functional Training,34.15928,-118.50266,1
+independent,CrazyFIT,34.28191,-118.45337,1
+independent,Bright Spot Fitness,34.14578,-118.10544,1
+independent,WRK Fitness Studio,34.14799,-118.42905,1
+independent,Sage Fitness,34.16327,-118.25481,1
+independent,Waxman's Gym,33.88866,-118.36054,1
+independent,Resistance Athletics,34.13372,-118.14932,1
+independent,Reto Fitness La,34.03005,-118.30885,1
+independent,Rose City Barbell,34.14561,-118.12337,1
+independent,Let's Go Fitness,33.85432,-118.37969,1
+independent,Exercise Fitness 365,33.87906,-118.14277,1
+independent,The Nomad Gym,34.14501,-118.36164,1
+independent,Strength & Mobility,34.22005,-118.59001,1
+independent,Xtrength Fitness,33.96985,-118.10346,1
+independent,6 Degree Fitness,33.84971,-118.14436,1
+independent,Fit 4 The Cause,34.15564,-118.48185,1
+independent,Cardio Revolution Fitness,33.97852,-118.19079,1
+independent,Marnik Athletic Performance,34.24425,-118.59050,1
+independent,Pro-fit 3,34.16219,-118.51700,1
+independent,Sirens and Titans Fitness,34.03914,-118.43678,1
+independent,Basic Training PFC,34.14946,-118.25831,1
+independent,Breakthrough Strength & Fitness,34.16689,-118.58771,1
+independent,Revive Fitness,33.98712,-118.33497,1
+independent,Built Strong Strength Club,34.25041,-118.60628,1
+independent,Boulevard Health Club,34.07605,-118.38293,1
+independent,The VIP Club Gym,34.07730,-118.46913,1
+independent,Game Ready Performance,33.85750,-118.39106,1
+independent,JRT Fitness,34.07632,-118.37573,1
+independent,Strive 11 Fitness (str11ve) - Tarzana,34.17275,-118.55156,1
+independent,Fitness and Nutricion Renovada en Crisis,33.93138,-118.33451,1
+independent,Results Sports and Fitness,33.75507,-118.30885,1
+independent,Bridge Performance,34.15829,-118.14167,1
+independent,MVP Zone Fitness,34.15730,-118.37130,1
+independent,Deuce Athletics,33.85971,-118.39143,1
+independent,Formula Fitness,33.81794,-118.06393,1
+independent,The Academy Hybrid Training Facility,34.02334,-118.27509,1
+independent,Archway Fitness,34.03996,-118.46559,1
+independent,Retrofit,34.09051,-118.35594,1
+independent,Squatbox Gym,34.03233,-118.48183,1
+independent,Marabu Fitness Studio,33.88169,-118.29117,1
+independent,Alive Fitness,34.17093,-118.44839,1
+independent,Universal Sports Performance,34.15207,-118.36255,1
+independent,The Athletic Body,34.05981,-118.38329,1
+independent,Strength In Growth LLC,33.79268,-118.15580,1
+independent,Training For All Ages,34.02012,-118.48053,1
+independent,Social Workout Studio,34.25748,-118.59379,1
+independent,Show Up Fitness,34.09817,-118.35563,1
+independent,Gym Spot: Personal Fitness Training,34.17216,-118.54887,1
+independent,Polarity Fitness,33.77315,-118.19237,1
+independent,Grindathon Sports Performance Training Facility,33.88052,-118.14169,1
+independent,Moses Fitness,34.18696,-118.41223,1
+independent,Phitlossophy Gym,33.87060,-118.13403,1
+independent,B&B Fitness,34.15807,-118.37007,1
+independent,Taft  Athletics,34.16884,-118.57353,1
+independent,Beach Cities Training,33.86605,-118.38552,1
+independent,Bishoy's Gym Olympic,34.03598,-118.44543,1
+independent,matFIT,33.78915,-118.19405,1
+independent,Revolutionized Fitness,33.83282,-118.14063,1
+independent,DL Training Facility,33.77149,-118.37006,1
+independent,VIP Fitness Studio,34.01186,-118.13122,1
+independent,Ware-House Gym,33.81707,-118.06805,1
+independent,Proficiency Fitness Facility,34.15011,-118.42212,1
+independent,Core and More Fitness,34.18948,-118.60631,1
+independent,Academy of Strength and Sport,34.03278,-118.35974,1
+independent,Los Amigos Strength and Fitness,33.79749,-118.15360,1
+independent,Eastside Greenbelt Gym,33.78314,-118.25011,1
+independent,Vagastar Gym,34.03239,-118.39806,1
+independent,A1fitness,34.17164,-118.56787,1
+independent,Set For Life Training Facility,33.81698,-118.16722,1
+independent,Gorilla strong fitness center,34.00052,-118.22169,1
+independent,RPT Fitness,34.07588,-118.38321,1
+independent,Charly's Gym,34.05932,-118.28435,1
+independent,Seal Beach Fun and Fitness,33.75220,-118.08582,1
+independent,BeatBox818 Fitness,34.17927,-118.53678,1
+independent,Fitnessinthehood,33.95300,-118.27509,1
+independent,Malibu Health and Fitness,34.03828,-118.67530,1
+independent,Fit & Bendy,34.11627,-118.23616,1
+independent,Positive Change Fitness,34.16945,-118.61317,1
+independent,Iron Method Woodland Hills,34.17262,-118.56537,1
+independent,Universal Fitness,33.75651,-118.11079,1
+independent,Kali Health & Fitness,34.10676,-118.10440,1
+independent,South Bay Transformation Center by Iron Fitness Factory,33.86576,-118.28379,1
+independent,Team Herbalife Fitness Center,33.85715,-118.29185,1
+independent,Elevate Fitness Calabasas,34.14342,-118.69947,1
+independent,BravaFit,34.04999,-118.44677,1
+independent,The Peoples Fitness,33.91349,-118.27874,1
+independent,Fitness and Weight loss clinic,34.07618,-118.07355,1
+independent,Aion Training,34.14596,-118.09888,1
+independent,WOW ME! Fit Plaza,34.00538,-118.48713,1
+independent,Fuel RX Fitness,34.15740,-118.42176,1
+independent,JW FIT LLC,34.07642,-118.37019,1
+independent,Liftlates,34.04202,-118.25586,1
+independent,Varsity Fitness,33.81924,-118.10808,1
+independent,Stay Active Fitness Club,34.31986,-118.41473,1
+independent,NOHO GYM,34.16478,-118.35947,1
+independent,Build Lift Club,34.14260,-118.14851,1
+independent,MK Fitness,34.18404,-118.39690,1
+independent,Herbaleaders Fitness,33.98026,-118.24762,1
+independent,KilFit,33.95427,-118.16339,1
+independent,Rain Fitness Studio,34.03517,-118.28349,1
+independent,WGH Fitness Zone,33.86037,-118.17802,1
+independent,Historic old gold's gym Venice,33.99097,-118.47465,1
+independent,Lafayette Gym,34.06706,-118.28127,1
+independent,FCCStrength,34.11415,-118.15333,1
+independent,Sonny Turner Fitness,33.98542,-118.40244,1
+independent,Main Source Fitness,33.96245,-118.45287,1
+independent,El Segundo Fitness Center,33.91903,-118.38114,1
+independent,Lee's Fitness,33.83131,-118.31360,1
+independent,Maywood Gym,33.98768,-118.17854,1
+independent,World Team Training Center,34.19777,-118.49221,1
+independent,Painful Pleasure Fitness Long Beach,33.87555,-118.20273,1
+independent,Spry Fitness,34.02468,-118.46016,1
+independent,Strength By The Beach,33.75609,-118.12435,1
+independent,Harmony Fit-Nest,34.24305,-118.58629,1
+independent,Medina's Lucha Libre Gym,33.97091,-118.16103,1
+independent,Elite Body Fitness,34.03265,-118.44396,1
+independent,The Lucas Fitness Studio,34.07806,-118.37678,1
+independent,B1 Sports Performance Lab,34.11679,-118.16836,1
+independent,A Gym Called Happy Hour,34.05200,-118.47212,1
+independent,Fit Happens L.A.,34.16882,-118.35009,1
+independent,One Elite Training,34.09116,-118.34108,1
+independent,CorejAm Fitness,33.99127,-118.39563,1
+independent,Power Fitness,33.83911,-118.07118,1
+independent,Urban Assault Fitness Pasadena,34.14448,-118.08917,1
+independent,Red Crown Fitness,33.78512,-118.19840,1
+independent,Fusión fitness gym,33.99944,-118.30909,1
+independent,A.T.A.C.X. Gym,33.79454,-118.17930,1
+independent,Marina Athletic Club,33.96887,-118.45367,1
+private,Elite Fitness,33.83797,-118.31761,1
+private,Body By Simone Brentwood,34.06618,-118.46936,1
+private,Offline Fitness,34.07540,-118.21729,1
+private,My Fit Studio,34.17537,-118.34730,1
+private,Lanza Fitness Personal Training,34.25781,-118.58131,1
+private,Fit After 50 Socal,33.83319,-118.12568,1
+private,Sessions Personal Training,33.99590,-118.43717,1
+private,The Training Loft,34.08343,-118.34917,1
+private,Body By Design,33.88511,-118.39637,1
+private,Beimel Elite Athletics,33.81634,-118.34301,1
+private,Worth It Warrior Fitness,33.79974,-118.15381,1
+private,Dog Pound MMA and Fitness,33.90846,-118.07527,1
+private,Top Tyr Training,33.80099,-118.35073,1
+private,Matador Performance Center,34.14776,-118.09635,1
+private,Apex Personal Training,34.09823,-118.35967,1
+private,Hybrid Gym Los Angeles,34.04698,-118.26299,1
+private,Fedele De Santis Private Fitness,34.08182,-118.38969,1
+private,Check On It Fitness,34.17375,-118.35398,1
+private,Bella Fitness,34.15109,-118.25548,1
+private,Pump Fitness,33.84958,-118.39211,1
+private,Body by Niisign Personal Training & Fitness Center,34.03887,-118.23603,1
+private,ELITE Sports Performance,33.78244,-118.14575,1
+private,SY Performance Personal Training,34.16838,-118.32270,1
+private,Gym 213,34.04220,-118.25848,1
+private,Blk Box Performance,33.80753,-118.07116,1
+private,"Ultimate Performance Personal Trainers Los Angeles, Brentwood",34.04669,-118.46489,1
+private,In - Training Private Fitness,34.07606,-118.35184,1
+private,Zo Personal Training,33.82198,-118.35160,1
+private,Jk Fitness,34.05235,-118.30156,1
+private,Phit Pro Gym,34.00752,-118.47593,1
+private,Power Surge Private Fitness,34.14354,-118.40039,1
+private,Addison Fitness,33.77009,-118.37005,1
+private,Prime Fit Elite,34.01985,-118.49311,1
+private,Alpha Raptor Fitness,34.15048,-118.11263,1
+private,Personal Trainer Certification,34.15283,-118.46558,1
+private,Dogpound Gym,34.08155,-118.38567,1
+private,Gst Body By Anna Rahe,34.09787,-118.35444,1
+private,Troika Training,34.18192,-118.32943,1
+private,"Fitness Science, Inc.",34.05089,-118.46000,1
+private,Alternative Fitness Concepts,34.03353,-118.46701,1
+private,Empire Training Academy,33.90279,-118.27570,1
+private,1 Body Strength And Conditioning Llc,33.80247,-118.14312,1
+private,Peace Training,33.81439,-118.34705,1
+private,Fitness Is Art,34.17370,-118.33044,1
+private,Epx Elite Performance,34.16785,-118.59932,1
+private,Strike House Fitness,33.80588,-118.35269,1
+private,Strong & Fit,34.01456,-118.41935,1
+private,SY Performance Personal Training,34.17922,-118.31622,1
+private,No Joke Fitness,34.14593,-118.10549,1
+private,Tone It Up Fitness Studio,33.86386,-118.40065,1
+private,BWell Fit,33.97937,-118.43823,1
+private,Presto Fitness,34.16428,-118.39629,1
+private,Further Than Fitness,34.16527,-118.37505,1
+private,Kalt Fitness,33.88706,-118.35914,1
+private,Tommy Power Corrective and Performance Exercise,34.06752,-118.40323,1
+private,KIS Training Studios,33.81601,-118.37618,1
+private,Body Unlimited Fitness,34.14714,-118.42772,1
+private,Yerla Trainer,34.17401,-118.59094,1
+private,Push Private Fitness,34.15210,-118.36379,1
+private,Personal Trainers Los Angeles,34.05048,-118.24827,1
+private,Triangle Theory Training,34.16722,-118.58984,1
+private,Jamin Fitness,34.02939,-118.41101,1
+private,Nathan Maffin Fitness,34.15691,-118.09453,1
+private,Jon Kaker Fitness @KakeFitStudios,33.96113,-118.31660,1
+private,Power priest fitness,34.06254,-118.39931,1
+private,Elite Training Lab,34.24068,-118.56215,1
+private,Onika Keleny Fitness,34.04974,-118.25737,1
+private,NexGen Fitness,34.14699,-118.42647,1
+private,1up Personal Training,34.15086,-118.09584,1
+private,Total Body Fitness,34.16801,-118.53307,1
+private,Dave Hall Fitness,33.80098,-118.07167,1
+private,Rise Personal Training,34.27104,-118.49958,1
+private,Boldfitness,34.04491,-118.45373,1
+private,Launch Athletics,33.86264,-118.39904,1
+private,Zzo Fit Llc,34.13921,-118.38024,1
+private,AIR Aerial Fitness,34.03120,-118.44678,1
+private,Private Fitness By Lacy Weston,34.19936,-118.18964,1
+private,At Your Side Private Exercise,34.06428,-118.38386,1
+private,Body By Candy Fitness,34.07612,-118.25625,1
+private,Blast Fitness,33.80669,-118.35368,1
+private,The Training Room,33.97215,-118.07443,1
+private,Frazier Fitness,34.14267,-118.40312,1
+private,Rethink Training,33.99349,-118.44107,1
+private,Rpm Fitness + Wellness Studio,34.15188,-118.36626,1
+private,Advanced Athletics,33.99537,-118.47539,1
+private,Westwood Private Fitness,34.05971,-118.44267,1
+private,RioHot Fitness,34.04239,-118.44538,1
+private,Triple S Workouts,34.15734,-118.40616,1
+private,Athelite Performance,34.27052,-118.67950,1
+private,Myogenics Fitness,34.09086,-118.36687,1
+private,Independent Fitness Consultants,34.04428,-118.41999,1
+private,The Fit Connection,33.97866,-118.42100,1
+private,The Strength Shoppe (Beverly Grove Studio),34.07249,-118.37042,1
+private,E-Life EMS Fitness Training Home Service,34.10488,-118.31760,1
+private,Chris Trammell Coaching and Consulting,34.15246,-118.35034,1
+private,Mitchell Fitness Systems,33.81390,-118.33703,1
+private,Freestyle Fitness,34.11564,-118.15649,1
+private,Pro Trainer,34.04119,-118.47047,1
+private,D1 Training,33.83022,-118.34888,1
+private,Trainer Republic,34.07642,-118.37013,1
+private,CFITNESSLA Training,34.09086,-118.36879,1
+private,M/Body By Marnie Alton,34.07410,-118.34413,1
+private,Gcal Fitness,34.16703,-118.59435,1
+private,Accel Fitness,33.77496,-118.14519,1
+private,Mansion Fitness,34.09505,-118.37215,1
+private,HOWL Fitness,34.07720,-118.37674,1
+private,Beverly Hills Personal Training,34.06507,-118.39882,1
+private,Oswaldo Lifestyles Fitness,34.17243,-118.44034,1
+private,Vix PT,33.99245,-118.44341,1
+private,Sy Performance Personal Training,34.16949,-118.31290,1
+private,J White Fitness,34.26512,-118.51893,1
+private,Phit Pro Gym and Personal Fitness Trainer,34.02272,-118.49408,1
+private,La Fit Training,34.06670,-118.39556,1
+private,Tony Tran Fitness,33.81795,-118.06402,1
+private,Athletic Body Designs Personal Training,34.07634,-118.37578,1
+private,Rhonda Christensen Personal Fitness,34.16670,-118.37295,1
+private,Basement Fitness & Personal Training,34.05392,-118.37726,1
+private,Ultimate Health Personal Training,34.10057,-118.33081,1
+private,Dino Ladki Coaching and Taping,34.08741,-118.37778,1
+private,Truth Fitness And Health Llc,33.77067,-118.37010,1
+private,Carter Fitness,34.21913,-118.62323,1
+private,Ad Private Fitness Studio,34.05904,-118.38727,1
+private,Tosh Fit,34.08400,-118.34372,1
+private,Greg Mckeon Fitness,34.05400,-118.32271,1
+private,Sartayev Coaching,34.06094,-118.24930,1
+private,Ultimate Genesis Fitness,34.20550,-118.22616,1
+private,Erin's Fitness Club,34.17953,-118.31808,1
+private,Still Got It Fitness,33.80239,-118.31936,1
+private,West Hills Fitness,34.20840,-118.63337,1
+private,Poise Fitness,33.85804,-118.39073,1
+private,Aion Training Personal Training For People 40+,34.14564,-118.11372,1
+private,Bodymack Fitness,33.78283,-118.31024,1
+private,Reprogramind: Hypnotherapy. BrainSpotting. Coaching,34.07451,-118.38513,1
+private,The Forum Private Fitness Club,33.95755,-118.39428,1
+private,PLF Fitness | Personal Training,34.04168,-118.38731,1
+private,Paige Bharne Coaching,34.12349,-118.10245,1
+private,Body By Grant,33.98259,-118.40754,1
+private,Smithpro Fitness,34.06693,-118.27172,1
+private,Proper Fitness Personal Training Llc,33.72389,-118.31162,1
+private,D1 Training Northridge,34.23587,-118.53505,1
+private,Fitness Center,34.06626,-118.41300,1
+private,Bodyline Fitness Studio,34.05968,-118.38864,1
+private,ULearn2 Fitness,34.09245,-118.33372,1
+private,Eddie Garcia Fitness,33.86185,-118.34709,1
+private,Fitness By Choice,33.90321,-118.30012,1
+private,BECOME Fitness and Strength,34.04601,-118.25620,1
+private,Biomechanical Performance Lab,34.09244,-118.08427,1
+private,Sayon Personal Training,34.09451,-118.12853,1
+private,The Fitness League,33.92181,-118.19543,1
+private,Long Beach Fitness,33.80566,-118.16531,1
+studio,Body & Brain Yoga Tai Chi,33.77021,-118.36594,1
+studio,Alhambra Fit Body Boot Camp,34.09586,-118.12614,1
+studio,Pilates Rox,34.04646,-118.52431,1
+studio,Silverlake Yoga,34.10752,-118.26337,1
+studio,Pilates On Robertson,34.03595,-118.38867,1
+studio,Awareness Center,34.15002,-118.09244,1
+studio,Mind & Motion,34.06874,-118.34310,1
+studio,The Camp Transformation Center - Woodland Hills,34.18792,-118.59183,1
+studio,Pilates On Main,33.92158,-118.41609,1
+studio,Prevail Boxing,34.06937,-118.34783,1
+studio,FITBOX Boxing & Strength,34.15151,-118.45006,1
+studio,Westwood Pilates,34.04575,-118.43295,1
+studio,Elite Pro Boxing,33.93571,-118.07642,1
+studio,Have Body Wellness,34.03910,-118.46556,1
+studio,Livemetta Pilates And Fitness,33.75682,-118.10896,1
+studio,Five Starr Pilates & Fitness,33.82614,-118.18900,1
+studio,Pilates Studio City,34.15752,-118.38749,1
+studio,Fire Hot Yoga,34.11841,-118.26075,1
+studio,Pilates Plus Silverlake,34.10633,-118.27230,1
+studio,Vero Pilates,33.76590,-118.15215,1
+studio,Mayweather Boxing + Fitness,34.02927,-118.38795,1
+studio,The Studio,34.02159,-118.39792,1
+studio,Param Yoga,34.25695,-118.60348,1
+studio,Purple Yoga,33.75678,-118.10798,1
+studio,Pilates Fitness Encino,34.16136,-118.50799,1
+studio,Capetillo Boxing Academy,34.04043,-118.16334,1
+studio,Spencer Steele Boxing,33.98131,-118.46339,1
+studio,Ethos Fitness LA,34.17828,-118.59286,1
+studio,DG Boxing,33.77423,-118.12188,1
+studio,TG Boxing Gym,33.95976,-118.27849,1
+studio,Westside Boxing Club,34.04821,-118.33365,1
+studio,barre3,33.81724,-118.38083,1
+studio,Heated Room,34.07266,-118.36929,1
+studio,Nine Treasures Yoga,34.04938,-118.38548,1
+studio,Pilates Punx,34.14301,-118.39990,1
+studio,Karen Lord Pilates Movement,33.98898,-118.45007,1
+studio,The Studio,33.99253,-118.44390,1
+studio,Common Ground Pilates - West Adams Studio,34.02587,-118.34519,1
+studio,Wild Hare Pilates,34.21478,-118.50086,1
+studio,Gazelle Pilates,34.15036,-118.44900,1
+studio,Pilates Platinum,34.04885,-118.46177,1
+studio,Cardio Barre Woodland Hills,34.18318,-118.60311,1
+studio,The Studio MDR Playa,33.97600,-118.41681,1
+studio,Tara Yoga & The Healing Arts,34.14891,-118.10692,1
+studio,Runyon Canyon Yoga,34.10533,-118.34924,1
+studio,Archer Pilates & Wellness,33.95519,-118.39649,1
+studio,ARTHA Yoga and Wellness Sanctuary - West LA,34.03230,-118.45554,1
+studio,One Down Dog,34.06634,-118.26053,1
+studio,Turning Point Pilates,33.98750,-118.45311,1
+studio,Boxing on the Boulevard,34.09958,-118.34488,1
+studio,Boheme Yoga,34.04383,-118.25307,1
+studio,Sweat Yoga,34.02007,-118.49352,1
+studio,Hot 8 Yoga,34.10055,-118.34537,1
+studio,Pilates Sports Center,34.15702,-118.49123,1
+studio,Pilates of Pasadena,34.12881,-118.14699,1
+studio,Kore Pilates,34.06335,-118.29868,1
+studio,Made By Pilates,34.11101,-118.19099,1
+studio,LA Pilates Downey,33.94432,-118.11910,1
+studio,The Bar Method,33.99143,-118.44462,1
+studio,Beach Yoga SoCal,34.00035,-118.48617,1
+studio,Y7 Studio Silver Lake,34.09448,-118.28324,1
+studio,Forj,34.05218,-118.22701,1
+studio,Casillas Boxing Gym,33.92696,-118.18495,1
+studio,Oblix Studio,34.14800,-118.42987,1
+studio,Bloom Loft,34.15171,-118.34306,1
+studio,Madcity Boxing,34.09779,-118.35236,1
+studio,Curv'd Studio,34.14941,-118.25825,1
+studio,YogaSix Porter Ranch,34.27694,-118.57299,1
+studio,BE Fit Modern Pilates,33.75577,-118.10959,1
+studio,Bodyline Pilates,34.06727,-118.39214,1
+studio,Motivate Porter Ranch - A Lagree Fitness Studio,34.27656,-118.57316,1
+studio,Embody Through Yoga Studio,34.17941,-118.59469,1
+studio,Highland Park Yoga,34.12076,-118.20417,1
+studio,Boxing Works,33.87305,-118.35656,1
+studio,Knockouts Boxing Facility,33.95100,-118.20699,1
+studio,YogaSix Redondo Beach,33.84720,-118.38905,1
+studio,Breaking Parallel Pilates,34.18377,-118.45059,1
+studio,YogaSix Culver City,34.02884,-118.38832,1
+studio,Ra Yoga,33.82995,-118.14537,1
+studio,Yoga NoHo Center,34.16683,-118.37061,1
+studio,Makai Fitness,33.77113,-118.16424,1
+studio,Infinity Boxing,34.03818,-118.25912,1
+studio,Revive Studio,34.18759,-118.60617,1
+studio,Lagree Underground,34.09072,-118.36202,1
+studio,Silva Boxing MMA,34.20758,-118.62375,1
+studio,Brick City Boxing LA,34.15026,-118.13199,1
+studio,Voltage Indoor Cycling,34.25780,-118.58030,1
+studio,Mayweather Boxing and Fitness,34.27490,-118.57476,1
+studio,Harmony Studios Pilates,34.08997,-118.37470,1
+studio,Light On Lotus,34.00327,-118.43500,1
+studio,Get Sweat Studio,34.28549,-118.43804,1
+studio,PowerCore Studio,34.15638,-118.43111,1
+studio,Pullmans Gym,34.24043,-118.56101,1
+studio,Aspyn Method,33.83787,-118.37859,1
+studio,Unified Boxing Club,34.09098,-118.33818,1
+studio,Sapphire Pilates,34.08875,-118.26905,1
+studio,Hills & Heights Pilates,34.03210,-118.35338,1
+studio,SoHo Yoga,33.86299,-118.40003,1
+studio,Pilatesmith - Santa Monica,34.00591,-118.48813,1
+studio,818 Boxing Club,34.28044,-118.43985,1
+studio,White Heat Yoga,34.16500,-118.37187,1
+studio,JackRabbit Boxing Academy,33.78939,-118.17990,1
+studio,All City Boxing Club,34.05052,-118.36267,1
+studio,X-Treme Pilates,34.21537,-118.22487,1
+studio,Sweat Yoga Playa Vista,33.98166,-118.40658,1
+studio,Gold Line Pilates,34.13691,-118.14753,1
+studio,Fit Culture Pilates,33.83471,-118.31557,1
+studio,SoulPlay Yoga🧘,34.02272,-118.39596,1
+studio,Veritas Yoga,34.03637,-118.68613,1
+studio,Philosophy Boxing Club,34.16524,-118.62655,1
+studio,LA Pilates Long Beach,33.82223,-118.10709,1
+studio,Natural Pilates,34.06609,-118.41104,1
+studio,BODYROK Santa Monica,34.01461,-118.49642,1
+studio,Cudahy Boxing,33.96419,-118.19397,1
+studio,Pilates by Nadia,34.02753,-118.49916,1
+studio,The Studio (MDR),33.98056,-118.46377,1
+studio,AXIS Classical Pilates,33.75743,-118.12674,1
+studio,Natural Pilates,34.06489,-118.46923,1
+studio,Pilates Sculpt,34.14375,-118.15077,1
+studio,Natural Pilates,34.15334,-118.46452,1
+studio,CoreSpark Pilates,34.00135,-118.46234,1
+studio,Hardcore Fitness Pasadena,34.14844,-118.10544,1
+studio,Immortals Boxing,34.14856,-118.14952,1
+studio,Oxygen Yoga and Fitness,34.15666,-118.63396,1
+studio,YogaSix Pasadena,34.14479,-118.15637,1
+studio,Bünda Studio City,34.13374,-118.35834,1
+studio,Cotrone Pilates,34.08654,-118.37616,1
+studio,Pilates Plus LA,34.14625,-118.42006,1
+studio,Yoga Loft,33.88403,-118.41086,1
+studio,Be Kind Studios,34.15570,-118.64072,1
+studio,Laughing Frog Yoga,34.04022,-118.46498,1
+studio,Open,33.98810,-118.47331,1
+studio,Harbor Fitness,33.71835,-118.28042,1
+studio,Suavecito Boxing,33.99660,-118.45823,1
+studio,CoreLab Holistic Fitness Studio,34.07631,-118.34697,1
+studio,Pilates Eagle Rock,34.13980,-118.20095,1
+studio,The WalkGood Yard,34.04773,-118.32351,1
+studio,Pilates Plus LA - Malibu,34.03984,-118.66708,1
+studio,House of Vibes Wellness Studio,33.93119,-118.33412,1
+studio,Rising Lotus Yoga,34.16451,-118.44160,1
+studio,Hot Yoga Los Angeles,33.98826,-118.45145,1
+studio,Kefi Yoga,33.80817,-118.32752,1
+studio,The Camp Transformation Center - Bell,33.96769,-118.18830,1
+studio,Brickhouse Boxing Club,34.16678,-118.37295,1
+studio,Lagree Fitness,34.24049,-118.59483,1
+studio,Lobos Boxing Club,34.08337,-118.34565,1
+studio,Hardcore Fitness Bootcamp,34.03893,-118.26460,1
+studio,BE Fit Modern Pilates,33.82934,-118.14564,1
+studio,Love for Pilates,34.00056,-118.48232,1
+studio,Veda Yoga Center,34.02573,-118.39508,1
+studio,Zooga Culver City,34.00998,-118.41102,1
+studio,The Camp Transformation Center - Pico Rivera,33.96988,-118.09872,1
+studio,Motivate Silver Lake - A Lagree Fitness Studio,34.10208,-118.25873,1
+studio,Body & Brain Yoga Tai Chi,33.82004,-118.35208,1
+studio,Hot 8 Yoga,33.90593,-118.39098,1
+studio,Pure Pilates Inc.,34.15802,-118.49433,1
+studio,Hotlates,33.93065,-118.14725,1
+studio,Hill Street Boxing Gym,33.79723,-118.17606,1
+studio,Pilatesmith - Culver City,33.99662,-118.42932,1
+studio,Winsor Choza Pilates,34.07596,-118.37149,1
+studio,Harmony Yoga,33.85468,-118.39047,1
+studio,Sweat Yoga West Hollywood,34.08784,-118.37892,1
+studio,East Los Bootcamp,34.02430,-118.19343,1
+studio,Pilates Lounge,34.25800,-118.57898,1
+studio,Be Pilates,34.16919,-118.12185,1
+studio,Hot 8 Yoga,34.06143,-118.29132,1
+studio,The Block Brentwood inc.,34.04546,-118.46520,1
+studio,Movement Pilates,34.06689,-118.30863,1
+studio,Pilate-ology,34.14784,-118.43052,1
+studio,Einav Pilates,34.19505,-118.65801,1
+studio,Aviator Nation,33.99862,-118.48035,1
+studio,V Studios,34.15643,-118.64364,1
+studio,CKO Kickboxing South Bay,33.87404,-118.35352,1
+studio,House of Core,34.06642,-118.46928,1
+studio,Avenir LA,34.09571,-118.28544,1
+studio,Natural Pilates,34.07304,-118.37455,1
+studio,Studio Metamorphosis,34.10676,-118.28704,1
+studio,Move Studios - Pilates Reformer & Mat + Rebounder (Mini Trampoline) (Santa Monica/Venice),34.00493,-118.47319,1
+studio,Live Lagree,34.06628,-118.46925,1
+studio,Hard Core Pilates,34.16863,-118.61594,1
+studio,LB4LB Boxing Gym,34.05664,-118.37597,1
+studio,JFM Boxing Club,33.98967,-118.44908,1
+studio,Goodwin Studios,34.03647,-118.45032,1
+studio,423 Yoga,33.83560,-118.38543,1
+studio,Modo Yoga LA East,34.08737,-118.26014,1
+studio,Beach Life Fitness Boutique,33.83742,-118.38753,1
+studio,Tribe Pilates,34.14367,-118.40057,1
+studio,Tiger Boxing Gym,34.08400,-118.35318,1
+studio,Sheppard Method Pilates,34.04455,-118.43184,1
+studio,The Yoga Center,34.15729,-118.60556,1
+studio,WundaBar Pilates,34.14444,-118.13280,1
+studio,Pilates Platinum,33.99585,-118.45678,1
+studio,Whole Body Method,34.05052,-118.36276,1
+studio,Bodytone Studio,34.14734,-118.25942,1
+studio,Center for Yoga,34.07561,-118.32347,1
+studio,Trinity Boxing Club LA,34.08414,-118.36016,1
+studio,The Holo Collective,33.73848,-118.28300,1
+studio,Every Body's Pilates,33.83343,-118.31638,1
+studio,P2 Power Pilates,34.02206,-118.40942,1
+studio,Empowered Yoga Studio,34.03274,-118.34894,1
+studio,Pilates Punx,34.07952,-118.26934,1
+studio,Empowered Yoga Studio,33.99280,-118.44373,1
+studio,Sweat 60,34.00913,-118.47879,1
+studio,Pure Pilates,34.15018,-118.09290,1
+studio,The Bar Method,33.86285,-118.40034,1
+studio,DTLA Fight CLUB,34.04247,-118.25275,1
+studio,Bodies and Pilates,34.16651,-118.37067,1
+studio,Hot 8 Yoga,34.18487,-118.60448,1
+studio,Hot Pilates,34.09235,-118.37927,1
+studio,Motivate Hollywood - A Lagree Fitness Studio,34.10524,-118.30991,1
+studio,The Fitness Prescription,34.10084,-118.29208,1
+studio,Members Only Boxing & Fitness,34.07238,-118.36992,1
+studio,Silver Springs,34.08117,-118.38341,1
+studio,Air Fit Bungee,34.17926,-118.31676,1
+studio,Sweat Cycle,34.15210,-118.36229,1
+studio,Andrea White Pilates,34.03046,-118.49675,1
+studio,CAMP Los Angeles,34.00592,-118.47476,1
+studio,Hot 8 Yoga,34.05016,-118.45975,1
+studio,dr pilates Los Angeles,34.08358,-118.32386,1
+studio,YogaSix Long Beach,33.76652,-118.11741,1
+studio,Shark Boxing Club,34.14209,-118.07363,1
+studio,The Body Process,34.00818,-118.41214,1
+studio,YOGA108,33.77033,-118.18998,1
+studio,Yoga Box,34.08936,-118.33002,1
+studio,Casa Pilates La,34.07789,-118.32385,1
+studio,The Chad Allen Method,34.04695,-118.44861,1
+studio,The Camp Transformation Center,33.94814,-118.35288,1
+studio,The Class,34.00366,-118.48508,1
+studio,Hot 8 Yoga,34.01431,-118.49654,1
+studio,Karen Lord Pilates Movement Santa Monica,34.01818,-118.49148,1
+studio,Ten Goose Boxing Gym,34.18557,-118.44733,1
+studio,Yoga House,34.12564,-118.15078,1
+studio,Core Conditioning,34.14515,-118.41446,1
+studio,Pilates Effects,33.80590,-118.35807,1
+studio,shefayoga Venice,33.99671,-118.47870,1
+studio,WundaBar Pilates,34.10499,-118.29125,1
+studio,Yoga Vibe,34.10232,-118.28749,1
+studio,Pilates Platinum,34.09527,-118.33835,1
+studio,Stretch,34.17229,-118.33347,1
+studio,Fortune Gym,34.08386,-118.35964,1
+studio,Evoken Studio,34.09114,-118.36315,1
+studio,Glow Pilates,34.08395,-118.36033,1
+studio,Alo Wellness Club,34.06692,-118.40941,1
+studio,Pilates Platinum,34.01661,-118.49870,1
+studio,Pilates Plus,34.16919,-118.60225,1
+studio,Modo Yoga La,34.06771,-118.34371,1
+studio,Reformacore,34.05842,-118.42348,1
+studio,Studio Elevate,34.03242,-118.38346,1
+studio,HOMTOWN Yoga,33.97596,-118.38715,1
+studio,RockIt Body Pilates,33.89221,-118.39539,1
+studio,Sweat Yoga Dtla,34.04776,-118.24006,1
+studio,PilatesAngel -Pilates Hermosa Beach,33.86282,-118.39899,1
+studio,Linda Lack Ph.d - The Thinking Body- The Feeling Mind,34.04792,-118.37649,1
+studio,Out Back Yoga Integrative Healing Arts Center,34.26901,-118.60187,1
+studio,Isha Yoga Center La,34.19873,-118.61130,1
+studio,A&u Pilates,34.06340,-118.30730,1
+studio,Yoga Rebel Studio,34.20183,-118.19391,1
+studio,Liberation Yoga,34.05064,-118.34379,1
+studio,The Body Lab La,34.14037,-118.37093,1
+studio,Bunda,34.03638,-118.47009,1
+studio,L.a. Springs,34.07772,-118.26486,1
+studio,Pilatesology Studio,33.86326,-118.38942,1
+studio,Soul Pump Fitness,34.04808,-118.43515,1
+studio,Planet Namaste,34.17665,-118.34344,1
+studio,Pilates Addiction Studio City,34.14257,-118.40362,1
+studio,Box 'n Burn Santa Monica Boxing Fitness Gym,34.03819,-118.46877,1
+studio,Pilates Addiction - West Hollywood,34.07153,-118.36295,1
+studio,Speir Pilates,34.09050,-118.37204,1
+studio,Adams Bootcamp Boxing,34.17543,-118.34858,1
+studio,Long Beach Boot Camp & Pickleball,33.76790,-118.13051,1
+studio,Pilates By Azalea,33.87315,-118.36014,1
+studio,Metta Meditation Studio,34.19872,-118.22965,1
+studio,The Pilates Connection,33.99991,-118.43086,1
+studio,Common Ground Pilates - Mid City,34.04003,-118.33959,1
+studio,Box 'N Burn,34.01561,-118.48735,1
+studio,Sweat Cycle,34.15776,-118.37777,1
+studio,Carrie's Pilates Plus,34.08347,-118.37069,1
+studio,Santa Monica Yoga,34.01201,-118.46737,1
+studio,Springbom Pilates,34.05285,-118.29558,1
+studio,Hess Pilates,34.05169,-118.26240,1
+studio,Figue Madera Pilates,34.24373,-118.53725,1
+studio,Darman Yoga & Wellness,34.23492,-118.25764,1
+studio,BikramYogaEncino,34.15986,-118.50743,1
+studio,Lagree Vibes,34.05750,-118.30830,1
+studio,Forme Lagree - Burbank,34.16620,-118.35125,1
+studio,Kundalini Silverlake,34.09071,-118.28390,1
+studio,Karen Lord Pilates Movement Melrose,34.08320,-118.34365,1
+studio,YLOH,34.14511,-118.39536,1
+studio,Essence of Motion,34.14467,-118.12884,1
+studio,Fit Body Boot Camp Lincoln Heights,34.07529,-118.21711,1
+studio,Govinda's Yoga,34.02489,-118.39764,1
+studio,Made By Solace,34.09483,-118.12383,1
+studio,DYNASIX Fitness Studio,34.15374,-118.25563,1
+studio,STRONG Pilates West Hollywood,34.09096,-118.35609,1
+studio,ELEVE Lagree,34.10624,-118.06250,1
+studio,Jw Pilates Studio,34.02750,-118.41326,1
+studio,Steeleboxer,33.99375,-118.45170,1
+studio,Yoga Nest Venice,33.97959,-118.46567,1
+studio,Studio Elevate,34.03231,-118.48180,1
+studio,Art of Pilates,33.95870,-118.44911,1
+studio,LAKO Boxing Club &Training Studio,34.12477,-118.22052,1
+studio,Power Yoga East,34.01778,-118.49357,1
+studio,LAGREE Mi,34.26642,-118.52620,1
+studio,Gaucho's Boxing Club,34.13460,-118.14793,1
+studio,B. K. S. Iyengar Yoga Institute of Los Angeles,33.99676,-118.42934,1
+studio,Arsenal Boxing Gym,34.10159,-118.31522,1
+studio,Forward Fold Yoga,34.16059,-118.50541,1
+studio,People's Yoga,34.03376,-118.15347,1
+studio,The Thai Boxing Institute,34.00394,-118.43073,1
+studio,Wild Card Boxing,34.09151,-118.32727,1
+studio,Red Diamond Yoga Palms,34.02470,-118.41105,1
+studio,The Camp Transformation Center Long Beach,33.87563,-118.15270,1
+studio,The Science of Excellence,34.13965,-118.19529,1
+studio,Shiva Yoga,34.09045,-118.36166,1
+studio,Kinship Yoga,34.10912,-118.19344,1
+studio,Drenched,34.08352,-118.36983,1
+studio,BÜNDA Redondo Beach,33.81929,-118.38414,1
+studio,Eastern Block Boxing,34.15185,-118.36645,1
+studio,@pilates,34.26523,-118.52277,1
+studio,Benefit Body,34.17185,-118.56324,1
+studio,Sweet Science Boxing & MMA,33.91482,-118.35323,1
+studio,Prema Yoga,34.26499,-118.51895,1
+studio,HIIT Haven Torrance,33.83230,-118.31427,1
+studio,Maywood Boxing Club,33.98954,-118.17915,1
+studio,RockIt Body Pilates,33.81773,-118.38782,1
+studio,Hot 8 Yoga,34.15319,-118.46562,1
+studio,Hot 8 Yoga,34.06498,-118.37354,1
+studio,Fit Body Boot Camp Los Alamitos,33.81841,-118.06996,1
+studio,South Bay Pilates,33.91912,-118.41761,1
+studio,Lagree213,34.04358,-118.25678,1
+studio,Thrive Health Lab,33.99329,-118.33788,1
+studio,Alo Yoga,34.07064,-118.40061,1
+studio,Outlaws Boxing Gym,34.17928,-118.53650,1
+studio,City of Angels Boxing,34.02144,-118.27072,1
+studio,Moda Pilates,34.16008,-118.28028,1
+studio,Sweatheory Hollywood,34.09829,-118.32963,1
+studio,DIOSA Collective,33.83385,-118.14128,1
+studio,Love for Pilates,34.07603,-118.36244,1
+studio,Kaminsky Boxing,34.19831,-118.53637,1
+studio,Hummingbird Pilates (opus Pilates),34.05972,-118.39008,1
+studio,The Yogi Tree,34.15231,-118.37074,1
+studio,BUNDA,34.03481,-118.23065,1
+studio,Art of Living Studio,34.03036,-118.28378,1
+studio,Taejo Kickboxing,34.08143,-118.30785,1
+studio,Venice Beach Pilates,33.99109,-118.46689,1
+studio,Motivate Glendale - A Lagree Fitness Studio,34.15530,-118.25568,1
+studio,Zonnie Bauer Pilates,34.20463,-118.22792,1
+studio,Red Diamond Yoga Washington,33.99802,-118.42152,1
+studio,Source of Yoga,34.09019,-118.36576,1
+studio,Ya Fit Pilates Studio,34.17037,-118.53951,1
+studio,Beach Ave Yoga,33.96833,-118.35115,1
+studio,The Body Pilates,34.06673,-118.40798,1
+studio,Hot 8 Yoga,34.14621,-118.14725,1
+studio,Living Pilates,34.17882,-118.13148,1
+studio,Leo Zen Yoga - Yoga on the Sunset Strip,34.09361,-118.37788,1
+studio,Radha Yoga,34.04010,-118.31864,1
+studio,Yoga Court,34.06217,-118.44734,1
+studio,Letsbangboxing Fitnessacademy Inc.,34.22878,-118.48475,1
+studio,Paige’s Pilates,33.87876,-118.39568,1
+studio,In & Up Pilates,34.11471,-118.24985,1
+studio,Suicide Boxing+fitness,34.29639,-118.45590,1
+studio,Garland Pilates,34.14868,-118.43336,1
+studio,Yoga Junkie,33.72503,-118.07713,1
+studio,Balanced Concepts Pilates,34.14477,-118.12750,1
+studio,Sandpiper Pilates,34.03060,-118.50865,1
+studio,New Moon Movement,34.07215,-118.28257,1
+studio,Kinetic Technique,34.02310,-118.43827,1
+studio,Apex Boxing Club,34.15528,-118.44895,1
+studio,FS8 North Redondo Beach,33.87454,-118.35289,1
+studio,Tribe Pilates,34.01524,-118.47679,1
+studio,"Bodywise, Inc.",34.25700,-118.59144,1
+studio,My Yoga Network,33.78433,-118.12106,1
+studio,Ekatala Yoga,34.04953,-118.30867,1
+studio,Boxing On The Boulevard,34.10132,-118.33084,1
+studio,Peace Yoga Gallery,34.06114,-118.23577,1
+studio,Downtown- Taejo Kickboxing,34.04802,-118.27209,1
+studio,Art Of Pilates,33.98875,-118.45283,1
+studio,Garden of Yoga,34.15545,-118.61272,1
+studio,Bungee Fitness Studio,34.16894,-118.11379,1
+studio,S&J Fitness and Kickboxing,33.81969,-118.12805,1
+studio,Blk Box Train,33.80748,-118.07160,1
+studio,Dharma Yoga Los Angeles ॐ,34.03227,-118.34680,1
+studio,Up Flying Yoga,34.14137,-118.37201,1
+studio,The Barre,33.78277,-118.13210,1
+studio,The Megaformer Studio,34.14257,-118.40332,1
+studio,Pilates Art Center,34.08312,-118.32843,1
+studio,Pilates Plus LA,34.15716,-118.48409,1
+studio,Ghazal Pilates,34.08390,-118.35558,1
+studio,Sol Seek Yoga,33.90093,-118.41762,1
+studio,Avenir-Hollywood,34.09097,-118.34057,1
+studio,Yogalution Movement & Ayurveda,33.76490,-118.15486,1
+studio,Pilates By Kevin Sateri,34.15977,-118.42336,1
+studio,Sunstone Yoga,33.96894,-118.40626,1
+studio,Body Art Noire,33.95296,-118.36210,1
+studio,LYFE Yoga,33.86466,-118.39280,1
+studio,Motivate North Hollywood - A Lagree Fitness Studio,34.16801,-118.37135,1
+studio,Superb Boxing,34.16824,-118.35909,1
+studio,Y7 Studio West Hollywood,34.08601,-118.36173,1
+studio,Melanie's Spinning Center & More,33.97452,-118.23592,1
+studio,Train United,34.24726,-118.59310,1
+studio,Pilates Essence,34.04218,-118.47036,1
+studio,The Work Pilates Studio,34.08499,-118.28695,1
+studio,Wundabar Pilates,34.15019,-118.61077,1
+studio,The Tree Yoga Cooperative,33.98561,-118.25872,1
+studio,Jenny Tate Pilates,34.08370,-118.38680,1
+studio,Pilates Eagle Rock,34.13898,-118.21082,1
+studio,White House Pilates,33.87308,-118.37214,1
+studio,D&A Flying Yoga,34.06221,-118.29386,1
+studio,Legendz Boxing,33.90980,-118.07718,1
+studio,Peace Yoga Gallery,34.04156,-118.25544,1
+studio,Rock Steady Boxing Burbank,34.18556,-118.34877,1
+studio,ACE Yoga,34.16705,-118.37413,1
+studio,Kickboxing Club Fitness,33.92077,-118.13300,1
+studio,Braxton's Combat Sports and Fitness,33.99967,-118.44212,1
+studio,Dream Body Pilates,33.98983,-118.44038,1
+studio,Iyengar Yoga Santa Monica,34.01926,-118.48816,1
+studio,Boxing Ua Gym,34.22824,-118.24588,1
+studio,Sweat Glam,34.01077,-118.30081,1
+studio,Relaken Hot Stone Yoga,33.83273,-118.15550,1
+studio,The Camp Transformation Center,34.09500,-118.15155,1
+studio,Prime Pilates,34.14769,-118.09223,1
+studio,LA Pilates Norwalk,33.91860,-118.07376,1
+studio,Rev Cycle,34.13946,-118.19683,1
+studio,Blue Moon Boxing Gym,34.19463,-118.50163,1
+studio,100 Rep Fitness Studio,34.03984,-118.26338,1
+studio,The Camp Transformation Center,34.02201,-118.16519,1
+studio,Xtend Barre West Hollywood,34.08358,-118.36938,1
+studio,Elnaz Yoga,34.17351,-118.60412,1
+studio,The Zen Den LA,34.18111,-118.14201,1
+studio,Starlite Pilates,34.24730,-118.35778,1
+studio,Gyrotonic South Bay,33.88745,-118.38012,1
+studio,Sync Yoga + Cycle,34.15006,-118.25725,1
+studio,Two Hearts Yoga,34.15224,-118.44722,1
+studio,Blaisdell Studios,34.14847,-118.43452,1
+studio,Fabela Chavez Boxing Center,33.81321,-118.27089,1
+studio,Yoga Changes,34.03020,-118.48253,1
+studio,Good Body Pilates Studio,34.02679,-118.45590,1
+studio,Garage Pilates,33.80421,-118.07123,1
+studio,Awen Pilates,34.08982,-118.60387,1
+studio,West Adams Pilates Adams Studio,34.03211,-118.36853,1
+studio,FitCampLA,33.96969,-118.06546,1
+studio,Greenheart Yoga & Meditation Center,34.14666,-118.10370,1
+studio,White House Pilates,33.79516,-118.33621,1
+studio,Reforming Bodies Pilates,34.15283,-118.46236,1
+studio,Pacific Coast Pilates,34.07626,-118.56545,1
+studio,Alhambra Youth Boxing Club,34.09347,-118.14859,1
+studio,Pedal Spin Studio,34.11171,-118.17029,1
+studio,Lab Lagree - La Crescenta,34.23751,-118.26070,1
+studio,FIT4MOM Westside,33.96754,-118.42611,1
+studio,Black Market Yoga,34.10294,-118.34587,1
+studio,Urth Yoga,34.08199,-118.27170,1
+studio,CMC Pro Boxing,33.99538,-118.47446,1
+studio,One Down Dog | Yoga + Fitness Studio,34.13898,-118.21363,1
+studio,Classic Pilates LA,34.06707,-118.29204,1
+studio,Urban 728 Yoga,34.08444,-118.34393,1
+studio,Wanderlust Hollywood,34.09602,-118.33894,1
+studio,Shanti Generation,34.17431,-118.59400,1
+studio,My Pilates Body,34.07236,-118.36941,1
+studio,Bespoke Cycling Studio,34.04924,-118.26089,1
+studio,Compton Boxing Gym,33.88750,-118.24933,1
+studio,Gonza Boxing Union,33.99584,-118.43738,1
+studio,IB Pilates Studio,34.07460,-118.38367,1
+studio,The Dream Machine Boxing Ring,33.88459,-118.19474,1
+studio,Boxing Fitness Factory,34.02789,-118.42919,1
+studio,True Pilates Pasadena,34.14732,-118.14084,1
+studio,Sayezz Pilates & Beyond,34.18352,-118.15965,1
+studio,Pilates With Ashlee,34.04525,-118.36217,1
+studio,Earths Power Yoga,34.08395,-118.36186,1
+studio,The Yoga Collective,34.01715,-118.49922,1
+studio,A Radiant Life,34.19399,-118.61788,1
+studio,Alo Yoga,34.04798,-118.52465,1
+studio,X-tend Pilates,34.23276,-118.50276,1
+studio,The Cycling Pigeon,34.12640,-118.21919,1
+studio,Marla's Studio,33.80644,-118.12484,1
+studio,Happy Hour Fit Club,33.78335,-118.08139,1
+studio,YogaSix Rolling Hills,33.78974,-118.34065,1
+studio,Peninsula Pilates,33.77051,-118.36958,1
+studio,The BEAT Fitness,34.14948,-118.43067,1
+studio,Atwater Pilates,34.12072,-118.25705,1
+studio,Beat The Streets Boxing,34.30885,-118.47240,1
+studio,The Camp Transformation Center,34.28484,-118.44198,1
+studio,Dragonfly Cycle + Train,34.15252,-118.44882,1
+studio,Glendale Yoga,34.15762,-118.24060,1
+studio,Made 2 Fight,33.77316,-118.19264,1
+studio,JK Zen Fitness,34.07627,-118.38339,1
+studio,purebodyguru,34.07611,-118.38598,1
+studio,Core Barre Simi Valley,34.27083,-118.68003,1
+studio,Sensitive Planet,34.02028,-118.49100,1
+studio,Eddie Heredia Boxing Club,34.01685,-118.15999,1
+studio,I Love Pilates,34.06150,-118.28996,1
+studio,AAY! Fitness,34.12171,-118.25187,1
+studio,Bikram Yoga Downtown L.A,34.05611,-118.25050,1
+studio,"Yoga Circle Downtown, Live Streaming Yoga",34.04781,-118.24724,1
+studio,Absolute Pilates Upstairs,34.16630,-118.59510,1
+studio,Studio Surya Yoga,33.98850,-118.47184,1
+studio,Malan's Yoga Garden,33.96057,-118.42191,1
+studio,Fun Fit Factory,34.16832,-118.60827,1
+studio,The Soul Center Yoga,34.21923,-118.62449,1
+studio,Bikram Yoga,34.06463,-118.41233,1
+studio,Crowned Boxing,34.14096,-118.25834,1
+studio,Orfit Pilates,34.16661,-118.62226,1
+studio,Your Time Pilates,34.17156,-118.33655,1
+studio,The Bar Method,33.83005,-118.14435,1
+studio,Kanika's Cardio Grind Fitness Experience,34.17252,-118.53682,1
+studio,Lotus Warrior Studio,34.06754,-118.36182,1
+studio,Rebelfit Boxing Academy,33.78911,-118.18902,1
+studio,The Camp Transformation Center - Pasadena,34.16892,-118.12185,1
+studio,Zen Casa,34.02615,-118.32810,1
+studio,Zooga Yoga Calabasas,34.14706,-118.61311,1
+studio,The Camp Transformation Center - Los Angeles Mid City,34.05303,-118.37370,1
+studio,Pilatesblue,33.99512,-118.43325,1
+studio,Yoga Darsana,34.09347,-118.13160,1
+studio,Sculpted Soul Collective,33.81751,-118.38858,1
+studio,Body & Brain Yoga Tai Chi,33.85736,-118.07906,1
+studio,USABY,33.91892,-118.39555,1
+studio,Beyond Yoga,33.98540,-118.38534,1
+studio,VIP Workout,33.93869,-118.14060,1
+studio,Shosha Yoga,34.15614,-118.36287,1
+studio,Yoga Bliss,33.95974,-118.39428,1
+studio,The Hot Room,33.83271,-118.12530,1
+studio,Brand Pilates,34.00956,-118.41466,1
+studio,Motivate Highland Park - A Lagree Fitness Studio,34.11073,-118.18996,1
+studio,Panda Boxing Gym,34.05457,-118.27702,1
+studio,Bobamaxx Personal Training,34.06425,-118.38373,1
+studio,Liveyoga Wellness,33.96311,-118.40662,1
+studio,House of Venom Boxing Club,34.24414,-118.38727,1
+studio,Mayweather Boxing + Fitness,34.06358,-118.36400,1
+studio,Anastasio,34.04283,-118.43103,1
+studio,Blvd Boxing Gym,34.20092,-118.53746,1
+studio,Curanim Pilates,34.03036,-118.38070,1
+studio,Wild Hare Pilates,34.28544,-118.43880,1
+studio,Bootybarre,34.10452,-118.14231,1
+studio,Pilates Essence | Los Angeles Pilates,34.02890,-118.44267,1
+studio,Los Muertos Boxing Club,34.19346,-118.37809,1
+studio,Ja Yoga,33.81087,-118.12382,1
+studio,Yoga in the Canyon,34.10767,-118.36807,1
+studio,Pilates Studio West,34.05224,-118.47182,1
+studio,Trousdale Body Pilates,33.80566,-118.35794,1
+studio,VINYASAmovement.,33.73262,-118.28805,1
+studio,Casa Ayurveda and Yoga,33.73723,-118.30958,1
+studio,Yoga Shala West,34.02673,-118.43112,1
+studio,Still Yoga,34.07727,-118.26401,1
+studio,Keyz N Thingz,33.96020,-118.32082,1
+studio,barre3,34.14285,-118.39343,1
+studio,Downey Yoga,33.94358,-118.13570,1
+studio,Pilates DNA,34.16014,-118.37007,1
+studio,The Greenhouse PV,33.77474,-118.41781,1
+studio,The Bar Method Palos Verdes,33.77488,-118.37531,1
+studio,Soma Syntax Studio,34.05397,-118.43146,1
+studio,Phillips Pilates,34.26269,-118.54346,1
+studio,Ra Ma Institute,34.00113,-118.46706,1
+studio,Pilates Plus La - Burbank,34.15968,-118.34450,1
+studio,Nalu Malibu Yoga & Wellness Center,34.03946,-118.67194,1
+studio,Strong Body Pilates,34.15193,-118.36364,1
+studio,Yogazan,34.02031,-118.45430,1
+studio,City of Commerce Boxing,34.01311,-118.16927,1
+studio,Yael Center Of Healing,34.16500,-118.40987,1
+studio,Blue Sky Pilates,34.18713,-118.64298,1
+studio,Moon Yogi Holistic Healing - Reiki Training & Certification,34.09552,-118.35427,1
+studio,MoveHER Fitness LLC,34.18016,-118.33335,1
+studio,West Coast Sweat Long Beach,33.75987,-118.11483,1
+studio,The Yoga Joint,34.10603,-118.27101,1
+studio,M Pilates Method,34.06099,-118.25931,1
+studio,Community Yoga Club,33.78246,-118.14910,1
+studio,Focused Fitness Studio,34.24958,-118.51940,1
+studio,Let's Pilates,34.06493,-118.29045,1
+studio,Mandala,34.01796,-118.49031,1
+studio,Body by BB,33.99751,-118.46077,1
+studio,White House Pilates Hermosa Beach,33.86354,-118.40001,1
+studio,Catalyst Pilates,34.14054,-118.38593,1
+studio,Lux Regal Studio,34.04257,-118.25121,1
+studio,Sculpt Cult Pilates,34.04523,-118.45335,1
+studio,Bunda Encino,34.15502,-118.47581,1
+studio,Chava Pilates,34.09419,-118.32921,1
+studio,Body & Brain Yoga Tai Chi,34.20907,-118.51881,1
+studio,Naked Warrior Yoga,34.09049,-118.36731,1
+studio,Coronel Boxing Club,34.28352,-118.40421,1
+studio,Black Dog Yoga,34.15069,-118.37978,1
+studio,The Pilates Room,33.87592,-118.40628,1
+studio,MVNT Studio,34.00443,-118.42081,1
+studio,West Coast Sweat,33.86408,-118.39639,1
+studio,Spiritual Heart Yoga Center,34.20764,-118.23366,1
+studio,Kickboxing Club Fitness,33.79435,-118.33140,1
+studio,Aqua Cycling Corp,33.89794,-118.35226,1
+studio,The YogAbility Institute,34.03161,-118.50915,1
+studio,The Body Process,33.99864,-118.42915,1
+studio,Pine Ave DG Boxing,33.77630,-118.19255,1
+studio,Atma Yoga & Healing Arts,34.00709,-118.48932,1
+studio,Valley Hot Yoga Wellness Center,34.17957,-118.59120,1
+studio,The Body Los Feliz,34.10011,-118.27346,1
+studio,FTF Carson - Personal Training and Boot Camp,33.84114,-118.25388,1
+studio,Already Within,34.15718,-118.63877,1
+studio,Crescent Yoga,34.18395,-118.15949,1
+studio,Headway Boxing,34.13927,-118.20084,1
+studio,Cloud Nine Yoga Long Beach,33.76542,-118.15817,1
+studio,Tru Boxing Gym,34.08402,-118.34426,1
+studio,Form and Movement Pilates,33.74728,-118.11486,1
+studio,Kundalini Yoga with Yogi Arvindpal,34.16745,-118.29797,1
+studio,Round Willow Yoga,33.89989,-118.41729,1
+studio,Studio Metamorphosis,34.14432,-118.13651,1
+studio,Body & Brain Yoga Tai Chi,34.16195,-118.31290,1
+studio,Zen Yoga West Hollywood,34.08939,-118.37684,1
+studio,LIN Studio,34.06373,-118.29316,1
+studio,Craniosacral Therapy,34.20219,-118.22806,1
+studio,The Core Center Pilates Studio,34.05234,-118.47368,1
+studio,Coronel Boxing,34.24699,-118.41983,1
+studio,Indigo Yoga House,34.17966,-118.13164,1
+studio,Stretching First,34.09407,-118.32764,1
+studio,Love Yoga Venice,33.99875,-118.46297,1
+studio,Foxy and Fierce Women's Kickboxing Bootcamp,34.09847,-118.34500,1
+studio,Free Spirit Boxing & Fitness,34.05210,-118.37061,1
+studio,WundaBar Pilates,34.20567,-118.22836,1
+studio,Flash Boxing Gym,34.18492,-118.46668,1
+studio,Astro Gong Yoga,34.07499,-118.34434,1
+studio,Peachy Strong,34.15493,-118.13201,1
+studio,Family Wellness Studio,33.92063,-118.41608,1
+studio,Humankind Pilates,34.06341,-118.38378,1
+studio,Seal Beach Pilates,33.74451,-118.10033,1
+studio,Malibu Beach Pilates,34.03849,-118.67518,1
+studio,Light on Yoga,34.20336,-118.22805,1
+studio,Flow Garden Yoga & Meditation,34.26741,-118.53701,1
+studio,YogaSix,33.78176,-118.06988,1
+studio,Naam Yoga La,34.01853,-118.49704,1
+studio,Phoenix Classical Pilates,34.03403,-118.47931,1
+studio,Velocity Boot Camp,34.10139,-118.27299,1
+studio,Training Mate Glendale,34.17268,-118.27949,1
+studio,Burn Cycling,33.97896,-118.35760,1
+studio,Basi Pilates Studio,34.22123,-118.23543,1
+studio,Sankalp Yoga Shala,33.86865,-118.08175,1
+studio,Wonderfully Fit,33.83462,-118.16824,1
+studio,Hands On Pilates,34.04979,-118.43299,1
+studio,Modo Yoga La - West,33.99081,-118.44776,1
+studio,Guv'nors Boxing Club,33.78248,-118.17124,1
+studio,LuvMe Fitness,34.09837,-118.26057,1
+studio,White House Pilates Redondo Beach,33.82329,-118.38493,1
+studio,West Hollywood Pilates,34.08441,-118.33894,1
+studio,Yoga with Randi,33.80454,-118.32859,1
+studio,Pilates By Gail,34.15076,-118.41091,1
+studio,Mixtape Boxing DTLA,34.03170,-118.22910,1
+studio,Hunt Pilates LLC,34.15286,-118.46895,1
+studio,The Yoga Doctors Institute,34.03127,-118.44678,1
+studio,Training Mate,34.02973,-118.38293,1
+studio,Ripple FX Fitness,33.95419,-118.09915,1
+studio,Sky Yoga L.A.,34.05627,-118.42650,1
+studio,LA Boxing and Fitness,33.99479,-118.12028,1
+studio,Boot Camp Pasadena,34.17728,-118.13181,1
+studio,Mighty Pilates Los Angeles,34.02693,-118.50224,1
+studio,Radiant Strength,33.87302,-118.37615,1
+studio,The Yoga Harbor,33.83268,-118.31485,1
+studio,Yoga On The Beach,33.83225,-118.38713,1
+studio,Bikram Yoga Studio,34.18696,-118.41212,1
+studio,Jazzercise,33.86101,-118.39467,1
+studio,Ananda South Bay,33.80947,-118.35178,1
+studio,Love Your Core Pilates & More,33.80258,-118.35153,1
+studio,HIITLATES,33.82208,-118.10700,1
+studio,Team Watson Boxing Club,34.19401,-118.50212,1
+studio,Happy Kat Yoga,34.14767,-118.42862,1
+studio,Yoga Education Institute,34.15870,-118.63467,1
+studio,Yoga Blend,34.17397,-118.32957,1
+studio,Natural Pilates - Brentwood,34.07262,-118.46865,1
+studio,Energy House Movement and Meditation,33.75601,-118.11968,1
+studio,Breakthrough Pilates,34.09063,-118.35292,1
+studio,Pop Physique Woodland Hills,34.16530,-118.62665,1
+studio,Back For Yoga,33.91863,-118.41635,1
+studio,Phitosophy,34.18117,-118.30943,1
+studio,Wave Studio,33.80796,-118.35587,1
+studio,The Bar Method,34.16720,-118.58980,1
+studio,Pilates Mind,34.05039,-118.30878,1
+studio,Movement Revolution,34.04701,-118.49050,1
+studio,Atomic Boxing,33.75147,-118.30879,1
+studio,Fit Culture Pilates,33.72211,-118.31059,1
+studio,30 Minute Hit,33.81006,-118.06400,1
+studio,Kundalini LA,34.05120,-118.38435,1
+studio,Casillas Boxing Gym,33.91741,-118.16917,1
+studio,Kickboxing Club Fitness,33.84748,-118.13631,1
+studio,YOGAqua,33.98243,-118.45637,1
+studio,Yoga Loft LA,34.16712,-118.59545,1
+studio,S&J Fitness and Kickboxing,33.85935,-118.10687,1
+studio,The Exercise Co,34.14295,-118.40334,1
+studio,Grace Bhan Pilates,34.22564,-118.24256,1
+studio,West La Pilates,34.03114,-118.42098,1
+studio,Kp Pilates Plus Long Beach,33.76990,-118.19313,1
+studio,AVENIR-BURBANK,34.16950,-118.31111,1
+studio,uMove Pilates,34.16905,-118.13567,1
+studio,Petramale Boxing,34.07595,-118.35173,1
+studio,Personal Pilates,34.17541,-118.34702,1
+studio,XRCYZE,34.09203,-118.38073,1
+studio,HIITLATES,33.90426,-118.08245,1
+studio,One Life Yoga,34.13643,-118.13257,1
+studio,Be Kind Studios Malibu,34.03848,-118.68731,1
+studio,Suicide Boxing + Fitness,34.28617,-118.44556,1
+studio,NGBA Boxing,33.92202,-118.18684,1
+studio,Evoleros Studio,34.16710,-118.58164,1
+studio,Vive L.A. Yoga,33.72207,-118.31071,1
+studio,Kule Yoga & Ayurveda,34.14940,-118.12579,1
+studio,Uprising Yoga At SBCC,33.77685,-118.26338,1
+studio,BoxingRx Glendale,34.17272,-118.27975,1
+studio,The Bar Method Pasadena,34.14512,-118.15113,1
+studio,Freespirit Yoga,33.82946,-118.18464,1
+studio,AZ I AM,34.01839,-118.49722,1
+studio,White House Pilates Redondo Beach,33.88722,-118.40316,1
+studio,Nova Pilates,34.06525,-118.46952,1
+studio,Cycle Crazz,34.25696,-118.59129,1
+studio,Celebrate Life Pilates,33.80960,-118.32791,1
+studio,Archetype Yoga,34.14570,-118.13728,1
+studio,Ofie's Elite Physiques,33.74821,-118.40644,1
+studio,Arhanta Yoga Los Angeles,34.16709,-118.36066,1
+studio,Peak Pilates,33.98903,-118.45956,1
+studio,Jayamon Center,34.16749,-118.53237,1
+studio,YogaTalk Global Network,34.05339,-118.24987,1
+studio,Ya Motha's House,34.08288,-118.29516,1
+studio,My Pilates Place,34.14323,-118.39780,1
+studio,Beach Cities Yoga,33.86061,-118.39923,1
+studio,Body & Brain Yoga Tai Chi,34.06215,-118.31355,1
+studio,ROAM Frogtown,34.09210,-118.23770,1
+studio,Tru Boxing,34.05362,-118.34335,1
+studio,The Bar Method Studio City,34.14193,-118.37511,1
+studio,H2yOga,34.05688,-118.35909,1
+studio,The Camp Transformation Center,34.17496,-118.31750,1
+studio,Lagree Fitness Studio,34.07824,-118.37671,1
+studio,Crank Addictive Cycling & Fitness,34.25737,-118.59908,1
+studio,The Wellness Of Oz,34.18421,-118.33628,1
+studio,Wolf Wellness,33.95933,-118.41926,1
+studio,Studio Om,34.03429,-118.28362,1
+studio,Le Studio,34.16122,-118.15757,1
+studio,Prevail Bootcamp,34.16038,-118.50423,1
+studio,T3 Beach Fitness,33.96322,-118.45082,1
+studio,HIIT Factory LA,34.11234,-118.18741,1
+studio,Chrysalis Yoga,33.77196,-118.14406,1
+studio,Pür Joy Yoga,34.10577,-118.28725,1
+studio,Eden By Eden Sassoon Pilates,34.06791,-118.37662,1
+studio,South L.A. Boxing Gym,33.99561,-118.27446,1
+studio,Grace Anatomy Pilates,34.15043,-118.40458,1
+studio,Hot Yoga Pasadena,34.14623,-118.10755,1
+studio,True Pilates Santa Monica,34.03429,-118.49247,1
+studio,MeshYoga,34.08338,-118.37587,1
+studio,Fitness and Fun Transformation Center,33.80703,-118.30350,1
+studio,Fitmix Studio,34.11623,-118.26232,1
+studio,Body By Lagree,34.15769,-118.14718,1
+studio,The Camp Transformation Center,33.94005,-118.13248,1
+studio,Align Studio,34.17218,-118.55763,1
+studio,Vernice Vita,33.88761,-118.39838,1
+studio,PEDAL,34.20559,-118.22733,1
+studio,Hot 8 Yoga,34.02832,-118.38567,1
+studio,Ashtanga Narayani,34.11655,-118.13995,1
+studio,Devon Pilates,34.07604,-118.35174,1
+studio,Aleva Studios,34.17508,-118.31746,1
+studio,Samata International Yoga & Health Institute,33.99079,-118.43788,1
+studio,The Mystic Rebel Healing Collective,34.04767,-118.24932,1
+studio,Sweat Pilates - MV,34.01000,-118.43860,1
+studio,Rise Movement Studio,34.08079,-118.38672,1
+studio,Live Art Pilates,34.04465,-118.41968,1
+studio,Pop Physique San Marino,34.12110,-118.10744,1
+studio,EXF Boxing & Kickboxing,33.89856,-118.35305,1
+studio,G:50 Studio,34.07302,-118.37535,1
+studio,COCO HOUSE,34.07044,-118.40020,1
+studio,Yogalution Movement & Ayurveda,33.76817,-118.17581,1
+studio,SPIN Movement,34.12258,-118.10501,1
+studio,Sivananda Yoga Vedanta Center Los Angeles,34.02459,-118.48222,1
+studio,Flash Enterprises Boxing Academy,34.21399,-118.46345,1
+studio,The Lotus Spiritual Center Long Beach,33.77235,-118.14097,1
+studio,Pilates Studio 1007,34.02404,-118.49245,1
+studio,In Movement Pilates,34.07594,-118.35187,1
+studio,Iyengar Yoga Therapeutics,34.07412,-118.38391,1
+studio,BACE: The Fitness Tailgate,34.15655,-118.43381,1
+studio,Pilates 80/20™,34.02671,-118.43098,1
+studio,Pilates by Sky One Eleven,34.06168,-118.13316,1
+studio,Hekmat Studio,34.16090,-118.50852,1
+studio,Nubody Pilates,34.19105,-118.43758,1
+studio,KV Lagree Studio ENCINO,34.15831,-118.49773,1
+studio,Mind-Body Fitness Pilates Studio,34.09774,-118.27321,1
+studio,Duo Sculpt,33.88543,-118.12543,1
+studio,Starr Pilates,34.08339,-118.30995,1
+studio,Sazón Pilates Studio,33.88194,-118.12569,1
+studio,Fit Bump Barre,33.96872,-118.45405,1
+studio,Karen Lord Pilates Movement Redondo,33.84850,-118.38810,1
+studio,The Mindry,34.03552,-118.68389,1
+studio,Tight by Tati | Pilates Reformer Studio,34.16824,-118.60414,1
+studio,The Pilates Nook,33.88711,-118.40283,1
+studio,Let's Pilates,34.05234,-118.31593,1
+studio,FreedOhm Wellness,33.79632,-118.12289,1
+studio,Brahma Kumaris Raja Yoga Center,33.74017,-118.09766,1
+studio,pedal_lab,33.80732,-118.06865,1
+studio,LA Boxing Gym,34.04980,-118.24351,1
+studio,Pilates Pasadena,34.14942,-118.12210,1
+studio,Wellborn Lifestyles,34.14853,-118.43201,1
+studio,Aura.studio,34.11634,-118.27929,1
+studio,Pilates Place Hermosa Beach,33.86487,-118.39598,1
+studio,Motivate Sunset - A Lagree Fitness Studio,34.09845,-118.36196,1
+studio,Lagree by Jennee,34.06224,-118.44722,1
+studio,Alegre Spinning Studio,34.07619,-118.29209,1
+studio,Berry Pilates - Specialized Pilates with Sweet Results,34.08573,-118.34423,1
+studio,BarreWorks Studio,34.05287,-118.46695,1
+studio,3 Wellness Home,34.13720,-118.25725,1
+studio,SaltRock Wellness,33.92313,-118.40435,1
+studio,Roam Los Angeles,34.08308,-118.28439,1
+studio,Crown Control Pilates,34.05157,-118.43206,1
+studio,Bodyshop Studio Pilates & Fitness,34.03343,-118.22978,1
+studio,Jaxon Boxing Gear,33.98985,-118.25970,1
+studio,Vitality Movement Academy 活學社,34.04037,-118.14328,1
+studio,TaraYoga,34.14939,-118.14582,1
+studio,HOTWORX,33.81146,-118.11520,1
+studio,Atwater Kundalini Yoga,34.11704,-118.26232,1
+studio,glō Active,34.00034,-118.44075,1
+studio,Art of Living,34.06586,-118.45974,1
+studio,Sunset Core,34.02091,-118.45287,1
+studio,The Movement Boxing,33.90241,-118.32732,1
+studio,Speir Pilates Westside,33.99112,-118.46702,1
+studio,Gloot Pilates,34.01922,-118.11390,1
+studio,Yogis Anonymous,34.01726,-118.49929,1
+studio,Common Ground Pilates - Long Beach Studio,33.78183,-118.15036,1
+studio,Manny Pacquiao Promotions,34.07027,-118.40509,1
+studio,Mike's Gym Kickboxing Los Angeles,34.01255,-118.49601,1
+studio,Morning Wellness Club,34.08996,-118.39280,1
+studio,Hieroglyphics Yoga Studio,34.19747,-118.15914,1
+studio,Flow Pilates,34.05993,-118.28609,1
+studio,Yogala Studios,34.08492,-118.25288,1
+studio,Svelte Studio,33.89408,-118.39637,1
+studio,Cardio Barre Eagle Rock,34.13973,-118.20088,1
+studio,Henry Tillman Championship Boxing Club,33.83235,-118.26452,1
+studio,Heal and Soul Studio,34.15813,-118.49321,1
+studio,Sumatox Fitness,34.17246,-118.42357,1
+studio,YOGAthletica,34.05770,-118.46659,1
+studio,Malibu Colony Pilates,34.03508,-118.69463,1
+studio,Toluca Lake Pilates,34.15198,-118.35323,1
+studio,Create Yoga,34.03500,-118.47164,1
+studio,Turquoise + Salt,34.29584,-118.45558,1
+studio,Lulu Yoga,33.76299,-118.13364,1
+studio,Pop Physique,34.08910,-118.27643,1
+studio,Yoga Vibe at The Village,34.17291,-118.28042,1
+studio,Yoga Beyond the Mat,34.10590,-118.17535,1
+studio,Evolutionary Motion,34.06542,-118.38477,1
+studio,Village Life Pilates,34.06998,-118.38402,1
+studio,Hatha Yoga Los Angeles,34.05941,-118.39992,1
+studio,Fit Body Boot Camp,34.25545,-118.50174,1
+studio,Morning Crunch Boot Camp,34.07558,-118.35415,1
+studio,Moonstruck Pilates,34.04545,-118.55179,1
+studio,Neaumix Fit Long Beach,33.77184,-118.14546,1
+studio,Urban Fitness Pilates Studio,34.20206,-118.19284,1
+studio,Yogarami,34.19343,-118.36517,1
+studio,Will Harding's Beast Nation Boot Camp,34.16731,-118.37264,1
+studio,Gio's Brooklyn Boxing Club,34.18079,-118.30830,1
+studio,Naked Yoga LA,34.00180,-118.46856,1
+studio,RepScheme Bootcamp,34.23945,-118.56089,1
+studio,Jeopardy Boxing Gym,34.28531,-118.42344,1
+studio,Jrh Boxing Academy,33.92452,-118.36106,1
+studio,Robertson Yoga Studio,34.07421,-118.38430,1
+studio,Fundamental Pilates,34.02190,-118.46068,1
+studio,Yoga on Main / Seal Beach,33.74400,-118.10252,1
+studio,Glow Lagree,34.14718,-118.69860,1
+studio,Wellborn Lifestyles,34.15133,-118.39727,1
+studio,ShapeShift Pilates Studio,33.82916,-118.38494,1
+studio,Circuit Pilates,34.10275,-118.32508,1
+studio,Solates By Samantha,34.09238,-118.38003,1
+studio,Yun Mansion,34.10312,-118.09482,1
+studio,Roc Steady Pilates,33.81924,-118.38569,1
+studio,Avenir-Glassell Park,34.11628,-118.23620,1
+studio,Prem Yoga,33.81234,-118.29792,1
+studio,KV Lagree Studio PORTER RANCH,34.27561,-118.56284,1
+studio,"64 Yogini Temple, Kriya Babaji Ashram",33.89890,-118.10248,1
+studio,Blue Garage Pilates,34.05430,-118.40340,1
+studio,Latigo Boxing Club,33.84436,-118.08123,1
+studio,Neuroboxing Pasadena,34.14692,-118.14850,1
+studio,Boxing Gym,33.97399,-118.15609,1
+studio,Rumi Studio,34.14668,-118.42473,1

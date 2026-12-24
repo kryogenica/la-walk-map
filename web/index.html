@@ -40,6 +40,9 @@ label.f{display:block;font-weight:600;font-size:15px;margin-top:14px}
 .eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.eye:hover i{border-color:var(--ink);color:var(--ink)}.eye[aria-pressed=true] i{background:var(--mark);border-color:#fff;color:#fff;box-shadow:0 0 0 2px var(--mark)}
 #busk{display:flex;gap:12px;margin-top:8px;border-top:1px solid var(--line);padding-top:7px;align-items:center;flex-wrap:wrap}#busk span{display:flex;gap:5px;align-items:center}#busk span::before{content:"";width:18px;background:var(--ink);height:var(--h)}
 .cat.off .nm,.cat.off .w{opacity:.5}
+.kindhead{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.kindhead h3{font-size:15px;font-weight:700;margin:0}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.kinds label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;min-height:36px;font-size:15px;line-height:1.2;cursor:pointer}.kinds .wide{grid-column:1/-1}.kinds small{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+@media (pointer:coarse){.kinds label{min-height:44px}}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.fix{flex:none}
 .area,.pin{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:10px;align-items:center;width:100%;background:none;border-top:1px solid var(--line);border-radius:0;text-align:start;padding:8px 0;line-height:1.2}
 .pin{grid-template-columns:minmax(0,1fr) 44px 74px;cursor:default}.pin:hover{background:none}.pin>button:first-child{background:none;padding:4px 0;text-align:start}

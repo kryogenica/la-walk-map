@@ -14,7 +14,7 @@ BBOX = (-118.70, 33.70, -118.06, 34.345)
 
 COLS = {
     "transportation/segment": ["id", "names", "subtype", "class", "subclass", "connectors", "access_restrictions", "road_flags", "geometry"],
-    "places/place": ["id", "names", "brand", "categories", "taxonomy", "basic_category", "confidence", "operating_status", "websites", "addresses", "geometry"],
+    "places/place": ["id", "names", "brand", "categories", "taxonomy", "basic_category", "confidence", "operating_status", "websites", "addresses", "sources", "geometry"],
     "base/land_use": ["id", "names", "subtype", "class", "source_tags", "geometry"],
     "base/water": ["id", "names", "subtype", "class", "geometry"],
     "base/infrastructure": ["id", "names", "subtype", "class", "geometry"],

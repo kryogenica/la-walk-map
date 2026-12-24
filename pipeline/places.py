@@ -5,6 +5,7 @@ Writes sets/<id>.csv (name,lat,lon,count), directory.csv, shapes.json and hoods.
 import csv, json, os, re, sys, time
 from collections import Counter, defaultdict
 import duckdb, numpy as np, shapely
+import gyms
 from scipy.spatial import cKDTree
 from access import Access
 from graph import W, S, E, N, MX, MY, UNIT, to_xy, quant
@@ -129,7 +130,7 @@ def main(raw, out):
     one = {}
     for p in la: one.setdefault(" ".join(norm(w) for w in p["addr"].split(",")[0].split()[:2]), p)
     la = dedupe([("LA Fitness, " + re.sub(r"(\d)Th\b", r"\1th", p["addr"].split(",")[0].title()), p["lat"], p["lon"]) for p in one.values()], 300, key=lambda r: "")
-    save("gyms", la)
+    gyms.save(gyms.gyms(raw, [r for r in la if W < r[2] < E and S < r[1] < N]), out)
 
     st = [r for r in dedupe([(p["n"], p["lat"], p["lon"]) for p in P if p["bc"] in STREET and p["conf"] >= .7], 80)]
     grid = defaultdict(list)

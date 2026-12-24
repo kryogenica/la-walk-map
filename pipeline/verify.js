@@ -3,7 +3,7 @@ const fs = require("fs"), { Engine } = require("../web/engine.js"), dir = proces
 const t = (n, f) => { const a = performance.now(), r = f(); console.log(n.padEnd(28), (performance.now() - a | 0) + " ms"); return r; };
 const b = fs.readFileSync(dir + "/graph.bin"), buf = b.buffer.slice(b.byteOffset, b.byteOffset + b.length);
 const eng = t("load", () => new Engine(JSON.parse(fs.readFileSync(dir + "/graph.json")), buf));
-const csv = f => fs.readFileSync(`${dir}/sets/${f}.csv`, "utf8").trim().split("\n").slice(1).map(l => { const p = l.split(","), n = p.length; return { name: p.slice(0, n - 3).join(","), lat: +p[n - 3], lon: +p[n - 2], count: +p[n - 1] }; });
+const csv = f => fs.readFileSync(`${dir}/sets/${f}.csv`, "utf8").trim().split("\n").slice(1).map(l => { const p = l.split(","), n = p.length; return { kind: f === "gyms" && p[0], name: p.slice(0, n - 3).join(","), lat: +p[n - 3], lon: +p[n - 2], count: +p[n - 1] }; }).filter(p => !p.kind || p.kind === "la-fitness");
 const grid = t("grid 200 m", () => eng.setGrid(200)), K = { supermarkets: 1, coffee: 3, gyms: 1, rail: 1, bus: 1, parks: 1, hikes: 1, shops: 20 }, D = {};
 console.log("squares with a street", grid.edge.filter(e => e >= 0).length, "of", grid.edge.length);
 for (const k in K) { const p = csv(k); const miss = eng.setPlaces(k, p); if (miss) console.log(k, "off the network:", miss); D[k] = t(k + " k=" + K[k], () => eng.gridDistances(k, K[k])); }

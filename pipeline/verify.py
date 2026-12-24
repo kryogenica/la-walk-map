@@ -13,7 +13,7 @@ f = np.r_[True, (np.diff(a) != 0) | (np.diff(b) != 0)]
 G = coo_matrix((l[f], (a[f], b[f])), shape=(len(ids),) * 2).tocsr()
 tree = cKDTree(pos)
 def sources(name):
-    p = to_xy(np.array([[float(r["lon"]), float(r["lat"])] for r in csv.DictReader(open(f"{data}/sets/{name}.csv"))]))
+    p = to_xy(np.array([[float(r["lon"]), float(r["lat"])] for r in csv.DictReader(open(f"{data}/sets/{name}.csv")) if r.get("kind", "la-fitness") == "la-fitness"]))
     d, i = tree.query(p); return d, i
 J = json.load(open(sample)); S = J["out"]; P = to_xy(np.array([[s["lon"], s["lat"]] for s in S])); sd, si = tree.query(P)
 for name, key in (("gyms", "gym"), ("supermarkets", "market")):
@@ -22,7 +22,7 @@ for name, key in (("gyms", "gym"), ("supermarkets", "market")):
     ref = D.min(0) + sd
     mine = np.array([s[key] if s[key] is not None else np.inf for s in S], float)
     k = np.isfinite(ref) & np.isfinite(mine); e = np.abs(ref[k] - mine[k])
-    fly = np.array([np.hypot(*(P - to_xy(np.array([[float(r["lon"]), float(r["lat"])]]))).T) for r in csv.DictReader(open(f"{data}/sets/{name}.csv"))]).min(0)
+    fly = np.array([np.hypot(*(P - to_xy(np.array([[float(r["lon"]), float(r["lat"])]]))).T) for r in csv.DictReader(open(f"{data}/sets/{name}.csv")) if r.get("kind", "la-fitness") == "la-fitness"]).min(0)
     print(name, k.sum(), "compared; difference median %.0f m, 90th pct %.0f m, max %.0f m" % (np.median(e), np.percentile(e, 90), e.max()),
           "| walk vs straight line %.2fx" % np.median(mine[k] / fly[k]))
 g, f = (to_xy(np.array([[x["lon"], x["lat"]] for x in J[k]])) for k in ("goals", "pairs"))
