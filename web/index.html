@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LA walk map</title>
+<meta name="claude:search" content="An interactive heat map of Los Angeles that scores every grid square by real walking time, along streets and footpaths, to the places its owner cares about: supermarkets, coffee, gyms, transit, parks and hikes. You weight categories, edit each list of places, click a spot for its routes, and compare saved spots. A walkability or walk score map for choosing where to live.">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b181c);--ink:light-dark(#1d171b,#f4eef2);--dim:light-dark(#6a5f66,#ada2a9);--line:light-dark(#e2dce0,#39333a);--soft:light-dark(#f5f1f3,#262127);
+--hot:light-dark(#b3125f,#ff86bd);--onhot:light-dark(#fff,#2b0416);--land:light-dark(#eceaea,#141216);--water:light-dark(#cfdbe0,#0c1a20);--green:light-dark(#d9e4d0,#18221a);
+--park:light-dark(#b9d6a3,#2c4a2e);--parkink:light-dark(#2f6124,#a5d69a);--road:light-dark(#fff,#4a434b);--fwy:light-dark(#b9b0b4,#6b626b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Overpass,"Highway Gothic",Arial,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,34vw,430px);overflow:hidden}
+#map{position:relative;background:var(--land);overflow:hidden;height:100%}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;outline-offset:-3px}
+#panel{height:100%;overflow-y:auto;padding:20px 20px 40px;border-left:1px solid var(--line)}
+h1{font-size:32px;font-weight:800;line-height:1.05;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:20px;font-weight:800;line-height:1.2;margin:0}
+p{margin:0}.dim{color:var(--dim);font-size:14px}
+section{margin-top:26px}section>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--soft);border:0;border-radius:6px;min-height:44px;padding:8px 14px;font-weight:600}
+button:hover{background:var(--line)}button.go{background:var(--hot);color:var(--onhot)}button.go:hover{filter:brightness(1.08)}
+button.text{background:none;padding:8px 4px;color:var(--hot);text-align:start}button.text:hover{text-decoration:underline}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input[type=text],input[type=search],textarea,select{width:100%;min-height:44px;background:var(--bg);border:1px solid light-dark(#a79da3,#6a6069);border-radius:6px;padding:8px 12px}
+textarea{min-height:92px;resize:vertical}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--hot);cursor:pointer}
+input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--hot);flex:none;cursor:pointer}
+label.f{display:block;font-weight:600;font-size:15px;margin-top:14px}
+.cat{display:grid;grid-template-columns:22px minmax(0,1fr) 74px;column-gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.cat .nm{background:none;padding:4px 0;min-height:44px;text-align:start;line-height:1.2}.cat .nm:hover{color:var(--hot)}.cat .nm small{display:block;font-weight:400;font-size:13px;color:var(--dim);margin-top:2px}
+.cat .w{grid-column:2/4;display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:12px;align-items:center;font-size:14px}
+.cat .edit{padding:8px 6px;font-size:15px}.cat.off .nm,.cat.off .w{opacity:.5}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.fix{flex:none}
+.area,.pin{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:10px;align-items:center;width:100%;background:none;border-top:1px solid var(--line);border-radius:0;text-align:start;padding:8px 0;line-height:1.2}
+.pin{grid-template-columns:minmax(0,1fr) 44px 74px;cursor:default}.pin:hover{background:none}.pin>button:first-child{background:none;padding:4px 0;text-align:start}
+.area b{font-size:18px;font-weight:800}.area small,.pin small{display:block;font-weight:400;font-size:13px;color:var(--dim)}.area strong,.pin strong{font-size:22px;font-weight:800;text-align:end}
+#spot{background:var(--soft);margin:18px -20px 0;padding:18px 20px}
+#spot .top{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;gap:14px;align-items:center}#spot .big{font-size:56px;font-weight:800;line-height:1;letter-spacing:-.03em}
+#spot .top button{padding:0;background:none;font-size:26px;line-height:1}
+.leg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;background:none;text-align:start;padding:8px 0;border-top:1px solid var(--line);border-radius:0;min-height:0;line-height:1.25}
+.leg>:nth-child(even){text-align:end}.leg:hover{background:none;color:var(--hot)}.leg[aria-pressed=true]{color:var(--hot)}.leg small{font-weight:400;font-size:13px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{grid-column:1/3;height:6px;border-radius:0 4px 4px 0;background:var(--line);margin-top:4px}.bar i{display:block;height:100%;background:var(--hot);border-radius:0 4px 4px 0}
+.list{margin-top:8px;max-height:340px;overflow-y:auto;border-block:1px solid var(--line)}
+.list>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.25}.list>div:last-child{border:0}
+.list .go2{background:none;text-align:start;padding:6px 0;font-weight:400}.list small{display:block;color:var(--dim);font-size:13px}
+#pick{position:absolute;top:12px;left:12px;width:min(270px,calc(100% - 84px));display:block}#pick select{box-shadow:0 1px 5px #0004;font-weight:600}
+#zoom{position:absolute;top:12px;right:12px;display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:22px;background:var(--bg);box-shadow:0 1px 5px #0004}
+#key{position:absolute;left:12px;bottom:12px;background:var(--bg);padding:9px 12px;border-radius:6px;width:min(260px,calc(100% - 24px));font-size:13px;box-shadow:0 1px 5px #0004}
+#ramp{height:10px;border-radius:2px;margin:5px 0 3px}#key div:last-child{display:flex;justify-content:space-between}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:5px;font-size:14px;line-height:1.25;max-width:230px;display:none;z-index:2}#tip b{font-weight:800}
+#wait{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;background:var(--land);padding:24px;z-index:3}#wait progress{width:min(300px,70vw);accent-color:var(--hot)}
+#busy{position:absolute;top:66px;left:12px;background:var(--bg);padding:6px 12px;border-radius:6px;font-size:14px;box-shadow:0 1px 5px #0004}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;z-index:9;max-width:calc(100vw - 32px);font-size:15px;min-height:48px}
+#toast button{background:none;color:inherit;text-decoration:underline}
+[hidden]{display:none!important}
+@media(max-width:699px){body{display:block;overflow:auto;height:auto}#map{height:58vh;height:58svh}#panel{height:auto;overflow:visible;border:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<main id="map">
+  <canvas id="cv" tabindex="0" role="application" aria-label="Map of Los Angeles coloured by score. Arrow keys move, plus and minus zoom, Enter inspects the centre."></canvas>
+  <label id="pick"><select id="colour" aria-label="Colour the map by"></select></label>
+  <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" aria-label="Show all of LA" style="font-size:15px">All</button></div>
+  <div id="busy" role="status" hidden></div>
+  <div id="key"><div id="keyt"></div><div id="ramp"></div><div><span id="k0"></span><span id="k1"></span></div></div>
+  <div id="tip"></div>
+  <div id="wait"><h2>Loading LA’s streets</h2><progress id="bar" max="1" value="0"></progress><p class="dim" id="waitt">Getting the walking network</p></div>
+</main>
+<aside id="panel">
+  <div id="home">
+    <h1>LA walk map</h1>
+    <p class="dim">Every square is scored 0 to 100 by how long it takes to walk, along real streets and paths, to the places you care about. Click the map to inspect a spot.</p>
+    <div id="spot" hidden></div>
+    <section><header><h2>What matters to you</h2></header><div id="cats"></div>
+      <form id="newcat" class="row" style="margin-top:12px"><input type="text" id="newname" maxlength="40" placeholder="New category, e.g. Climbing gyms" aria-label="New category name"><button class="fix go">Add</button></form></section>
+    <section><header><h2>Best areas</h2></header><p class="dim" id="areanote">Ranked by the best fifth of each area’s squares.</p><div id="areas"></div></section>
+    <section><header><h2>Saved spots</h2></header><div id="pins"></div></section>
+    <section><header><h2>Settings</h2></header>
+      <label class="f" for="speed">Walking speed: <span id="speedv"></span></label><input type="range" id="speed" min="3" max="6.5" step="0.1">
+      <label class="f" for="size">Grid square</label><select id="size"><option value="100">100 m, about half a block (slower)</option><option value="200">200 m, about one block</option><option value="400">400 m, a few blocks</option></select>
+      <p class="dim" style="margin-top:16px">Streets and places: Overture Maps, December 2026, including OpenStreetMap data (© OpenStreetMap contributors). Rail entrances and bus timetables: LA Metro. Place listings can be out of date, and hills and waits at crossings are not counted. Parks are green blocks you can walk into: named parks, recreation grounds, dog parks, gardens and nature reserves of any size, and unnamed parks of an acre or more. Golf courses, cemeteries and school fields don’t count.</p></section>
+  </div>
+  <div id="editor" hidden></div>
+</aside>
+<div id="toast" role="status" hidden></div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

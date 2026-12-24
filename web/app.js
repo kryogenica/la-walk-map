@@ -1,0 +1,490 @@
+"use strict";
+{
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); for (const k in props) if (k.includes("-")) n.setAttribute(k, props[k]); n.append(...kids.filter(k => k != null)); return n; };
+
+/* Starter categories. good = minutes for full points, max = minutes at which points reach zero, k = how many places count. */
+const STARTERS = [
+  { id: "supermarkets", name: "Supermarkets", unit: "stores", weight: 9, good: 5, max: 20, k: 1 },
+  { id: "shops", name: "Shops and restaurants", unit: "places", weight: 8, good: 4, max: 15, k: 20 },
+  { id: "coffee", name: "Coffee shops", unit: "shops", weight: 6, good: 5, max: 15, k: 3 },
+  { id: "gyms", name: "LA Fitness", unit: "gyms", weight: 6, good: 10, max: 30, k: 1 },
+  { id: "rail", name: "Metro rail entrances", unit: "entrances", weight: 7, good: 6, max: 20, k: 1 },
+  { id: "bus", name: "Frequent bus stops", unit: "stops", weight: 4, good: 4, max: 12, k: 1 },
+  { id: "parks", name: "Parks", unit: "ways in", weight: 6, good: 5, max: 20, k: 1 },
+  { id: "hikes", name: "Trailheads", unit: "trailheads", weight: 3, good: 15, max: 45, k: 1 }];
+const FIELDS = ["name", "unit", "weight", "good", "max", "k", "must", "on", "base", "order", "added", "removed"];
+const KM = 1.60934;
+let cats = STARTERS.map((c, i) => ({ must: false, on: true, base: true, starter: true, order: i, added: [], removed: [], ...c }));
+let pins = [], conf = { speed: 4.8, size: 200 };
+let meta, G, shapes, hoodOf, grid = null, total = null, top1 = 1, areas = [];
+let spot = null, colour = "all", editing = null, adding = false, focusLeg = null;
+const files = {};                                       // starter places by category id
+const cat = id => cats.find(c => c.id === id);
+const key = p => p.name + "|" + p.lat + "|" + p.lon;
+const places = c => { const gone = new Set(c.removed); return [...(c.base && files[c.id] || []).filter(p => !gone.has(key(p))), ...c.added]; };
+const tally = c => c.list ? c.list.reduce((s, p) => s + (p.count || 1), 0) : 0;
+const mins = dm => dm / 10 / (conf.speed * 1000 / 60);
+const points = (m, c) => m <= c.good ? 1 : m >= c.max ? 0 : (c.max - m) / (c.max - c.good);
+const showMin = m => m < 1 ? "under 1 min" : Math.round(m) + " min";
+
+/* ---------- worker ---------- */
+const worker = new Worker("engine.js"), calls = new Map(); let callNo = 0;
+worker.onmessage = ({ data: [no, r, err] }) => { const [ok, bad] = calls.get(no); calls.delete(no); err ? bad(Error(err)) : ok(r); };
+const ask = (op, ...a) => new Promise((ok, bad) => { calls.set(++callNo, [ok, bad]); worker.postMessage([callNo, op, ...a]); });
+let pending = 0;
+const busy = (d, text) => { pending += d; $("busy").hidden = !pending; if (text) $("busy").textContent = text; };
+
+const plain = v => JSON.stringify(v, (_, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => a < b ? -1 : 1)) : x);
+
+/* ---------- saving: the artifact's database, or this browser if there is none ---------- */
+const store = {
+  db: null, last: {}, timers: {},
+  async open() {
+    try { this.db = await Promise.race([window.claude?.use?.("db") ?? null, new Promise(r => setTimeout(r, 10000, null))]); } catch { this.db = null; }
+    if (!this.db) { try { const s = JSON.parse(localStorage.getItem("la-walk-map") || "{}"); for (const p in s) this.take(p, s[p]); } catch {} this.ready = true; return; }
+    for (const col of ["categories", "spots", "settings"]) await new Promise(done => {
+      const t = setTimeout(done, 10000);
+      try {
+        this.db.collection(col).onSnapshot(s => {
+          for (const d of s.docs) this.take(col + "/" + d.id, d.data());
+          if (s.metadata?.fromCache !== true) { this.ready = true; const ids = new Set(s.docs.map(d => d.id)); this.dropped(col, ids); }
+          clearTimeout(t); done();
+        }, () => { clearTimeout(t); done(); this.warn(); });
+      } catch { clearTimeout(t); done(); }
+    });
+  },
+  warn() { toast("Couldn’t reach saved data. Changes may not be kept."); },
+  take(path, data) {
+    const j = plain(data); if (data == null || this.last[path] === j || this.timers[path]) return; this.last[path] = j;
+    const [col, id] = path.split("/"), d = JSON.parse(j);
+    if (col === "settings") { conf = { ...conf, speed: +d.speed || 4.8, size: [100, 200, 400].includes(+d.size) ? +d.size : 200 }; }
+    if (col === "spots") { pins = pins.filter(p => p.id !== id); if (!d.deleted) pins.push({ id, name: String(d.name), lat: +d.lat, lon: +d.lon }); }
+    if (col === "categories") {
+      let c = cat(id); if (d.deleted) { cats = cats.filter(x => x !== c); } else {
+        if (!c) cats.push(c = { id, must: false, on: true, base: false, order: 99, added: [], removed: [], weight: 5, good: 5, max: 20, k: 1, unit: "places", name: id });
+        for (const f of FIELDS) if (f in d) c[f] = d[f];
+        c.added = (c.added || []).map(p => ({ name: String(p.name), lat: +p.lat, lon: +p.lon })).filter(p => isFinite(p.lat) && isFinite(p.lon));
+        cats.sort((a, b) => a.order - b.order);
+      }
+    }
+    if (booted) changedElsewhere();
+  },
+  dropped(col, ids) { if (col === "spots" && booted) { const n = pins.length; pins = pins.filter(p => ids.has(p.id) || this.timers["spots/" + p.id] || !this.last["spots/" + p.id]); if (pins.length !== n) drawPins(); } },
+  put(path, data) {
+    clearTimeout(this.timers[path]);
+    this.timers[path] = setTimeout(async () => {
+      const j = plain(data); delete this.timers[path]; if (this.last[path] === j) return; this.last[path] = j;
+      try {
+        if (this.db) { const [c, id] = path.split("/"); await this.db.collection(c).doc(id).set(JSON.parse(j)); }
+        else { const s = JSON.parse(localStorage.getItem("la-walk-map") || "{}"); s[path] = JSON.parse(j); localStorage.setItem("la-walk-map", JSON.stringify(s)); }
+      } catch { delete this.last[path]; this.warn(); }
+    }, 700);
+  },
+  cat(c) { this.put("categories/" + c.id, Object.fromEntries(FIELDS.map(f => [f, c[f]]))); }
+};
+let booted = false, elsewhere;
+const changedElsewhere = () => { clearTimeout(elsewhere); elsewhere = setTimeout(async () => { drawPins(); setInputs(); if (grid.size !== conf.size) await layGrid(); await refresh(cats.filter(c => c.sig !== sig(c))); if (!editing) drawCats(); }, 200); };
+
+let toastT;
+function toast(text, undo) {
+  $("toast").replaceChildren(text, ...(undo ? [el("button", { textContent: "Undo", onclick: () => { undo(); $("toast").hidden = true; } })] : []));
+  $("toast").hidden = false; clearTimeout(toastT); toastT = setTimeout(() => $("toast").hidden = true, undo ? 8000 : 5000);
+}
+
+/* ---------- scoring ---------- */
+const sig = c => JSON.stringify([c.base, c.added, c.removed, c.k, conf.size]);
+async function refresh(list) {                          // re-measure the categories whose places changed
+  for (const c of [...list].sort((a, b) => b.weight - a.weight)) {
+    const s = sig(c); c.sig = s; busy(1, "Walking to " + c.name + "…");
+    try {
+      c.list = places(c);
+      const missed = await ask("setPlaces", c.id, c.list.map(p => ({ lat: p.lat, lon: p.lon, count: p.count || 1 })));
+      c.missed = missed;
+      const d = c.list.length ? await ask("gridDistances", c.id, c.k) : null;
+      if (c.sig === s && cats.includes(c)) { c.dist = d; c.dk = c.k; c.pts = null; rescore(); }
+    } catch (e) { console.error(e); toast("Couldn’t measure " + c.name + "."); }
+    finally { busy(-1); }
+  }
+  if (spot) inspect(spot.lat, spot.lon, true);
+}
+function measure(c) {
+  const N = grid.nx * grid.ny, out = c.pts = new Float32Array(N), K = c.dk, d = c.dist, k = 1 / (conf.speed * 10000 / 60);
+  const g = c.good, m = c.max, r = 1 / Math.max(.01, m - g);
+  for (let q = 0; q < N; q++) { let s = 0; for (let i = q * K; i < q * K + K; i++) { const t = d[i] * k; if (d[i] === 65535 || t >= m) break; s += t <= g ? 1 : (m - t) * r; } out[q] = s / K; }
+}
+const live = () => cats.filter(c => c.on && c.dist && c.weight > 0);
+let scoreT;
+const rescore = () => { cancelAnimationFrame(scoreT); scoreT = requestAnimationFrame(doScore); };
+function doScore() {
+  if (!grid) return;
+  const N = grid.nx * grid.ny, use = live(); total = new Float32Array(N).fill(-2);
+  for (const c of use) if (!c.pts) measure(c);
+  const W = use.reduce((s, c) => s + c.weight, 0) || 1;
+  top1 = 1;
+  for (let q = 0; q < N; q++) {
+    if (grid.edge[q] < 0) continue;
+    let s = 0; for (const c of use) { const p = c.pts[q]; if (c.must && !p) { s = -1; break; } s += p * c.weight; }
+    total[q] = s < 0 ? -1 : 100 * s / W; if (total[q] > top1) top1 = total[q];
+  }
+  rank(); paint(); drawAreas(); drawPins(); drawKey(); if (spot) drawSpot();
+}
+function rank() {
+  const by = new Map();
+  for (let q = 0; q < total.length; q++) { if (total[q] < 0 || G.ecls[grid.edge[q]] === 7) continue; const h = hoodOf[G.eu[grid.edge[q]]]; if (h === 65535) continue; if (!by.has(h)) by.set(h, []); by.get(h).push(q); }
+  const need = 12 * (200 / grid.size) ** 2;
+  areas = [];
+  for (const [h, qs] of by) if (qs.length >= need) {
+    qs.sort((a, b) => total[b] - total[a]); const n = Math.ceil(qs.length / 5); let s = 0, x = 0, y = 0;
+    for (let i = 0; i < n; i++) { s += total[qs[i]]; x += qs[i] % grid.nx; y += qs[i] / grid.nx | 0; }
+    areas.push({ h, score: s / n, q: qs[0], x: (x / n + .5) * grid.size, y: (y / n + .5) * grid.size });
+  }
+  areas.sort((a, b) => b.score - a.score); areas.length = Math.min(areas.length, 12);
+}
+const hoodName = h => h === 65535 || !shapes.hoods[h] ? "Unnamed area" : shapes.hoods[h][0];
+const hoodCity = h => { const s = shapes.hoods[h]; return s && s[4] && s[4] !== s[0] ? s[4] : ""; };
+const cellLL = q => ({ lat: meta.south + ((q / grid.nx | 0) + .5) * grid.size / meta.my, lon: meta.west + (q % grid.nx + .5) * grid.size / meta.mx });
+
+/* ---------- map ---------- */
+const cv = $("cv"), cx = cv.getContext("2d"), heat = document.createElement("canvas"), hx = heat.getContext("2d");
+let W = 0, H = 0, dpr = 1, view = null, C = {}, still = null, tiles, nxT, nyT, paths = {};
+const TILE = 1500, sx = x => (x - view.x) * view.s + W / 2, sy = y => H / 2 - (y - view.y) * view.s;
+const mx = px => (px - W / 2) / view.s + view.x, my = py => (H / 2 - py) / view.s + view.y;
+const toM = (lat, lon) => [(lon - meta.west) * meta.mx, (lat - meta.south) * meta.my];
+const toLL = (x, y) => ({ lat: meta.south + y / meta.my, lon: meta.west + x / meta.mx });
+const RAMP = { light: [[245, 225, 234], [240, 170, 201], [219, 97, 154], [168, 24, 98], [92, 5, 51]], dark: [[45, 27, 38], [101, 28, 67], [172, 38, 107], [240, 92, 162], [255, 199, 224]] };
+const dark = () => getComputedStyle(document.documentElement).colorScheme.trim() === "dark" || (getComputedStyle(document.documentElement).colorScheme.includes(" ") && matchMedia("(prefers-color-scheme:dark)").matches);
+function readColours() {
+  const probe = el("i"); document.body.append(probe);
+  for (const k of ["bg", "ink", "dim", "land", "water", "green", "park", "parkink", "road", "fwy", "hot"]) { probe.style.color = `var(--${k})`; C[k] = getComputedStyle(probe).color; }
+  probe.remove(); C.ramp = RAMP[dark() ? "dark" : "light"];
+  $("ramp").style.background = `linear-gradient(90deg,${C.ramp.map(c => `rgb(${c})`)})`;
+}
+const shade = v => { const p = Math.max(0, Math.min(.9999, v)) * 4, i = p | 0, f = p - i, a = C.ramp[i], b = C.ramp[i + 1]; return [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])]; };
+function paint() {                                      // colour the squares into a one-pixel-per-square image
+  if (!grid || !total) return;
+  const { nx, ny } = grid, im = hx.canvas.width === nx && hx.canvas.height === ny ? hx.createImageData(nx, ny) : (heat.width = nx, heat.height = ny, hx.createImageData(nx, ny)), c = cat(colour), lut = [];
+  for (let i = 0; i <= 255; i++) lut.push(shade(i / 255));
+  for (let j = 0, q = 0; j < ny; j++) for (let i = 0; i < nx; i++, q++) {
+    let v = -1;
+    if (colour === "all") v = total[q] < 0 ? -1 : total[q] / top1;
+    else if (c?.dist) { const d = c.dist[q * c.dk]; v = grid.edge[q] < 0 || d === 65535 ? -1 : 1 - mins(d) / (c.max * 1.5); }
+    if (v <= .02) continue;
+    const o = ((ny - 1 - j) * nx + i) * 4, k = lut[Math.min(255, v * 255 | 0)]; im.data[o] = k[0]; im.data[o + 1] = k[1]; im.data[o + 2] = k[2]; im.data[o + 3] = 225;
+  }
+  hx.putImageData(im, 0, 0); draw();
+}
+function drawKey() {
+  const c = cat(colour);
+  $("keyt").textContent = c ? `Walk to the nearest: ${c.name}` : "Overall score" + (cats.some(x => x.must && x.on && x.dist) ? " (blank = ruled out)" : "");
+  $("k0").textContent = c ? Math.round(c.max * 1.5) + "+ min" : "0"; $("k1").textContent = c ? "0 min" : Math.round(top1);
+}
+function indexRoads() {
+  nxT = Math.ceil(meta.width / TILE) + 1; nyT = Math.ceil(meta.height / TILE) + 1;
+  const m = G.eu.length, T = nxT * nyT, at = new Uint32Array(9 * T + 1), id = new Uint32Array(m);
+  for (let e = 0; e < m; e++) { const n = G.eu[e] * 2, t = (G.nodes[n + 1] * meta.unit / TILE | 0) * nxT + (G.nodes[n] * meta.unit / TILE | 0); id[e] = (G.ecls[e]) * T + t; at[id[e] + 1]++; }
+  for (let i = 0; i < 9 * T; i++) at[i + 1] += at[i];
+  const f = at.slice(), list = new Uint32Array(m); for (let e = 0; e < m; e++) list[f[id[e]]++] = e;
+  tiles = { at, list, T };
+  const poly = rs => { const p = new Path2D(); for (const r of rs) for (const h of r) { p.moveTo(h[0], h[1]); for (let i = 2; i < h.length; i += 2) p.lineTo(h[i], h[i + 1]); p.closePath(); } return p; };
+  paths.water = poly(shapes.water); paths.green = poly(shapes.green); paths.calm = poly(shapes.calm); paths.fwy = new Path2D();
+  let k = 0; for (const n of G.fcount) { for (let i = 0; i < n; i++, k++) i ? paths.fwy.lineTo(G.fgeom[2 * k], G.fgeom[2 * k + 1]) : paths.fwy.moveTo(G.fgeom[2 * k], G.fgeom[2 * k + 1]); }
+}
+function* seen(cls) {
+  const pad = 700, a = Math.max(0, (mx(0) - pad) / TILE | 0), b = Math.min(nxT - 1, (mx(W) + pad) / TILE | 0), c = Math.max(0, (my(H) - pad) / TILE | 0), d = Math.min(nyT - 1, (my(0) + pad) / TILE | 0);
+  for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) { const t = cls * tiles.T + j * nxT + i; for (let k = tiles.at[t]; k < tiles.at[t + 1]; k++) yield tiles.list[k]; }
+}
+let raf = 0, idle = 0;
+const draw = () => { still = null; if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); };
+function glide() {                                      // while moving, slide the last picture; redraw when it settles
+  if (!raf) raf = requestAnimationFrame(() => {
+    raf = 0; if (!still) return render();
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = C.land; cx.fillRect(0, 0, cv.width, cv.height);
+    const z = view.s / still.v.s; cx.drawImage(still.im, dpr * (W / 2 + (still.v.x - view.x) * view.s - W / 2 * z), dpr * (H / 2 - (still.v.y - view.y) * view.s - H / 2 * z), cv.width * z, cv.height * z);
+  });
+  clearTimeout(idle); idle = setTimeout(() => { still = null; draw(); }, 110);
+}
+const hold = () => { if (!still) { const im = document.createElement("canvas"); im.width = cv.width; im.height = cv.height; im.getContext("2d").drawImage(cv, 0, 0); still = { im, v: { ...view } }; } };
+function render() {
+  if (!view || !tiles) return;
+  const s = view.s, U = meta.unit, k = s * U * dpr, world = () => cx.setTransform(k, 0, 0, -k, dpr * sx(0), dpr * sy(0)), flat = () => cx.setTransform(dpr, 0, 0, dpr, 0, 0), px = n => n / (s * U);
+  flat(); cx.globalAlpha = 1; cx.fillStyle = C.land; cx.fillRect(0, 0, W, H);
+  world(); cx.fillStyle = C.green; cx.fill(paths.calm); cx.fillStyle = C.water; cx.fill(paths.water, "evenodd");
+  if (grid && total) { flat(); cx.imageSmoothingEnabled = false; const g = grid.size * s; cx.drawImage(heat, sx(0), sy(grid.ny * grid.size), grid.nx * g, grid.ny * g); }
+  world(); cx.fillStyle = C.park; cx.fill(paths.green, "evenodd"); cx.lineCap = cx.lineJoin = "round"; if (s > .1) { cx.strokeStyle = C.parkink; cx.lineWidth = px(1.5); cx.stroke(paths.green); } cx.strokeStyle = C.road;
+  const lines = (cls, w, a, dash) => {
+    cx.beginPath(); const { nodes, eu, ev, gstart, geom } = G;
+    for (const e of seen(cls)) { cx.moveTo(nodes[2 * eu[e]], nodes[2 * eu[e] + 1]); for (let i = gstart[e]; i < gstart[e + 1]; i++) cx.lineTo(geom[2 * i], geom[2 * i + 1]); cx.lineTo(nodes[2 * ev[e]], nodes[2 * ev[e] + 1]); }
+    cx.globalAlpha = a; cx.lineWidth = px(w); cx.setLineDash(dash ? dash.map(px) : []); cx.stroke();
+  };
+  const z = Math.min(1, s / .5);
+  if (s > .28) { lines(8, 1, .45); lines(6, .8, .6, [3, 3]); }
+  if (s > .1) { lines(7, 1, .7, [4, 3]); lines(5, 1.4, .8); }
+  if (s > .075) lines(4, .5 + 5 * z, s > .2 ? .8 : .5);
+  if (s > .035) lines(3, .7 + 7 * z, .8);
+  if (s > .02) lines(2, .7 + 9 * z, .85);
+  lines(1, .8 + 10 * z, .9); cx.setLineDash([]);
+  cx.globalAlpha = .9; cx.strokeStyle = C.fwy; cx.lineWidth = px(1.6 + 8 * z); cx.stroke(paths.fwy); cx.globalAlpha = 1;
+  flat(); marks(s); still = null;
+}
+function halo(t, x, y, size, weight = 700, col = C.ink) { cx.font = `${weight} ${size}px Overpass,Arial,sans-serif`; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.lineWidth = 3.5; cx.lineJoin = "round"; cx.strokeStyle = C.bg; cx.globalAlpha = .85; cx.strokeText(t, x, y); cx.globalAlpha = 1; cx.fillStyle = col; cx.fillText(t, x, y); }
+function dot(x, y, r, fill = C.ink) { cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fillStyle = fill; cx.fill(); cx.lineWidth = 1.5; cx.strokeStyle = C.bg; cx.stroke(); }
+function marks(s) {
+  const ends = new Set(), taken = [], fits = (x, y, w, h) => { const b = [x - w / 2, y - h / 2, x + w / 2, y + h / 2]; if (taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])) return false; taken.push(b); return true; };
+  for (const [x, y, w, h] of [[W - 34, 80, 68, 160], [140, 34, 290, 60], [140, H - 45, 290, 90]]) taken.push([x - w / 2, y - h / 2, x + w / 2, y + h / 2]);
+  if (spot?.res) {
+    const legs = cats.filter(c => c.on && spot.res[c.id]?.path);
+    for (const pass of [0, 1]) for (const c of legs) {
+      const p = spot.res[c.id].path, hot = focusLeg === c.id; if (focusLeg && !hot && pass) continue;
+      cx.beginPath(); for (let i = 0; i < p.length; i += 2) cx.lineTo(sx(p[i] * meta.unit), sy(p[i + 1] * meta.unit));
+      cx.globalAlpha = focusLeg && !hot ? .3 : 1; cx.lineWidth = pass ? 3 : 6.5; cx.strokeStyle = pass ? C.ink : C.bg; cx.stroke(); cx.globalAlpha = 1;
+    }
+    for (const c of legs) { if (focusLeg && focusLeg !== c.id) continue; const p = spot.res[c.id].path, n = p.length, x = sx(p[n - 2] * meta.unit), y = sy(p[n - 1] * meta.unit); dot(x, y, 5); const near = c.list[spot.res[c.id].list[0].i].name.replace(/ \(.*/, ""), t = near.length > 32 ? near.slice(0, 31) + "…" : near; ends.add(near); cx.font = "700 14px Overpass,Arial"; const w = cx.measureText(t).width; if (s > .06 && fits(x, y - 16, w + 6, 18)) halo(t, x, y - 16, 14); }
+  }
+  const showing = editing || cat(colour);
+  if (showing?.list && (showing.list.length < 1000 || s > .04)) for (const p of showing.list) { const [a, b] = toM(p.lat, p.lon), x = sx(a), y = sy(b); if (x < -9 || y < -9 || x > W + 9 || y > H + 9) continue; dot(x, y, s > .12 ? 5 : 3); if (s > .25) { cx.font = "600 13px Overpass,Arial"; if (fits(x, y - 14, cx.measureText(p.name).width + 4, 16)) halo(p.name, x, y - 14, 13, 600); } }
+  for (const p of pins) { const [a, b] = toM(p.lat, p.lon), x = sx(a), y = sy(b); dot(x, y, 7, C.hot); cx.font = "700 14px Overpass,Arial"; if (fits(x, y - 18, cx.measureText(p.name).width + 6, 18)) halo(p.name, x, y - 18, 14); }
+  if (spot) { const [a, b] = toM(spot.lat, spot.lon), x = sx(a), y = sy(b); dot(x, y, 9, C.hot); dot(x, y, 3.5, C.bg); taken.push([x - 12, y - 12, x + 12, y + 12]); }
+  if (!spot && colour === "all" && !editing && s < .12) areas.slice(0, 8).forEach((a, i) => { const x = sx(a.x), y = sy(a.y); if (!fits(x, y, 26, 26)) return; dot(x, y, 12); cx.fillStyle = C.bg; cx.font = "800 14px Overpass,Arial"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(i + 1, x, y + 1); });
+  const lim = s < .022 ? 0 : s < .035 ? 1 : 3, size = s < .03 ? 13 : 15;
+  for (const r of [0, 1, 2, 3]) if (r <= lim) for (const [n, rk, ux, uy] of shapes.hoods) { if (rk !== r) continue; const x = sx(ux * meta.unit), y = sy(uy * meta.unit); if (x < 0 || y < 0 || x > W || y > H) continue; cx.font = `700 ${size}px Overpass,Arial`; if (fits(x, y, cx.measureText(n).width + 14, size + 10)) halo(n, x, y, size, r ? 600 : 800); }
+  if (s > .05) for (const [n, ux, uy, ha] of shapes.parks) { const x = sx(ux * meta.unit), y = sy(uy * meta.unit); if (ends.has(n) || x < 0 || y < 0 || x > W || y > H || Math.sqrt(ha * 1e4) * s < 22) continue; cx.font = "600 13px Overpass,Arial"; if (fits(x, y, cx.measureText(n).width + 6, 18)) halo(n, x, y, 13, 600, C.parkink); }
+  if (s > .12) {
+    const near = new Map();
+    for (const cls of s > .45 ? [1, 2, 3, 5, 4, 7] : s > .2 ? [1, 2, 3] : [1, 2]) for (const e of seen(cls)) {
+      const n = meta.names[G.ename[e]]; if (!n) continue;
+      const u = 2 * G.eu[e], v = 2 * G.ev[e], x0 = sx(G.nodes[u] * meta.unit), y0 = sy(G.nodes[u + 1] * meta.unit), x1 = sx(G.nodes[v] * meta.unit), y1 = sy(G.nodes[v + 1] * meta.unit), x = (x0 + x1) / 2, y = (y0 + y1) / 2;
+      if (x < 40 || y < 20 || x > W - 40 || y > H - 20 || Math.hypot(x1 - x0, y1 - y0) < 26) continue;
+      const got = near.get(n) || []; if (got.some(p => Math.hypot(p[0] - x, p[1] - y) < 420)) continue;
+      let a = Math.atan2(y1 - y0, x1 - x0); if (a > 1.58) a -= Math.PI; if (a < -1.56) a += Math.PI;
+      cx.font = "600 13px Overpass,Arial"; const w = cx.measureText(n).width; if (!fits(x, y, Math.abs(Math.cos(a)) * w + 16, Math.abs(Math.sin(a)) * w + 16)) continue;
+      got.push([x, y]); near.set(n, got); cx.save(); cx.translate(x, y); cx.rotate(a); halo(n, 0, 1, 13, 600, C.dim); cx.restore();
+    }
+  }
+}
+const fit = () => { view = { x: meta.width * .47, y: meta.height * .5, s: Math.min(W / meta.width, H / meta.height) * 1.02 }; };
+const flyTo = (x, y, s) => { view = { x, y, s: Math.max(view.s, s) }; draw(); };
+function zoomAt(px, py, f) { const s = Math.max(Math.min(W / meta.width, H / meta.height) * .8, Math.min(4, view.s * f)), x = mx(px), y = my(py); hold(); view = { s, x: x - (px - W / 2) / s, y: y + (py - H / 2) / s }; glide(); }
+const ro = new ResizeObserver(() => { const r = $("map").getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; if (view) { still = null; render(); } }); ro.observe($("map"));
+
+const fingers = new Map(); let moved = 0;
+const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener("pointerdown", e => { if (!view) return; cv.setPointerCapture(e.pointerId); fingers.set(e.pointerId, at(e)); if (fingers.size === 1) moved = 0; $("tip").style.display = "none"; });
+cv.addEventListener("pointermove", e => {
+  if (!view) return; const p = at(e), q = fingers.get(e.pointerId);
+  if (!q) { if (e.pointerType === "mouse") hover(p); return; }
+  const other = [...fingers].find(([id]) => id !== e.pointerId)?.[1];
+  if (other) { const a = Math.hypot(q[0] - other[0], q[1] - other[1]), b = Math.hypot(p[0] - other[0], p[1] - other[1]); moved = 99; if (a > 5) zoomAt(other[0], other[1], b / a); }
+  else { moved += Math.hypot(p[0] - q[0], p[1] - q[1]); if (moved > 5) { hold(); view = { ...view, x: view.x - (p[0] - q[0]) / view.s, y: view.y + (p[1] - q[1]) / view.s }; glide(); } }
+  fingers.set(e.pointerId, p);
+});
+const lift = e => { const was = fingers.delete(e.pointerId); if (was && e.type === "pointerup" && moved <= 5 && !fingers.size && grid) { const [x, y] = at(e); pickAt(mx(x), my(y)); } };
+cv.addEventListener("pointerup", lift); cv.addEventListener("pointercancel", lift); cv.addEventListener("pointerleave", () => $("tip").style.display = "none");
+cv.addEventListener("wheel", e => { if (!view) return; e.preventDefault(); const [x, y] = at(e); zoomAt(x, y, Math.exp(-Math.max(-80, Math.min(80, e.deltaY * (e.deltaMode ? 20 : 1))) * (e.ctrlKey ? .012 : .0035))); }, { passive: false });
+cv.addEventListener("keydown", e => {
+  if (!view) return; const d = 80 / view.s, m = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, d], ArrowDown: [0, -d] }[e.key];
+  if (m) { e.preventDefault(); hold(); view = { ...view, x: view.x + m[0], y: view.y + m[1] }; glide(); } else if (e.key === "+" || e.key === "=") zoomAt(W / 2, H / 2, 1.5); else if (e.key === "-") zoomAt(W / 2, H / 2, 1 / 1.5); else if (e.key === "Enter") pickAt(view.x, view.y);
+});
+$("zin").onclick = () => view && zoomAt(W / 2, H / 2, 1.7); $("zout").onclick = () => view && zoomAt(W / 2, H / 2, 1 / 1.7); $("zall").onclick = () => { if (view) { fit(); draw(); } };
+function hover([px, py]) {
+  const t = $("tip"); if (!grid || !total) return;
+  const i = Math.floor(mx(px) / grid.size), j = Math.floor(my(py) / grid.size), q = j * grid.nx + i;
+  if (i < 0 || j < 0 || i >= grid.nx || j >= grid.ny || grid.edge[q] < 0) { t.style.display = "none"; return; }
+  const c = cat(colour), d = c?.dist?.[q * c.dk], name = hoodName(hoodOf[G.eu[grid.edge[q]]]);
+  t.replaceChildren(el("b", { textContent: c ? d === undefined || d === 65535 ? "Over an hour" : showMin(mins(d)) : total[q] < 0 ? "Ruled out" : "Score " + Math.round(total[q]) }), el("br"), name);
+  t.style.display = "block"; t.style.left = Math.min(px + 14, W - t.offsetWidth - 6) + "px"; t.style.top = Math.min(py + 14, H - t.offsetHeight - 6) + "px";
+}
+function pickAt(x, y) {
+  const p = toLL(x, y);
+  if (adding && editing) { const c = editing; addPlaces(c, [{ name: `${c.name} pin ${c.added.length + 1}`, lat: +p.lat.toFixed(5), lon: +p.lon.toFixed(5) }]); return; }
+  inspect(p.lat, p.lon);
+}
+
+/* ---------- a single spot ---------- */
+let spotNo = 0;
+async function inspect(lat, lon, quiet) {
+  const no = ++spotNo, res = await ask("spot", lat, lon, cats.filter(c => c.on && c.list?.length).map(c => ({ id: c.id, k: c.k })));
+  if (no !== spotNo) return;
+  if (!res) { if (!quiet) toast("No walkable street within 400 m of there."); return; }
+  spot = { lat, lon, res }; if (!quiet) { focusLeg = null; closeEditor(); $("panel").scrollTop = 0; }
+  drawSpot(); draw(); if (!quiet && innerWidth < 700) $("spot").scrollIntoView({ block: "nearest" });
+}
+function scoreSpot(res) {
+  let s = 0, w = 0, out = false; const legs = [];
+  for (const c of cats) {
+    if (!c.on || !c.list?.length || !res[c.id]) continue;
+    const l = res[c.id].list; let p = 0, left = c.k;
+    for (const x of l) { const n = Math.min(left, x.n); p += n * points(mins(x.d), c); left -= n; } p /= c.k;
+    legs.push({ c, p, near: l[0], last: l.length && !left ? l[l.length - 1] : null }); if (c.weight > 0) { s += p * c.weight; w += c.weight; if (c.must && !p) out = true; }
+  }
+  return { score: w ? 100 * s / w : 0, out, legs };
+}
+const hoodAt = (lat, lon) => { const [x, y] = toM(lat, lon), q = Math.floor(y / grid.size) * grid.nx + Math.floor(x / grid.size), e = grid.edge[q]; return e >= 0 ? hoodOf[G.eu[e]] : 65535; };
+function drawSpot() {
+  const box = $("spot"); if (!spot) { box.hidden = true; return; } box.hidden = false;
+  const { score, out, legs } = scoreSpot(spot.res), h = hoodAt(spot.lat, spot.lon), saved = pins.find(p => p.lat === spot.lat && p.lon === spot.lon), name = saved ? saved.name : hoodName(h);
+  box.replaceChildren(
+    el("div", { className: "top" }, el("div", { className: "big", textContent: Math.round(score) }), el("div", {}, el("h2", { textContent: name }), el("p", { className: "dim", textContent: out ? "Ruled out: a must-have is too far" : hoodCity(h) || "Score out of 100" })), el("button", { textContent: "×", "aria-label": "Close this spot", onclick: () => { spot = null; focusLeg = null; drawSpot(); draw(); } })),
+    el("div", { style: "margin-top:12px" }, ...legs.map(({ c, p, near, last }) => {
+      const b = el("button", { className: "leg", "aria-pressed": String(focusLeg === c.id), title: "Show this walk", onclick: () => { focusLeg = focusLeg === c.id ? null : c.id; if (focusLeg && spot.res[c.id].path) frame(spot.res[c.id].path); drawSpot(); draw(); } },
+        el("span", { textContent: c.name }), el("span", { textContent: near ? showMin(mins(near.d)) : "over an hour" }),
+        el("small", { textContent: near ? c.list[near.i].name : "Nothing in reach" }), el("small", { textContent: c.k > 1 && last ? `${c.k} within ${Math.max(1, Math.ceil(mins(last.d)))} min` : "" }), el("span", { className: "bar" }, el("i", { style: `width:${Math.round(p * 100)}%` })));
+      return b;
+    })),
+    saved ? el("p", { className: "dim", style: "margin-top:10px", textContent: "Saved" }) :
+      el("form", { className: "row", style: "margin-top:12px", onsubmit: e => { e.preventDefault(); const p = { id: "s" + Date.now().toString(36), name: $("pinname").value.trim() || name, lat: spot.lat, lon: spot.lon }; pins.push(p); store.put("spots/" + p.id, { name: p.name, lat: p.lat, lon: p.lon }); drawPins(); drawSpot(); draw(); } },
+        el("input", { type: "text", id: "pinname", maxLength: 60, placeholder: "Name it, e.g. 2-bed on Maple", "aria-label": "Name for this spot" }), el("button", { className: "fix go", textContent: "Save spot" })));
+}
+function frame(p) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < p.length; i += 2) { a = Math.min(a, p[i]); c = Math.max(c, p[i]); b = Math.min(b, p[i + 1]); d = Math.max(d, p[i + 1]); } const U = meta.unit; view = { x: (a + c) / 2 * U, y: (b + d) / 2 * U, s: Math.min(1, (W - 90) / ((c - a) * U + 100), (H - 220) / ((d - b) * U + 100)) }; }
+let pinNo = 0;
+async function drawPins() {
+  if (!booted) return; const no = ++pinNo, rows = [];
+  for (const p of pins) { const r = await ask("spot", p.lat, p.lon, cats.filter(c => c.on && c.list?.length).map(c => ({ id: c.id, k: c.k }))); if (no !== pinNo) return; rows.push([p, r && scoreSpot(r)]); }
+  rows.sort((a, b) => (b[1]?.score ?? 0) - (a[1]?.score ?? 0));
+  $("pins").replaceChildren(...(rows.length ? rows.map(([p, r]) => {
+    const worst = r?.legs.filter(l => l.c.weight > 0).sort((a, b) => (a.p - 1) * a.c.weight - (b.p - 1) * b.c.weight)[0];
+    return el("div", { className: "pin" }, el("button", { onclick: () => { const [x, y] = toM(p.lat, p.lon); flyTo(x, y, .25); inspect(p.lat, p.lon); } }, p.name, el("small", { textContent: r?.out ? "Ruled out by a must-have" : worst && worst.p < .95 ? `Held back most by ${worst.c.name.toLowerCase().replace("la fit", "LA Fit").replace("metro", "Metro")}` : "Strong on everything" })), el("strong", { textContent: r ? Math.round(r.score) : "–" }),
+      el("button", { className: "text", textContent: "Remove", onclick: () => { pins = pins.filter(q => q !== p); store.put("spots/" + p.id, { deleted: true }); drawPins(); draw(); toast(`Removed ${p.name}.`, () => { pins.push(p); store.put("spots/" + p.id, { name: p.name, lat: p.lat, lon: p.lon }); drawPins(); draw(); }); } }));
+  }) : [el("p", { className: "dim", textContent: "Click an address on the map and save it here to compare apartments side by side." })]));
+}
+
+/* ---------- panel ---------- */
+function drawColour() { $("colour").replaceChildren(el("option", { value: "all", textContent: "Overall score" }), ...cats.map(c => el("option", { value: c.id, textContent: "Walk to " + c.name }))); if (!cat(colour)) colour = "all"; $("colour").value = colour; }
+$("colour").onchange = e => { colour = e.target.value; paint(); drawKey(); };
+const about = c => { const n = tally(c); return `${n.toLocaleString()} ${n === 1 ? c.unit.replace(/s$/, "") : c.unit}, ${c.k > 1 ? c.k + " " : ""}within ${c.good} to ${c.max} min${c.must ? ", must-have" : ""}`; };
+function drawCats() {
+  $("cats").replaceChildren(...cats.map(c => {
+    const val = el("span", { textContent: c.weight ? "Weight " + c.weight : "Ignored" });
+    return el("div", { className: "cat" + (c.on ? "" : " off") },
+      el("input", { type: "checkbox", id: "on-" + c.id, checked: c.on, "aria-label": "Include " + c.name, onchange: e => { c.on = e.target.checked; store.cat(c); drawCats(); rescore(); if (spot) inspect(spot.lat, spot.lon, true); } }),
+      el("button", { className: "nm", title: "Colour the map by this", onclick: () => { colour = colour === c.id ? "all" : c.id; $("colour").value = colour; paint(); drawKey(); } }, c.name, el("small", { textContent: c.list ? about(c) : "Loading…" })),
+      el("button", { className: "text edit", textContent: "Edit", "aria-label": "Edit " + c.name, onclick: () => openEditor(c) }),
+      el("div", { className: "w" }, el("input", { type: "range", id: "w-" + c.id, min: 0, max: 10, step: 1, value: c.weight, "aria-label": c.name + " weight", oninput: e => { c.weight = +e.target.value; val.textContent = c.weight ? "Weight " + c.weight : "Ignored"; store.cat(c); rescore(); } }), val));
+  }));
+  drawColour();
+}
+function drawAreas() {
+  $("areas").replaceChildren(...(areas.length ? areas.slice(0, 10).map((a, i) => el("button", { className: "area", onclick: () => { const p = cellLL(a.q); flyTo(...toM(p.lat, p.lon), .22); inspect(p.lat, p.lon); } }, el("b", { textContent: i + 1 }), el("span", {}, hoodName(a.h), el("small", { textContent: hoodCity(a.h) })), el("strong", { textContent: Math.round(a.score) }))) : [el("p", { className: "dim", textContent: "Nothing qualifies. Loosen a must-have or turn on a category." })]));
+}
+$("newcat").onsubmit = e => {
+  e.preventDefault(); const name = $("newname").value.trim(); if (!name) { $("newname").focus(); return; } $("newname").value = "";
+  const c = { id: "c" + Date.now().toString(36), name, unit: "places", weight: 5, good: 5, max: 20, k: 1, must: false, on: true, base: false, order: Math.max(0, ...cats.map(c => c.order)) + 1, added: [], removed: [], list: [] };
+  cats.push(c); store.cat(c); c.sig = sig(c); drawCats(); openEditor(c);
+};
+const setInputs = () => { $("speed").value = conf.speed; $("speedv").textContent = `${conf.speed.toFixed(1)} km/h (${(conf.speed / KM).toFixed(1)} mph)`; $("size").value = conf.size; };
+$("speed").oninput = e => { conf.speed = +e.target.value; setInputs(); store.put("settings/main", { ...conf }); for (const c of cats) c.pts = null; rescore(); };
+$("size").onchange = async e => { conf.size = +e.target.value; store.put("settings/main", { ...conf }); await layGrid(); refresh(cats); };
+async function layGrid() { busy(1, "Laying out the grid…"); for (const c of cats) { c.dist = null; c.pts = null; } total = null; try { grid = await ask("setGrid", conf.size); } finally { busy(-1); } }
+
+/* ---------- editing one category ---------- */
+let editT; const changed = c => { store.cat(c); c.list = places(c); clearTimeout(editT); editT = setTimeout(() => refresh([c]), 250); drawList(); drawCats(); draw(); };
+function addPlaces(c, list) {
+  const have = new Set(places(c).map(key)), back = new Set(list.map(key)), before = { added: c.added, removed: c.removed };
+  c.removed = c.removed.filter(k => !back.has(k)); const now = new Set(places(c).map(key));
+  const fresh = list.filter(p => !now.has(key(p))).map(({ name, lat, lon }) => ({ name, lat, lon }));
+  const n = list.filter(p => !have.has(key(p))).length;
+  if (!n) { toast(list.length === 1 ? "That one is already in the list." : "Those are already in the list."); return; }
+  if (c.added.length + fresh.length > 3000) { toast("A list can hold up to 3,000 places of your own."); return; }
+  c.added = [...fresh, ...c.added]; changed(c); toast(n === 1 ? `Added ${list[0].name}.` : `Added ${n.toLocaleString()} places.`, () => { Object.assign(c, before); changed(c); });
+}
+function closeEditor() { if (!editing) return; editing = null; adding = false; $("editor").hidden = true; $("home").hidden = false; drawCats(); draw(); }
+function openEditor(c) {
+  editing = c; adding = false; $("home").hidden = true; const box = $("editor"); box.hidden = false; $("panel").scrollTop = 0;
+  const slide = (id, text, min, max, get, set) => { const l = el("label", { className: "f", htmlFor: id, textContent: text(get()) }), i = el("input", { type: "range", id, min, max, step: 1, value: get(), oninput: () => { set(+i.value); l.textContent = text(get()); if (id !== "ek") c.pts = null; store.cat(c); if (id === "ek") changed(c); else { rescore(); if (colour !== "all") paint(); } } }); return [l, i]; };
+  const good = slide("egood", v => `Full points within ${v} min`, 1, 45, () => c.good, v => { c.good = v; if (c.max <= v) { c.max = v + 1; max[1].value = c.max; max[0].textContent = `No points beyond ${c.max} min`; } });
+  const max = slide("emax", v => `No points beyond ${v} min`, 2, 60, () => c.max, v => { c.max = v; if (c.good >= v) { c.good = v - 1; good[1].value = c.good; good[0].textContent = `Full points within ${c.good} min`; } });
+  box.replaceChildren(
+    el("button", { className: "text", textContent: "‹ Back to all categories", onclick: closeEditor }),
+    el("input", { type: "text", id: "ename", value: c.name, maxLength: 40, "aria-label": "Category name", style: "font-size:24px;font-weight:800;margin-top:4px", onchange: e => { c.name = e.target.value.trim() || c.name; store.cat(c); drawColour(); drawKey(); } }),
+    ...good, ...max, ...slide("ek", v => v === 1 ? "Only the nearest one counts" : `Average over the nearest ${v}, for choice`, 1, 25, () => c.k, v => { c.k = v; }),
+    el("label", { className: "row", style: "margin-top:14px;cursor:pointer;min-height:44px" }, el("input", { type: "checkbox", id: "emust", className: "fix", checked: c.must, onchange: e => { c.must = e.target.checked; store.cat(c); rescore(); } }), el("span", { textContent: "Must-have: rule out squares beyond the limit" })),
+    el("section", {}, el("h2", { textContent: "Add places" }),
+      el("label", { className: "f", htmlFor: "find", textContent: "Search 110,000 LA places by name or street" }), el("input", { type: "search", id: "find", placeholder: "e.g. Erewhon, or yoga silver lake", oninput: search, onfocus: loadDirectory }), el("div", { id: "found" }),
+      el("label", { className: "f", htmlFor: "paste", textContent: "Or paste a list or Google Maps links" }), el("textarea", { id: "paste", placeholder: "Name, 34.0522, -118.2437\nhttps://www.google.com/maps/place/…" }),
+      el("div", { className: "row", style: "margin-top:8px" }, el("button", { textContent: "Add pasted", onclick: () => readPaste($("paste").value) }), el("button", { textContent: "Open CSV", onclick: () => $("csv").click() }), el("button", { id: "clickadd", textContent: "Click on map", "aria-pressed": "false", onclick: () => setAdding(!adding) })),
+      el("input", { type: "file", id: "csv", accept: ".csv,.txt,text/csv,text/plain", hidden: true, onchange: async e => { const f = e.target.files[0]; if (f) readPaste(await f.text()); e.target.value = ""; } })),
+    el("section", {}, el("header", {}, el("h2", { id: "lcount" })), el("input", { type: "search", id: "filter", placeholder: "Filter this list", "aria-label": "Filter this list", oninput: drawList }), el("div", { className: "row", id: "bulk", style: "margin-top:8px" }), el("div", { className: "list", id: "elist" })),
+    el("section", {}, el("button", { className: "text", textContent: "Delete this category", onclick: () => { const old = c; cats = cats.filter(x => x !== c); store.put("categories/" + c.id, { deleted: true }); closeEditor(); rescore(); drawCats(); toast(`Deleted ${c.name}.`, () => { cats.push(old); cats.sort((a, b) => a.order - b.order); store.cat(old); drawCats(); rescore(); }); } })));
+  drawList(); draw();
+}
+function setAdding(on) { adding = on; const b = $("clickadd"); b.className = on ? "go" : ""; b.textContent = on ? "Stop adding" : "Click on map"; b.setAttribute("aria-pressed", on); if (on) toast("Click the map to drop places."); }
+const row = (p, sub, label, act) => el("div", {}, el("button", { className: "go2", title: "Show on map", onclick: () => { const [x, y] = toM(p.lat, p.lon); flyTo(x, y, .3); } }, p.name, sub ? el("small", { textContent: sub }) : null), el("button", { className: "text", textContent: label, "aria-label": `${label} ${p.name}`, onclick: act }));
+function drawList() {
+  const c = editing; if (!c) return; const f = $("filter").value.trim().toLowerCase(), all = places(c), hit = f ? all.filter(p => p.name.toLowerCase().includes(f)) : all, mine = new Set(c.added);
+  $("lcount").textContent = `${hit.length.toLocaleString()} ${f ? "matching" : "in this list"}${c.missed && !f ? ` (${c.missed} too far from a street)` : ""}`;
+  const swap = (msg, next) => { const was = { base: c.base, added: c.added, removed: c.removed }; Object.assign(c, next); $("filter").value = ""; changed(c); toast(msg, () => { Object.assign(c, was); changed(c); }); };
+  $("bulk").replaceChildren(...(f && hit.length && hit.length < all.length ? [el("button", { textContent: `Keep only these ${hit.length.toLocaleString()}`, disabled: hit.length > 3000, onclick: () => swap(`Kept ${hit.length}.`, { base: false, added: hit.map(({ name, lat, lon }) => ({ name, lat, lon })), removed: [] }) }),
+      el("button", { textContent: "Remove these", disabled: hit.length > 3000, onclick: () => swap(`Removed ${hit.length}.`, { added: c.added.filter(p => !hit.includes(p)), removed: [...c.removed, ...hit.filter(p => !mine.has(p)).map(key)] }) })]
+    : f ? [] : [all.length ? el("button", { textContent: "Empty the list", onclick: () => swap("List emptied.", { base: false, added: [], removed: [] }) }) : null, c.starter && (!c.base || c.removed.length) ? el("button", { textContent: "Restore starter list", onclick: () => swap("Starter list restored.", { base: true, removed: [] }) }) : null].filter(Boolean)));
+  $("elist").replaceChildren(...hit.slice(0, 80).map(p => row(p, p.count > 1 ? `and ${p.count - 1} more on this block` : "", "Remove", () => { const was = { added: c.added, removed: c.removed }; if (mine.has(p)) c.added = c.added.filter(q => q !== p); else c.removed = [...c.removed, key(p)]; changed(c); toast(`Removed ${p.name}.`, () => { Object.assign(c, was); changed(c); }); })),
+    ...(hit.length > 80 ? [el("p", { className: "dim", style: "padding:10px 0", textContent: `${(hit.length - 80).toLocaleString()} more. Filter to find one.` })] : hit.length ? [] : [el("p", { className: "dim", style: "padding:10px 0", textContent: f ? "No match in this list." : "Empty. Search or paste places above." })]));
+}
+function readCSV(text) {
+  const rows = []; let r = [], v = "", q = false;
+  for (let i = 0; i < text.length; i++) { const c = text[i]; if (q) { if (c === '"') { if (text[i + 1] === '"') { v += '"'; i++; } else q = false; } else v += c; } else if (c === '"' && !v) q = true; else if (c === ",") { r.push(v); v = ""; } else if (c === "\n") { r.push(v.replace(/\r$/, "")); rows.push(r); r = []; v = ""; } else v += c; }
+  if (v || r.length) { r.push(v); rows.push(r); } return rows;
+}
+function parsePlaces(text) {
+  const out = [], bad = []; let cols = null;
+  const inLA = (a, b) => a >= meta.south && a <= meta.south + meta.height / meta.my && b >= meta.west && b <= meta.west + meta.width / meta.mx;
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim()) continue; let name = "", la, lo;
+    const url = line.match(/https?:\/\/\S+/)?.[0];
+    if (url) {
+      const m = [...url.matchAll(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/g)].pop() || url.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || url.match(/[?&](?:q|query|ll|destination)=(-?\d+\.\d+)(?:,|%2C)\+?(-?\d+\.\d+)/i);
+      if (m) { la = +m[1]; lo = +m[2]; } const n = url.match(/\/place\/([^/@]+)/); try { name = line.replace(url, "").replace(/[,\s]+$/, "").trim() || (n ? decodeURIComponent(n[1].replace(/\+/g, " ")) : ""); } catch {}
+    } else {
+      const f = (readCSV(line.includes("\t") ? line.replace(/,/g, " ").replace(/\t/g, ",") : line)[0] || []).map(s => s.trim());
+      if (!cols && f.some(s => /^lat/i.test(s))) { cols = { la: f.findIndex(s => /^lat/i.test(s)), lo: f.findIndex(s => /^(lon|lng)/i.test(s)), n: f.findIndex(s => /name|title/i.test(s)) }; continue; }
+      if (cols) { la = parseFloat(f[cols.la]); lo = parseFloat(f[cols.lo]); name = f[cols.n] || ""; }
+      else { const i = f.findIndex((s, i) => /^-?\d+(\.\d+)?$/.test(s) && /^-?\d+(\.\d+)?$/.test(f[i + 1] || "") && Math.abs(s) <= 90); if (i >= 0) { la = +f[i]; lo = +f[i + 1]; name = f.slice(0, i).join(", ") || f[i + 2] || ""; } }
+    }
+    if (isFinite(la) && isFinite(lo) && inLA(la, lo)) out.push({ name: (name || "Unnamed place").slice(0, 80), lat: +la.toFixed(5), lon: +lo.toFixed(5) }); else bad.push(line);
+  }
+  return { out, bad };
+}
+function readPaste(text) {
+  if (!text.trim()) { $("paste").focus(); return; } const { out, bad } = parsePlaces(text);
+  if (out.length) addPlaces(editing, out); $("paste").value = bad.join("\n");
+  if (bad.length) toast(`${out.length ? `Added ${out.length}. ` : ""}${bad.length === 1 ? "One line has" : bad.length + " lines have"} no coordinates inside the map. Short maps.app.goo.gl links need opening first, then copy the long address.`);
+}
+let directory = null, dirWait = null;
+function loadDirectory() { return dirWait ||= get("data/directory.csv", n => { if (!directory && $("found")) $("found").replaceChildren(el("p", { className: "dim", style: "padding-top:8px", textContent: `Loading places, ${(n / 1e6).toFixed(1)} MB` })); }).then(b => { directory = readCSV(new TextDecoder().decode(b)).slice(1).filter(r => r.length === 5).map(r => ({ name: r[0], lat: +r[2], lon: +r[3], sub: [r[1], r[4]].filter(Boolean).join(", "), t: (r[0] + " " + r[1] + " " + r[4]).toLowerCase() })); search(); }).catch(() => { dirWait = null; if ($("found")) $("found").textContent = "Couldn’t load the place list. Try again."; }); }
+let findT; function search() {
+  clearTimeout(findT); findT = setTimeout(() => {
+    const box = $("found"), i = $("find"); if (!box || !i) return; const q = i.value.trim().toLowerCase(); if (!directory) { loadDirectory(); return; } if (q.length < 2) { box.replaceChildren(); return; }
+    const w = q.split(/\s+/), n = q.replace(/[^a-z0-9 ]/g, ""), hit = directory.filter(p => w.every(x => p.t.includes(x))); hit.sort((a, b) => b.name.toLowerCase().replace(/[^a-z0-9 ]/g, "").startsWith(n) - a.name.toLowerCase().replace(/[^a-z0-9 ]/g, "").startsWith(n));
+    const named = hit.filter(p => w.every(x => p.name.toLowerCase().includes(x))), all = named.length ? named : hit;
+    box.replaceChildren(el("div", { className: "list" }, ...hit.slice(0, 40).map(p => row(p, p.sub, "Add", () => addPlaces(editing, [p]))), ...(hit.length ? [] : [el("p", { className: "dim", style: "padding:10px 0", textContent: "Nothing by that name. Paste its Google Maps link instead." })])), ...(all.length > 1 && all.length <= 500 ? [el("button", { style: "margin-top:8px", textContent: `Add all ${all.length} ${named.length ? "named like this" : "matches"}`, onclick: () => addPlaces(editing, all) })] : []));
+  }, 120);
+}
+
+/* ---------- start ---------- */
+async function get(url, tick) {
+  const r = await fetch(url); if (!r.ok) throw Error(url + " " + r.status); if (!r.body) return r.arrayBuffer();
+  const parts = []; let n = 0; for (const rd = r.body.getReader(); ;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; tick?.(n); }
+  const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out.buffer;
+}
+const json = async u => JSON.parse(new TextDecoder().decode(await get(u)));
+async function start(was = {}) {
+  readColours(); setInputs(); drawCats();
+  try {
+    const opened = store.open();
+    const [m, buf, sh, hb] = await Promise.all([json("data/graph.json"), get("data/graph.bin", n => { $("bar").value = n / 15.8e6; $("waitt").textContent = `${(n / 1e6).toFixed(1)} of 15.8 MB`; }), json("data/shapes.json"), get("data/hoods.bin")]);
+    meta = m; shapes = sh; hoodOf = new Uint16Array(hb); G = readSections(m, buf); indexRoads();
+    if (!W) { const r = $("map").getBoundingClientRect(); W = r.width; H = r.height; }
+    was.view ? view = was.view : fit(); $("wait").hidden = true; draw(); document.fonts?.load("700 14px Overpass").then(draw, () => {});
+    busy(1, "Building the walking network…"); await ask("load", m, buf); await opened; busy(-1); setInputs(); drawCats();
+    await layGrid();
+    await Promise.all(cats.filter(c => c.starter).map(async c => { files[c.id] = readCSV(new TextDecoder().decode(await get(`data/sets/${c.id}.csv`))).slice(1).filter(r => r.length === 4).map(r => ({ name: r[0], lat: +r[1], lon: +r[2], count: +r[3] })); }));
+    for (const c of cats) c.list = places(c); drawCats(); booted = true;
+    if (was.spot) { spot = null; }
+    await refresh(cats); if (was.spot) inspect(...was.spot, true); drawCats(); drawPins();
+  } catch (e) { console.error(e); $("wait").hidden = false; $("wait").replaceChildren(el("h2", { textContent: "The map didn’t load" }), el("p", { className: "dim", textContent: "Check your connection and reload the page." })); }
+}
+const recolour = () => { readColours(); paint(); draw(); };
+const mo = new MutationObserver(recolour); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); matchMedia("(prefers-color-scheme:dark)").addEventListener("change", recolour);
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ view, spot: spot && [spot.lat, spot.lon] }));
+if (hot?.ready) hot.ready(d => start(d || {})); else start(hot?.data ?? {});
+window.walkmap = { get state() { return { cats, pins, areas: areas.map(a => [hoodName(a.h), hoodCity(a.h), +a.score.toFixed(1)]), view, total, booted, pending, spot }; }, inspect, parsePlaces };
+}
