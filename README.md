@@ -8,7 +8,7 @@ Scores every grid square of Los Angeles by real walking time to the places you c
 ```
 pip install pyarrow duckdb numpy scipy shapely
 cd pipeline
-python3 fetch.py ../raw && python3 graph.py ../raw ../web/data && python3 places.py ../raw ../web/data
+python3 fetch.py ../raw && python3 graph.py ../raw ../web/data && python3 places.py ../raw ../web/data && python3 transit.py ../raw ../web/data
 node verify.js ../web/data ../sample.json && python3 verify.py ../raw ../web/data ../sample.json
 ```
 
@@ -19,6 +19,8 @@ node verify.js ../web/data ../sample.json && python3 verify.py ../raw ../web/dat
 **Parks** are green blocks open to the public: parks of every size, recreation grounds, dog parks, named gardens and nature reserves. Golf courses, cemeteries and school fields don't count. A park is reached where a path or street crosses its edge; if none is mapped, from the pavement beside it.
 
 `pipeline/access.py` decides who may enter each one: `public`, `private`, `restricted` (closed, ticket, permit) or `unconfirmed` (campus lawns, and anything without a record). Only `public` ones count; the rest are drawn as dashed outlines. The evidence, in order: `pipeline/park_reviews.csv`, OpenStreetMap access tags, the state's parks inventory, the operator, a city or county web page, and who owns the land. To correct a park, add a row to `park_reviews.csv` with its source and rebuild. Open parks in the state inventory that the map data lacks are added.
+
+**Showing places.** The symbol beside each category puts it on the map (saved with your settings). Many places in view draw as dots, a few as symbols, and names appear up close. Rail also draws Metro's lines and stations, and buses draw as streets, thicker where they come more often, with single stops only up close; both come from `web/data/transit.json`. Symbols and colours are the `MARKS` list at the top of `web/app.js`.
 
 **Colours** are the `RAMPS` list at the top of the map section in `web/app.js`: five stops each for light and dark. New entries appear in the legend's menu; the first is the default.
 

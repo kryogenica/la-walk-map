@@ -32,10 +32,14 @@ textarea{min-height:92px;resize:vertical}
 input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--hot);cursor:pointer}
 input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--hot);flex:none;cursor:pointer}
 label.f{display:block;font-weight:600;font-size:15px;margin-top:14px}
-.cat{display:grid;grid-template-columns:22px minmax(0,1fr) 74px;column-gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.cat{display:grid;grid-template-columns:22px minmax(0,1fr) 44px 48px;column-gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .cat .nm{background:none;padding:4px 0;min-height:44px;text-align:start;line-height:1.2}.cat .nm:hover{color:var(--hot)}.cat .nm small{display:block;font-weight:400;font-size:13px;color:var(--dim);margin-top:2px}
-.cat .w{grid-column:2/4;display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:12px;align-items:center;font-size:14px}
-.cat .edit{padding:8px 6px;font-size:15px}.cat.off .nm,.cat.off .w{opacity:.5}
+.cat .w{grid-column:2/5;display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:12px;align-items:center;font-size:14px}
+.cat .edit{padding:8px 0;font-size:15px;text-align:end}
+.eye{background:none;padding:0;width:44px;display:grid;place-items:center}.eye:hover{background:none}.eye i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;border:2px solid light-dark(#a79da3,#7d727b);color:var(--dim)}
+.eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.eye:hover i{border-color:var(--ink);color:var(--ink)}.eye[aria-pressed=true] i{background:var(--mark);border-color:#fff;color:#fff;box-shadow:0 0 0 2px var(--mark)}
+#busk{display:flex;gap:12px;margin-top:8px;border-top:1px solid var(--line);padding-top:7px;align-items:center;flex-wrap:wrap}#busk span{display:flex;gap:5px;align-items:center}#busk span::before{content:"";width:18px;background:var(--ink);height:var(--h)}
+.cat.off .nm,.cat.off .w{opacity:.5}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.fix{flex:none}
 .area,.pin{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:10px;align-items:center;width:100%;background:none;border-top:1px solid var(--line);border-radius:0;text-align:start;padding:8px 0;line-height:1.2}
 .pin{grid-template-columns:minmax(0,1fr) 44px 74px;cursor:default}.pin:hover{background:none}.pin>button:first-child{background:none;padding:4px 0;text-align:start}
@@ -68,7 +72,7 @@ label.f{display:block;font-weight:600;font-size:15px;margin-top:14px}
   <label id="pick"><select id="colour" aria-label="Colour the map by"></select></label>
   <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" aria-label="Show all of LA" style="font-size:15px">All</button></div>
   <div id="busy" role="status" hidden></div>
-  <div id="key"><div id="keyt"></div><div id="ramp"></div><div id="ends"><span id="k0"></span><span id="k1"></span></div><select id="palette" aria-label="Map colours"></select></div>
+  <div id="key"><div id="keyt"></div><div id="ramp"></div><div id="ends"><span id="k0"></span><span id="k1"></span></div><div id="busk" hidden>Buses every <span style="--h:5px">5 min</span><span style="--h:2.5px">10</span><span style="--h:1.2px">15, closer in</span></div><select id="palette" aria-label="Map colours"></select></div>
   <div id="tip"></div>
   <div id="wait"><h2>Loading LA’s streets</h2><progress id="bar" max="1" value="0"></progress><p class="dim" id="waitt">Getting the walking network</p></div>
 </main>
@@ -77,14 +81,14 @@ label.f{display:block;font-weight:600;font-size:15px;margin-top:14px}
     <h1>LA walk map</h1>
     <p class="dim">Every square is scored 0 to 100 by how long it takes to walk, along real streets and paths, to the places you care about. Click the map to inspect a spot.</p>
     <div id="spot" hidden></div>
-    <section><header><h2>What matters to you</h2></header><div id="cats"></div>
+    <section><header><h2>What matters to you</h2></header><p class="dim" style="margin-bottom:8px">Tap a symbol to show those places on the map.</p><div id="cats"></div>
       <form id="newcat" class="row" style="margin-top:12px"><input type="text" id="newname" maxlength="40" placeholder="New category, e.g. Climbing gyms" aria-label="New category name"><button class="fix go">Add</button></form></section>
     <section><header><h2>Best areas</h2></header><p class="dim" id="areanote">Ranked by the best fifth of each area’s squares.</p><div id="areas"></div></section>
     <section><header><h2>Saved spots</h2></header><div id="pins"></div></section>
     <section><header><h2>Settings</h2></header>
       <label class="f" for="speed">Walking speed: <span id="speedv"></span></label><input type="range" id="speed" min="3" max="6.5" step="0.1">
       <label class="f" for="size">Grid square</label><select id="size"><option value="100">100 m, about half a block (slower)</option><option value="200">200 m, about one block</option><option value="400">400 m, a few blocks</option></select>
-      <p class="dim" style="margin-top:16px">Streets and places: Overture Maps, December 2026, including OpenStreetMap data (© OpenStreetMap contributors). Rail entrances and bus timetables: LA Metro. Place listings can be out of date, and hills and waits at crossings are not counted. Parks are green blocks open to the public: parks of every size, recreation grounds, dog parks, gardens and nature reserves. Dashed outlines are green spaces that don’t count, because they are private, closed, need a ticket, or have no public record; zoom in to see which. Golf courses, cemeteries and school fields don’t count either. Park access: California Protected Areas Database (CPAD), www.calands.org, December 2025. Public land: CAL FIRE (CC BY 4.0).</p></section>
+      <p class="dim" style="margin-top:16px">Streets and places: Overture Maps, December 2026, including OpenStreetMap data (© OpenStreetMap contributors). Rail lines, entrances and bus timetables: LA Metro. Bus streets are drawn by how many Metro buses pass on a weekday between 7am and 7pm, all lines together. Place listings can be out of date, and hills and waits at crossings are not counted. Parks are green blocks open to the public: parks of every size, recreation grounds, dog parks, gardens and nature reserves. Dashed outlines are green spaces that don’t count, because they are private, closed, need a ticket, or have no public record; zoom in to see which. Golf courses, cemeteries and school fields don’t count either. Park access: California Protected Areas Database (CPAD), www.calands.org, December 2025. Public land: CAL FIRE (CC BY 4.0).</p></section>
   </div>
   <div id="editor" hidden></div>
 </aside>

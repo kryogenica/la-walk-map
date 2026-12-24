@@ -13,11 +13,24 @@ const STARTERS = [
   { id: "bus", name: "Frequent bus stops", unit: "stops", weight: 4, good: 4, max: 12, k: 1 },
   { id: "parks", name: "Parks", unit: "ways in", weight: 6, good: 5, max: 20, k: 1 },
   { id: "hikes", name: "Trailheads", unit: "trailheads", weight: 3, good: 15, max: 45, k: 1 }];
-const FIELDS = ["name", "unit", "weight", "good", "max", "k", "must", "on", "base", "order", "added", "removed"];
+const FIELDS = ["name", "unit", "weight", "good", "max", "k", "must", "on", "show", "base", "order", "added", "removed"];
+/* Map symbols: a colour and an icon drawn in a 24-unit box. Your own categories take a colour from SPARE and show their first letter. */
+const MARKS = {
+  supermarkets: ["#6a2fb0", "M4 5h2.5l2 10h9l2-7.5H7.5M10 19h.01M16.5 19h.01"],
+  shops: ["#a3155f", "M5.5 9h13l1 11h-15zM9 9V7.5a3 3 0 0 1 6 0V9"],
+  coffee: ["#6d4320", "M5 8h11v6.5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 9.5h1.5a2.5 2.5 0 0 1 0 5H16M8.5 5V4M12.5 5V4"],
+  gyms: ["#0b6670", "M8 12h8M8 7v10M5 9v6M16 7v10M19 9v6"],
+  rail: ["#274b9f", "M7.5 5h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM6.5 11h11M9 16l-2 3.5M15 16l2 3.5"],
+  bus: ["#353a45", "M6 5h12v12H6zM6 11.5h12M8.5 17v2M15.5 17v2"],
+  parks: ["#1f6a30", "M12 20v-6M12 4l5.5 10h-11z"],
+  hikes: ["#8f3d00", "M3.5 18.5 10 7l3.5 6 2-2.5 5 8z"]
+};
+const SPARE = ["#3a3fa8", "#7d1f2e", "#4c5a00", "#5a3a75", "#005d86", "#7a4a00"];
+const markOf = c => MARKS[c.id] || [SPARE[[...c.id].reduce((n, x) => n * 31 + x.charCodeAt(0) >>> 0, 7) % SPARE.length], null];
 const KM = 1.60934;
-let cats = STARTERS.map((c, i) => ({ must: false, on: true, base: true, starter: true, order: i, added: [], removed: [], ...c }));
+let cats = STARTERS.map((c, i) => ({ must: false, on: true, show: false, base: true, starter: true, order: i, added: [], removed: [], ...c }));
 let pins = [], conf = { speed: 4.8, size: 200, palette: "bluered" };
-let meta, G, shapes, hoodOf, grid = null, total = null, top1 = 1, areas = [];
+let meta, G, shapes, transit = null, hoodOf, grid = null, total = null, top1 = 1, areas = [];
 let spot = null, colour = "all", editing = null, adding = false, focusLeg = null;
 const files = {};                                       // starter places by category id
 const cat = id => cats.find(c => c.id === id);
@@ -62,7 +75,7 @@ const store = {
     if (col === "spots") { pins = pins.filter(p => p.id !== id); if (!d.deleted) pins.push({ id, name: String(d.name), lat: +d.lat, lon: +d.lon }); }
     if (col === "categories") {
       let c = cat(id); if (d.deleted) { cats = cats.filter(x => x !== c); } else {
-        if (!c) cats.push(c = { id, must: false, on: true, base: false, order: 99, added: [], removed: [], weight: 5, good: 5, max: 20, k: 1, unit: "places", name: id });
+        if (!c) cats.push(c = { id, must: false, on: true, show: false, base: false, order: 99, added: [], removed: [], weight: 5, good: 5, max: 20, k: 1, unit: "places", name: id });
         for (const f of FIELDS) if (f in d) c[f] = d[f];
         c.added = (c.added || []).map(p => ({ name: String(p.name), lat: +p.lat, lon: +p.lon })).filter(p => isFinite(p.lat) && isFinite(p.lon));
         cats.sort((a, b) => a.order - b.order);
@@ -182,6 +195,7 @@ function paint() {                                      // colour the squares in
 function drawKey() {
   const c = cat(colour);
   $("keyt").textContent = c ? `Walk to the nearest: ${c.name}` : "Overall score" + (cats.some(x => x.must && x.on && x.dist) ? " (blank = ruled out)" : "");
+  $("busk").hidden = !shown("bus");
   $("k0").textContent = c ? Math.round(c.max * 1.5) + "+ min" : "0"; $("k1").textContent = c ? "0 min" : Math.round(top1);
 }
 function indexRoads() {
@@ -230,7 +244,66 @@ function render() {
   if (s > .02) lines(2, .7 + 9 * z, .85);
   lines(1, .8 + 10 * z, .9); cx.setLineDash([]);
   cx.globalAlpha = .9; cx.strokeStyle = C.fwy; cx.lineWidth = px(1.6 + 8 * z); cx.stroke(paths.fwy); cx.globalAlpha = 1;
+  if (shown("bus")) drawBus(s, world, px);
+  if (shown("parks")) { world(); cx.strokeStyle = C.parkink; cx.lineWidth = px(2.5); cx.stroke(paths.green); }
+  if (shown("rail")) drawRail(s);
   flat(); marks(s); still = null;
+}
+/* ---------- showing where places are ---------- */
+const shown = id => { const c = cat(id); return !!((transit || id === "parks") && c && c.base && (c.show || editing === c || colour === id)); };
+const spots = new WeakMap(), where = c => { let a = spots.get(c.list); if (!a) { a = new Float32Array(c.list.length * 2); c.list.forEach((p, i) => { [a[2 * i], a[2 * i + 1]] = toM(p.lat, p.lon); }); spots.set(c.list, a); } return a; };
+function drawBus(s, world, px) {                        // streets, not stops: thicker where buses come more often
+  world(); const near = s > .03;
+  for (const pass of [0, 1]) for (const l of near ? [1, 2, 3] : [2, 3]) {
+    cx.strokeStyle = pass ? C.ink : C.bg; cx.lineWidth = px([1.2, 2.2, 4.5][l - 1] * (near ? 1.25 + 2 * s : 1) + (pass ? 0 : 2)); cx.globalAlpha = pass ? 1 : .7; cx.stroke(paths.bus[l]);
+  }
+  cx.globalAlpha = 1;
+}
+function side(p, off) {                                 // a rail piece in screen pixels, moved sideways so lines sharing track sit next to each other
+  const q = []; for (let i = 1; i < p.length; i += 2) q.push([sx(p[i] * meta.unit), sy(p[i + 1] * meta.unit)]); if (!p[0] || !off) return q;
+  return q.map(([x, y], i) => { const a = q[Math.max(0, i - 1)], b = q[Math.min(q.length - 1, i + 1)], n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [x - (b[1] - a[1]) / n * off * p[0], y + (b[0] - a[0]) / n * off * p[0]]; });
+}
+function drawRail(s) {
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0); const w = s < .02 ? 3 : s < .08 ? 4 : 6 + 4 * Math.min(1, s); cx.lineCap = cx.lineJoin = "round";
+  for (const pass of [0, 1]) for (const [, col, , ps] of transit.rail) for (const p of ps) { cx.beginPath(); for (const [x, y] of side(p, w / 2)) cx.lineTo(x, y); cx.strokeStyle = pass ? col : "#fff"; cx.lineWidth = pass ? w : w + 3; cx.stroke(); }
+  if (s > .012) for (const [, x, y, l] of transit.stations) { cx.beginPath(); cx.arc(sx(x * meta.unit), sy(y * meta.unit), (s < .03 ? 2.5 : 4.5) + (l.length > 1 ? 1.5 : 0), 0, 7); cx.fillStyle = "#fff"; cx.fill(); cx.strokeStyle = "#1d171b"; cx.lineWidth = s < .03 ? 1.2 : 2; cx.stroke(); }
+}
+function badge(c, x, y, r) {
+  const [col, icon] = markOf(c); cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fillStyle = col; cx.fill(); cx.strokeStyle = "#fff"; cx.lineWidth = r > 6 ? 2 : 1; cx.stroke(); if (r < 9) return;
+  if (!icon) { cx.fillStyle = "#fff"; cx.font = "800 12px Overpass,Arial"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText((c.name.trim()[0] || "?").toUpperCase(), x, y + 1); return; }
+  const k = r * 1.35 / 24; cx.save(); cx.translate(x - 12 * k, y - 12 * k); cx.scale(k, k); cx.lineCap = cx.lineJoin = "round"; cx.lineWidth = 2.4; cx.stroke(icons[c.id] ||= new Path2D(icon)); cx.restore();
+}
+const icons = {};
+function drawPlaces(s, fits) {                          // dots when there are many in view, symbols when there are few, names up close
+  const names = [];
+  for (const c of cats) {
+    if (!c.list?.length || !(c.show || editing === c || colour === c.id)) continue;
+    const at = where(c), own = c.added.length, line = shown(c.id) && (c.id === "bus" ? s < .2 : c.id === "rail" ? s < .1 : c.id === "parks" && s < .05), hit = [];
+    for (let i = 0, n = c.list.length; i < n; i++) { if (line && i < n - own) continue; const x = sx(at[2 * i]), y = sy(at[2 * i + 1]); if (x > -12 && y > -12 && x < W + 12 && y < H + 12) hit.push(i, x, y); }
+    const n = hit.length / 3, r = n > 6000 ? .7 : n > 2000 ? 1.8 : n > 500 ? 3 : n > 140 ? 4.5 : 10;
+    if (r < 2) { if (r > 1) { cx.fillStyle = "#fff"; for (let i = 0; i < hit.length; i += 3) cx.fillRect(hit[i + 1] - r - .6, hit[i + 2] - r - .6, 2 * r + 1.2, 2 * r + 1.2); } cx.fillStyle = r > 1 || !dark() ? markOf(c)[0] : "#ffd0e6"; for (let i = 0; i < hit.length; i += 3) cx.fillRect(hit[i + 1] - r, hit[i + 2] - r, 2 * r, 2 * r); continue; }
+    for (let i = 0; i < hit.length; i += 3) badge(c, hit[i + 1], hit[i + 2], r);
+    if (c.id === "bus" ? s > .5 : s > .25 || n < 25 && s > .05) for (let i = 0; i < hit.length; i += 3) names.push([c.list[hit[i]].name.replace(/ \(line .*/, ""), hit[i + 1], hit[i + 2] - r - 9]);
+  }
+  if (shown("rail")) {
+    if (s > .035) for (const [n, x, y, l] of transit.stations) label(n, sx(x * meta.unit), sy(y * meta.unit) - 16, l.length > 1 ? 14 : 13, fits);
+    for (const [letter, col, ink, ps] of transit.rail) {  // a lettered bullet on each stretch in view
+      const got = []; for (const p of ps) { const q = side(p, 3); for (let i = 1; i < q.length; i++) { const x = (q[i][0] + q[i - 1][0]) / 2, y = (q[i][1] + q[i - 1][1]) / 2; if (x < 14 || y < 14 || x > W - 14 || y > H - 14 || got.some(g => Math.hypot(g[0] - x, g[1] - y) < 330) || !fits(x, y, 24, 24)) continue; got.push([x, y]); cx.beginPath(); cx.arc(x, y, 10, 0, 7); cx.fillStyle = col; cx.fill(); cx.strokeStyle = "#fff"; cx.lineWidth = 2; cx.stroke(); cx.fillStyle = ink; cx.font = "800 13px Overpass,Arial"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(letter, x, y + 1); } }
+    }
+  }
+  if (shown("bus") && s > .05) {
+    const got = new Map(); cx.font = "700 12px Overpass,Arial";
+    for (const b of transit.bus) { if (b[0] < 2 && s < .1) continue; for (let i = 4; i < b.length; i += 2) { const x = (sx(b[i] * meta.unit) + sx(b[i - 2] * meta.unit)) / 2, y = (sy(b[i + 1] * meta.unit) + sy(b[i - 1] * meta.unit)) / 2; if (x < 20 || y < 20 || x > W - 20 || y > H - 20) continue; const g = got.get(b[1]) || []; if (g.some(p => Math.hypot(p[0] - x, p[1] - y) < 360)) continue; const t = b[1].replace(/\//g, " · "); cx.font = "700 12px Overpass,Arial"; const w = cx.measureText(t).width + 10; if (!fits(x, y, w + 8, 24)) continue; g.push([x, y]); got.set(b[1], g); cx.fillStyle = C.ink; cx.beginPath(); cx.roundRect(x - w / 2, y - 9, w, 18, 4); cx.fill(); cx.fillStyle = C.bg; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(t, x, y + 1); } }
+  }
+  for (const [t, x, y] of names) label(t, x, y, 13, fits);
+}
+const label = (t, x, y, size, fits) => { if (x < 0 || y < 0 || x > W || y > H) return; cx.font = `600 ${size}px Overpass,Arial`; if (fits(x, y, cx.measureText(t).width + 4, size + 3)) halo(t, x, y, size, 600); };
+function nearest(px, py) {                              // the shown place or station under the pointer
+  let best = 11, name = "";
+  const look = (x, y, n) => { const d = Math.hypot(sx(x) - px, sy(y) - py); if (d < best) { best = d; name = n(); } };
+  if (view.s > .012 && shown("rail")) for (const [n, x, y, l] of transit.stations) look(x * meta.unit, y * meta.unit, () => `${n} (${[...l].join(", ")} line${l.length > 1 ? "s" : ""})`);
+  if (view.s > .05) for (const c of cats) { if (!c.list?.length || !(c.show || editing === c || colour === c.id) || shown("bus") && c.id === "bus" && view.s < .2) continue; const a = where(c); for (let i = 0; i < c.list.length; i++) look(a[2 * i], a[2 * i + 1], () => c.list[i].name); }
+  return name;
 }
 function halo(t, x, y, size, weight = 700, col = C.ink) { cx.font = `${weight} ${size}px Overpass,Arial,sans-serif`; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.lineWidth = 3.5; cx.lineJoin = "round"; cx.strokeStyle = C.bg; cx.globalAlpha = .85; cx.strokeText(t, x, y); cx.globalAlpha = 1; cx.fillStyle = col; cx.fillText(t, x, y); }
 function dot(x, y, r, fill = C.ink) { cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fillStyle = fill; cx.fill(); cx.lineWidth = 1.5; cx.strokeStyle = C.bg; cx.stroke(); }
@@ -246,11 +319,11 @@ function marks(s) {
     }
     for (const c of legs) { if (focusLeg && focusLeg !== c.id) continue; const p = spot.res[c.id].path, n = p.length, x = sx(p[n - 2] * meta.unit), y = sy(p[n - 1] * meta.unit); dot(x, y, 5); const near = c.list[spot.res[c.id].list[0].i].name.replace(/ \(.*/, ""), t = near.length > 32 ? near.slice(0, 31) + "…" : near; ends.add(near); cx.font = "700 14px Overpass,Arial"; const w = cx.measureText(t).width; if (s > .06 && fits(x, y - 16, w + 6, 18)) halo(t, x, y - 16, 14); }
   }
-  const showing = editing || cat(colour);
-  if (showing?.list && (showing.list.length < 1000 || s > .04)) for (const p of showing.list) { const [a, b] = toM(p.lat, p.lon), x = sx(a), y = sy(b); if (x < -9 || y < -9 || x > W + 9 || y > H + 9) continue; dot(x, y, s > .12 ? 5 : 3); if (s > .25) { cx.font = "600 13px Overpass,Arial"; if (fits(x, y - 14, cx.measureText(p.name).width + 4, 16)) halo(p.name, x, y - 14, 13, 600); } }
+  const best = !spot && colour === "all" && !editing && s < .12 ? areas.slice(0, 8).map((a, i) => [i + 1, sx(a.x), sy(a.y)]).filter(([, x, y]) => fits(x, y, 26, 26)) : [];
+  drawPlaces(s, fits);
   for (const p of pins) { const [a, b] = toM(p.lat, p.lon), x = sx(a), y = sy(b); dot(x, y, 7, C.hot); cx.font = "700 14px Overpass,Arial"; if (fits(x, y - 18, cx.measureText(p.name).width + 6, 18)) halo(p.name, x, y - 18, 14); }
   if (spot) { const [a, b] = toM(spot.lat, spot.lon), x = sx(a), y = sy(b); dot(x, y, 9, C.hot); dot(x, y, 3.5, C.bg); taken.push([x - 12, y - 12, x + 12, y + 12]); }
-  if (!spot && colour === "all" && !editing && s < .12) areas.slice(0, 8).forEach((a, i) => { const x = sx(a.x), y = sy(a.y); if (!fits(x, y, 26, 26)) return; dot(x, y, 12); cx.fillStyle = C.bg; cx.font = "800 14px Overpass,Arial"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(i + 1, x, y + 1); });
+  for (const [i, x, y] of best) { dot(x, y, 12); cx.fillStyle = C.bg; cx.font = "800 14px Overpass,Arial"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(i, x, y + 1); }
   const lim = s < .022 ? 0 : s < .035 ? 1 : 3, size = s < .03 ? 13 : 15;
   for (const r of [0, 1, 2, 3]) if (r <= lim) for (const [n, rk, ux, uy] of shapes.hoods) { if (rk !== r) continue; const x = sx(ux * meta.unit), y = sy(uy * meta.unit); if (x < 0 || y < 0 || x > W || y > H) continue; cx.font = `700 ${size}px Overpass,Arial`; if (fits(x, y, cx.measureText(n).width + 14, size + 10)) halo(n, x, y, size, r ? 600 : 800); }
   if (s > .05) for (const [n, ux, uy, ha] of shapes.parks) { const x = sx(ux * meta.unit), y = sy(uy * meta.unit); if (ends.has(n) || x < 0 || y < 0 || x > W || y > H || Math.sqrt(ha * 1e4) * s < 22) continue; cx.font = "600 13px Overpass,Arial"; if (fits(x, y, cx.measureText(n).width + 6, 18)) halo(n, x, y, 13, 600, C.parkink); }
@@ -296,7 +369,7 @@ function hover([px, py]) {
   const i = Math.floor(mx(px) / grid.size), j = Math.floor(my(py) / grid.size), q = j * grid.nx + i;
   if (i < 0 || j < 0 || i >= grid.nx || j >= grid.ny || grid.edge[q] < 0) { t.style.display = "none"; return; }
   const c = cat(colour), d = c?.dist?.[q * c.dk], name = hoodName(hoodOf[G.eu[grid.edge[q]]]);
-  t.replaceChildren(el("b", { textContent: c ? d === undefined || d === 65535 ? "Over an hour" : showMin(mins(d)) : total[q] < 0 ? "Ruled out" : "Score " + Math.round(total[q]) }), el("br"), name);
+  const here = nearest(px, py); t.replaceChildren(...(here ? [el("b", { textContent: here }), el("br")] : []), el("b", { textContent: c ? d === undefined || d === 65535 ? "Over an hour" : showMin(mins(d)) : total[q] < 0 ? "Ruled out" : "Score " + Math.round(total[q]) }), el("br"), name);
   t.style.display = "block"; t.style.left = Math.min(px + 14, W - t.offsetWidth - 6) + "px"; t.style.top = Math.min(py + 14, H - t.offsetHeight - 6) + "px";
 }
 function pickAt(x, y) {
@@ -357,12 +430,20 @@ async function drawPins() {
 function drawColour() { $("colour").replaceChildren(el("option", { value: "all", textContent: "Overall score" }), ...cats.map(c => el("option", { value: c.id, textContent: "Walk to " + c.name }))); if (!cat(colour)) colour = "all"; $("colour").value = colour; }
 $("colour").onchange = e => { colour = e.target.value; paint(); drawKey(); };
 const about = c => { const n = tally(c); return `${n.toLocaleString()} ${n === 1 ? c.unit.replace(/s$/, "") : c.unit}, ${c.k > 1 ? c.k + " " : ""}within ${c.good} to ${c.max} min${c.must ? ", must-have" : ""}`; };
+const SVG = "http://www.w3.org/2000/svg";
+function eye(c) {                                       // the show-on-map switch, which doubles as the map's legend
+  const [col, icon] = markOf(c), b = el("button", { className: "eye", id: "show-" + c.id, title: "Show on the map", "aria-label": `Show ${c.name} on the map`, "aria-pressed": String(!!c.show), onclick: () => { c.show = !c.show; store.cat(c); b.setAttribute("aria-pressed", c.show); drawKey(); draw(); } }), face = el("i");
+  b.style.setProperty("--mark", col);
+  if (icon) { const g = document.createElementNS(SVG, "svg"), p = document.createElementNS(SVG, "path"); g.setAttribute("viewBox", "0 0 24 24"); p.setAttribute("d", icon); g.append(p); face.append(g); } else face.textContent = (c.name.trim()[0] || "?").toUpperCase();
+  b.append(face); return b;
+}
 function drawCats() {
   $("cats").replaceChildren(...cats.map(c => {
     const val = el("span", { textContent: c.weight ? "Weight " + c.weight : "Ignored" });
     return el("div", { className: "cat" + (c.on ? "" : " off") },
       el("input", { type: "checkbox", id: "on-" + c.id, checked: c.on, "aria-label": "Include " + c.name, onchange: e => { c.on = e.target.checked; store.cat(c); drawCats(); rescore(); if (spot) inspect(spot.lat, spot.lon, true); } }),
       el("button", { className: "nm", title: "Colour the map by this", onclick: () => { colour = colour === c.id ? "all" : c.id; $("colour").value = colour; paint(); drawKey(); } }, c.name, el("small", { textContent: c.list ? about(c) : "Loading…" })),
+      eye(c),
       el("button", { className: "text edit", textContent: "Edit", "aria-label": "Edit " + c.name, onclick: () => openEditor(c) }),
       el("div", { className: "w" }, el("input", { type: "range", id: "w-" + c.id, min: 0, max: 10, step: 1, value: c.weight, "aria-label": c.name + " weight", oninput: e => { c.weight = +e.target.value; val.textContent = c.weight ? "Weight " + c.weight : "Ignored"; store.cat(c); rescore(); } }), val));
   }));
@@ -373,7 +454,7 @@ function drawAreas() {
 }
 $("newcat").onsubmit = e => {
   e.preventDefault(); const name = $("newname").value.trim(); if (!name) { $("newname").focus(); return; } $("newname").value = "";
-  const c = { id: "c" + Date.now().toString(36), name, unit: "places", weight: 5, good: 5, max: 20, k: 1, must: false, on: true, base: false, order: Math.max(0, ...cats.map(c => c.order)) + 1, added: [], removed: [], list: [] };
+  const c = { id: "c" + Date.now().toString(36), name, unit: "places", weight: 5, good: 5, max: 20, k: 1, must: false, on: true, show: true, base: false, order: Math.max(0, ...cats.map(c => c.order)) + 1, added: [], removed: [], list: [] };
   cats.push(c); store.cat(c); c.sig = sig(c); drawCats(); openEditor(c);
 };
 const setInputs = () => { $("speed").value = conf.speed; $("speedv").textContent = `${conf.speed.toFixed(1)} km/h (${(conf.speed / KM).toFixed(1)} mph)`; $("size").value = conf.size; $("palette").value = palette(conf.palette); };
@@ -482,6 +563,7 @@ async function start(was = {}) {
     if (!W) { const r = $("map").getBoundingClientRect(); W = r.width; H = r.height; }
     was.view ? view = was.view : fit(); $("wait").hidden = true; draw(); document.fonts?.load("700 14px Overpass").then(draw, () => {});
     busy(1, "Building the walking network…"); await ask("load", m, buf); await opened; busy(-1); setInputs(); recolour(); drawCats();
+    json("data/transit.json").then(t => { transit = t; paths.bus = {}; for (const l of [1, 2, 3]) { const p = paths.bus[l] = new Path2D(); for (const b of t.bus) if (b[0] === l) for (let i = 2; i < b.length; i += 2) i > 2 ? p.lineTo(b[i], b[i + 1]) : p.moveTo(b[i], b[i + 1]); } drawKey(); draw(); }).catch(e => { console.error(e); toast("Couldn’t load the transit lines."); });
     await layGrid();
     await Promise.all(cats.filter(c => c.starter).map(async c => { files[c.id] = readCSV(new TextDecoder().decode(await get(`data/sets/${c.id}.csv`))).slice(1).filter(r => r.length === 4).map(r => ({ name: r[0], lat: +r[1], lon: +r[2], count: +r[3] })); }));
     for (const c of cats) c.list = places(c); drawCats(); booted = true;
