@@ -16,7 +16,7 @@ const STARTERS = [
 const FIELDS = ["name", "unit", "weight", "good", "max", "k", "must", "on", "base", "order", "added", "removed"];
 const KM = 1.60934;
 let cats = STARTERS.map((c, i) => ({ must: false, on: true, base: true, starter: true, order: i, added: [], removed: [], ...c }));
-let pins = [], conf = { speed: 4.8, size: 200 };
+let pins = [], conf = { speed: 4.8, size: 200, palette: "bluered" };
 let meta, G, shapes, hoodOf, grid = null, total = null, top1 = 1, areas = [];
 let spot = null, colour = "all", editing = null, adding = false, focusLeg = null;
 const files = {};                                       // starter places by category id
@@ -58,7 +58,7 @@ const store = {
   take(path, data) {
     const j = plain(data); if (data == null || this.last[path] === j || this.timers[path]) return; this.last[path] = j;
     const [col, id] = path.split("/"), d = JSON.parse(j);
-    if (col === "settings") { conf = { ...conf, speed: +d.speed || 4.8, size: [100, 200, 400].includes(+d.size) ? +d.size : 200 }; }
+    if (col === "settings") { conf = { ...conf, speed: +d.speed || 4.8, size: [100, 200, 400].includes(+d.size) ? +d.size : 200, palette: palette(d.palette) }; }
     if (col === "spots") { pins = pins.filter(p => p.id !== id); if (!d.deleted) pins.push({ id, name: String(d.name), lat: +d.lat, lon: +d.lon }); }
     if (col === "categories") {
       let c = cat(id); if (d.deleted) { cats = cats.filter(x => x !== c); } else {
@@ -84,7 +84,7 @@ const store = {
   cat(c) { this.put("categories/" + c.id, Object.fromEntries(FIELDS.map(f => [f, c[f]]))); }
 };
 let booted = false, elsewhere;
-const changedElsewhere = () => { clearTimeout(elsewhere); elsewhere = setTimeout(async () => { drawPins(); setInputs(); if (grid.size !== conf.size) await layGrid(); await refresh(cats.filter(c => c.sig !== sig(c))); if (!editing) drawCats(); }, 200); };
+const changedElsewhere = () => { clearTimeout(elsewhere); elsewhere = setTimeout(async () => { drawPins(); setInputs(); recolour(); if (grid.size !== conf.size) await layGrid(); await refresh(cats.filter(c => c.sig !== sig(c))); if (!editing) drawCats(); }, 200); };
 
 let toastT;
 function toast(text, undo) {
@@ -152,12 +152,17 @@ const TILE = 1500, sx = x => (x - view.x) * view.s + W / 2, sy = y => H / 2 - (y
 const mx = px => (px - W / 2) / view.s + view.x, my = py => (H / 2 - py) / view.s + view.y;
 const toM = (lat, lon) => [(lon - meta.west) * meta.mx, (lat - meta.south) * meta.my];
 const toLL = (x, y) => ({ lat: meta.south + y / meta.my, lon: meta.west + x / meta.mx });
-const RAMP = { light: [[245, 225, 234], [240, 170, 201], [219, 97, 154], [168, 24, 98], [92, 5, 51]], dark: [[45, 27, 38], [101, 28, 67], [172, 38, 107], [240, 92, 162], [255, 199, 224]] };
+/* Map colours, five stops from lowest score to highest. Add an entry here and it appears in the legend's menu; the first is the default. */
+const RAMPS = {
+  bluered: { name: "Blue to red", light: [[49, 84, 165], [116, 173, 209], [255, 243, 186], [244, 109, 67], [178, 10, 38]], dark: [[44, 72, 160], [84, 150, 200], [245, 225, 160], [240, 100, 60], [214, 28, 40]] },
+  pink: { name: "Pink", light: [[245, 225, 234], [240, 170, 201], [219, 97, 154], [168, 24, 98], [92, 5, 51]], dark: [[45, 27, 38], [101, 28, 67], [172, 38, 107], [240, 92, 162], [255, 199, 224]] }
+};
+const palette = id => Object.hasOwn(RAMPS, id) ? id : Object.keys(RAMPS)[0];
 const dark = () => getComputedStyle(document.documentElement).colorScheme.trim() === "dark" || (getComputedStyle(document.documentElement).colorScheme.includes(" ") && matchMedia("(prefers-color-scheme:dark)").matches);
 function readColours() {
   const probe = el("i"); document.body.append(probe);
   for (const k of ["bg", "ink", "dim", "land", "water", "green", "park", "parkink", "road", "fwy", "hot"]) { probe.style.color = `var(--${k})`; C[k] = getComputedStyle(probe).color; }
-  probe.remove(); C.ramp = RAMP[dark() ? "dark" : "light"];
+  probe.remove(); C.ramp = RAMPS[palette(conf.palette)][dark() ? "dark" : "light"];
   $("ramp").style.background = `linear-gradient(90deg,${C.ramp.map(c => `rgb(${c})`)})`;
 }
 const shade = v => { const p = Math.max(0, Math.min(.9999, v)) * 4, i = p | 0, f = p - i, a = C.ramp[i], b = C.ramp[i + 1]; return [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])]; };
@@ -168,8 +173,8 @@ function paint() {                                      // colour the squares in
   for (let j = 0, q = 0; j < ny; j++) for (let i = 0; i < nx; i++, q++) {
     let v = -1;
     if (colour === "all") v = total[q] < 0 ? -1 : total[q] / top1;
-    else if (c?.dist) { const d = c.dist[q * c.dk]; v = grid.edge[q] < 0 || d === 65535 ? -1 : 1 - mins(d) / (c.max * 1.5); }
-    if (v <= .02) continue;
+    else if (c?.dist) { const d = c.dist[q * c.dk]; v = grid.edge[q] < 0 ? -1 : d === 65535 ? 0 : Math.max(0, 1 - mins(d) / (c.max * 1.5)); }
+    if (v < 0) continue;                                 // blank means ruled out, or no street to walk on
     const o = ((ny - 1 - j) * nx + i) * 4, k = lut[Math.min(255, v * 255 | 0)]; im.data[o] = k[0]; im.data[o + 1] = k[1]; im.data[o + 2] = k[2]; im.data[o + 3] = 225;
   }
   hx.putImageData(im, 0, 0); draw();
@@ -231,7 +236,7 @@ function halo(t, x, y, size, weight = 700, col = C.ink) { cx.font = `${weight} $
 function dot(x, y, r, fill = C.ink) { cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fillStyle = fill; cx.fill(); cx.lineWidth = 1.5; cx.strokeStyle = C.bg; cx.stroke(); }
 function marks(s) {
   const ends = new Set(), taken = [], fits = (x, y, w, h) => { const b = [x - w / 2, y - h / 2, x + w / 2, y + h / 2]; if (taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])) return false; taken.push(b); return true; };
-  for (const [x, y, w, h] of [[W - 34, 80, 68, 160], [140, 34, 290, 60], [140, H - 45, 290, 90]]) taken.push([x - w / 2, y - h / 2, x + w / 2, y + h / 2]);
+  for (const [x, y, w, h] of [[W - 34, 80, 68, 160], [140, 34, 290, 60], [140, H - 70, 290, 140]]) taken.push([x - w / 2, y - h / 2, x + w / 2, y + h / 2]);
   if (spot?.res) {
     const legs = cats.filter(c => c.on && spot.res[c.id]?.path);
     for (const pass of [0, 1]) for (const c of legs) {
@@ -371,7 +376,9 @@ $("newcat").onsubmit = e => {
   const c = { id: "c" + Date.now().toString(36), name, unit: "places", weight: 5, good: 5, max: 20, k: 1, must: false, on: true, base: false, order: Math.max(0, ...cats.map(c => c.order)) + 1, added: [], removed: [], list: [] };
   cats.push(c); store.cat(c); c.sig = sig(c); drawCats(); openEditor(c);
 };
-const setInputs = () => { $("speed").value = conf.speed; $("speedv").textContent = `${conf.speed.toFixed(1)} km/h (${(conf.speed / KM).toFixed(1)} mph)`; $("size").value = conf.size; };
+const setInputs = () => { $("speed").value = conf.speed; $("speedv").textContent = `${conf.speed.toFixed(1)} km/h (${(conf.speed / KM).toFixed(1)} mph)`; $("size").value = conf.size; $("palette").value = palette(conf.palette); };
+$("palette").replaceChildren(...Object.entries(RAMPS).map(([value, r]) => el("option", { value, textContent: r.name })));
+$("palette").onchange = e => { conf.palette = e.target.value; store.put("settings/main", { ...conf }); recolour(); };
 $("speed").oninput = e => { conf.speed = +e.target.value; setInputs(); store.put("settings/main", { ...conf }); for (const c of cats) c.pts = null; rescore(); };
 $("size").onchange = async e => { conf.size = +e.target.value; store.put("settings/main", { ...conf }); await layGrid(); refresh(cats); };
 async function layGrid() { busy(1, "Laying out the grid…"); for (const c of cats) { c.dist = null; c.pts = null; } total = null; try { grid = await ask("setGrid", conf.size); } finally { busy(-1); } }
@@ -474,7 +481,7 @@ async function start(was = {}) {
     meta = m; shapes = sh; hoodOf = new Uint16Array(hb); G = readSections(m, buf); indexRoads();
     if (!W) { const r = $("map").getBoundingClientRect(); W = r.width; H = r.height; }
     was.view ? view = was.view : fit(); $("wait").hidden = true; draw(); document.fonts?.load("700 14px Overpass").then(draw, () => {});
-    busy(1, "Building the walking network…"); await ask("load", m, buf); await opened; busy(-1); setInputs(); drawCats();
+    busy(1, "Building the walking network…"); await ask("load", m, buf); await opened; busy(-1); setInputs(); recolour(); drawCats();
     await layGrid();
     await Promise.all(cats.filter(c => c.starter).map(async c => { files[c.id] = readCSV(new TextDecoder().decode(await get(`data/sets/${c.id}.csv`))).slice(1).filter(r => r.length === 4).map(r => ({ name: r[0], lat: +r[1], lon: +r[2], count: +r[3] })); }));
     for (const c of cats) c.list = places(c); drawCats(); booted = true;

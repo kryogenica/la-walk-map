@@ -52,14 +52,14 @@ label.f{display:block;font-weight:600;font-size:15px;margin-top:14px}
 #pick{position:absolute;top:12px;left:12px;width:min(270px,calc(100% - 84px));display:block}#pick select{box-shadow:0 1px 5px #0004;font-weight:600}
 #zoom{position:absolute;top:12px;right:12px;display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:22px;background:var(--bg);box-shadow:0 1px 5px #0004}
 #key{position:absolute;left:12px;bottom:12px;background:var(--bg);padding:9px 12px;border-radius:6px;width:min(260px,calc(100% - 24px));font-size:13px;box-shadow:0 1px 5px #0004}
-#ramp{height:10px;border-radius:2px;margin:5px 0 3px}#key div:last-child{display:flex;justify-content:space-between}
+#ramp{height:10px;border-radius:2px;margin:5px 0 3px}#ends{display:flex;justify-content:space-between}#palette{margin-top:6px;font-size:16px}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:5px;font-size:14px;line-height:1.25;max-width:230px;display:none;z-index:2}#tip b{font-weight:800}
 #wait{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;background:var(--land);padding:24px;z-index:3}#wait progress{width:min(300px,70vw);accent-color:var(--hot)}
 #busy{position:absolute;top:66px;left:12px;background:var(--bg);padding:6px 12px;border-radius:6px;font-size:14px;box-shadow:0 1px 5px #0004}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;z-index:9;max-width:calc(100vw - 32px);font-size:15px;min-height:48px}
 #toast button{background:none;color:inherit;text-decoration:underline}
 [hidden]{display:none!important}
-@media(max-width:699px){body{display:block;overflow:auto;height:auto}#map{height:58vh;height:58svh}#panel{height:auto;overflow:visible;border:0;border-top:1px solid var(--line)}}
+@media(max-width:699px){body{display:block;overflow:auto;height:auto}#map{height:58vh;height:58svh}#key{width:190px}#panel{height:auto;overflow:visible;border:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -68,7 +68,7 @@ label.f{display:block;font-weight:600;font-size:15px;margin-top:14px}
   <label id="pick"><select id="colour" aria-label="Colour the map by"></select></label>
   <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" aria-label="Show all of LA" style="font-size:15px">All</button></div>
   <div id="busy" role="status" hidden></div>
-  <div id="key"><div id="keyt"></div><div id="ramp"></div><div><span id="k0"></span><span id="k1"></span></div></div>
+  <div id="key"><div id="keyt"></div><div id="ramp"></div><div id="ends"><span id="k0"></span><span id="k1"></span></div><select id="palette" aria-label="Map colours"></select></div>
   <div id="tip"></div>
   <div id="wait"><h2>Loading LA’s streets</h2><progress id="bar" max="1" value="0"></progress><p class="dim" id="waitt">Getting the walking network</p></div>
 </main>

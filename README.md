@@ -18,4 +18,6 @@ node verify.js ../web/data ../sample.json && python3 verify.py ../raw ../web/dat
 
 **Parks** are green blocks you can walk into: named parks, recreation grounds, dog parks, gardens and nature reserves of any size, and unnamed parks of an acre or more. Golf courses, cemeteries and school fields don't count. A park is reached where a path or street crosses its edge; if none is mapped, from the pavement beside it.
 
+**Colours** are the `RAMPS` list at the top of the map section in `web/app.js`: five stops each for light and dark. New entries appear in the legend's menu; the first is the default.
+
 **Not modelled:** hills, waiting at crossings, safety, rent, and buses run by agencies other than LA Metro.
