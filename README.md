@@ -16,6 +16,8 @@ node verify.js ../web/data ../sample.json && python3 verify.py ../raw ../web/dat
 
 **Score.** Each category gives full points up to its near limit, falling in a straight line to zero at its far limit, averaged over its nearest *k* places. The overall score is the weighted average, 0 to 100. A must-have with no points rules the square out.
 
+**Shares.** Weights are stored as relative numbers (`w`, null counts as 1) and shown as shares of 100% among the ticked categories, so unticking and reticking one restores the same split. Setting a share leaves the others in proportion. The cutoff in the legend paints everything under a score, or past a number of minutes, in the lowest colour; it changes the picture, not the scores.
+
 **Parks** are green blocks open to the public: parks of every size, recreation grounds, dog parks, named gardens and nature reserves. Golf courses, cemeteries and school fields don't count. A park is reached where a path or street crosses its edge; if none is mapped, from the pavement beside it.
 
 `pipeline/access.py` decides who may enter each one: `public`, `private`, `restricted` (closed, ticket, permit) or `unconfirmed` (campus lawns, and anything without a record). Only `public` ones count; the rest are drawn as dashed outlines. The evidence, in order: `pipeline/park_reviews.csv`, OpenStreetMap access tags, the state's parks inventory, the operator, a city or county web page, and who owns the land. To correct a park, add a row to `park_reviews.csv` with its source and rebuild. Open parks in the state inventory that the map data lacks are added.

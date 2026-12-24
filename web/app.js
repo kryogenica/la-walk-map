@@ -3,17 +3,21 @@
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); for (const k in props) if (k.includes("-")) n.setAttribute(k, props[k]); n.append(...kids.filter(k => k != null)); return n; };
 
+/* Weights: c.w is relative and null means "not set", which counts as 1. People see shares of 100% among the categories that are on,
+   so switching one off never changes the stored numbers, and switching it back restores every share. */
+const wt = c => c.w ?? 1, OLD = { supermarkets: 9, shops: 8, coffee: 6, gyms: 6, rail: 7, bus: 4, parks: 6, hikes: 3 };  // OLD: the 0 to 10 defaults of earlier saves
+
 /* Starter categories. good = minutes for full points, max = minutes at which points reach zero, k = how many places count. */
 const STARTERS = [
-  { id: "supermarkets", name: "Supermarkets", unit: "stores", weight: 9, good: 5, max: 20, k: 1 },
-  { id: "shops", name: "Shops and restaurants", unit: "places", weight: 8, good: 4, max: 15, k: 20 },
-  { id: "coffee", name: "Coffee shops", unit: "shops", weight: 6, good: 5, max: 15, k: 3 },
-  { id: "gyms", name: "LA Fitness", unit: "gyms", weight: 6, good: 10, max: 30, k: 1 },
-  { id: "rail", name: "Metro rail entrances", unit: "entrances", weight: 7, good: 6, max: 20, k: 1 },
-  { id: "bus", name: "Frequent bus stops", unit: "stops", weight: 4, good: 4, max: 12, k: 1 },
-  { id: "parks", name: "Parks", unit: "ways in", weight: 6, good: 5, max: 20, k: 1 },
-  { id: "hikes", name: "Trailheads", unit: "trailheads", weight: 3, good: 15, max: 45, k: 1 }];
-const FIELDS = ["name", "unit", "weight", "good", "max", "k", "must", "on", "show", "base", "order", "added", "removed"];
+  { id: "supermarkets", name: "Supermarkets", unit: "stores", good: 5, max: 20, k: 1 },
+  { id: "shops", name: "Shops and restaurants", unit: "places", good: 4, max: 15, k: 20 },
+  { id: "coffee", name: "Coffee shops", unit: "shops", good: 5, max: 15, k: 3 },
+  { id: "gyms", name: "LA Fitness", unit: "gyms", good: 10, max: 30, k: 1 },
+  { id: "rail", name: "Metro rail entrances", unit: "entrances", good: 6, max: 20, k: 1 },
+  { id: "bus", name: "Frequent bus stops", unit: "stops", good: 4, max: 12, k: 1 },
+  { id: "parks", name: "Parks", unit: "ways in", good: 5, max: 20, k: 1 },
+  { id: "hikes", name: "Trailheads", unit: "trailheads", good: 15, max: 45, k: 1 }];
+const FIELDS = ["name", "unit", "w", "good", "max", "k", "must", "on", "show", "base", "order", "added", "removed"];
 /* Map symbols: a colour and an icon drawn in a 24-unit box. Your own categories take a colour from SPARE and show their first letter. */
 const MARKS = {
   supermarkets: ["#6a2fb0", "M4 5h2.5l2 10h9l2-7.5H7.5M10 19h.01M16.5 19h.01"],
@@ -28,8 +32,8 @@ const MARKS = {
 const SPARE = ["#3a3fa8", "#7d1f2e", "#4c5a00", "#5a3a75", "#005d86", "#7a4a00"];
 const markOf = c => MARKS[c.id] || [SPARE[[...c.id].reduce((n, x) => n * 31 + x.charCodeAt(0) >>> 0, 7) % SPARE.length], null];
 const KM = 1.60934;
-let cats = STARTERS.map((c, i) => ({ must: false, on: true, show: false, base: true, starter: true, order: i, added: [], removed: [], ...c }));
-let pins = [], conf = { speed: 4.8, size: 200, palette: "bluered" };
+let cats = STARTERS.map((c, i) => ({ w: null, must: false, on: true, show: false, base: true, starter: true, order: i, added: [], removed: [], ...c }));
+let pins = [], conf = { speed: 4.8, size: 200, palette: "bluered", cut: { on: false, at: {} } };
 let meta, G, shapes, transit = null, hoodOf, grid = null, total = null, top1 = 1, areas = [];
 let spot = null, colour = "all", editing = null, adding = false, focusLeg = null;
 const files = {};                                       // starter places by category id
@@ -71,12 +75,14 @@ const store = {
   take(path, data) {
     const j = plain(data); if (data == null || this.last[path] === j || this.timers[path]) return; this.last[path] = j;
     const [col, id] = path.split("/"), d = JSON.parse(j);
-    if (col === "settings") { conf = { ...conf, speed: +d.speed || 4.8, size: [100, 200, 400].includes(+d.size) ? +d.size : 200, palette: palette(d.palette) }; }
+    if (col === "settings") { conf = { ...conf, speed: +d.speed || 4.8, size: [100, 200, 400].includes(+d.size) ? +d.size : 200, palette: palette(d.palette), cut: { on: !!d.cut?.on, at: Object.fromEntries(Object.entries(d.cut?.at || {}).filter(([, v]) => isFinite(v))) } }; }
     if (col === "spots") { pins = pins.filter(p => p.id !== id); if (!d.deleted) pins.push({ id, name: String(d.name), lat: +d.lat, lon: +d.lon }); }
     if (col === "categories") {
       let c = cat(id); if (d.deleted) { cats = cats.filter(x => x !== c); } else {
-        if (!c) cats.push(c = { id, must: false, on: true, show: false, base: false, order: 99, added: [], removed: [], weight: 5, good: 5, max: 20, k: 1, unit: "places", name: id });
+        if (!c) cats.push(c = { id, must: false, on: true, show: false, base: false, order: 99, added: [], removed: [], w: null, good: 5, max: 20, k: 1, unit: "places", name: id });
         for (const f of FIELDS) if (f in d) c[f] = d[f];
+        if (!("w" in d) && "weight" in d) c.w = d.weight === (OLD[id] ?? 5) ? null : d.weight / 6;
+        c.w = c.w == null || !(c.w >= 0) ? null : +c.w;
         c.added = (c.added || []).map(p => ({ name: String(p.name), lat: +p.lat, lon: +p.lon })).filter(p => isFinite(p.lat) && isFinite(p.lon));
         cats.sort((a, b) => a.order - b.order);
       }
@@ -108,7 +114,7 @@ function toast(text, undo) {
 /* ---------- scoring ---------- */
 const sig = c => JSON.stringify([c.base, c.added, c.removed, c.k, conf.size]);
 async function refresh(list) {                          // re-measure the categories whose places changed
-  for (const c of [...list].sort((a, b) => b.weight - a.weight)) {
+  for (const c of [...list].sort((a, b) => wt(b) - wt(a))) {
     const s = sig(c); c.sig = s; busy(1, "Walking to " + c.name + "…");
     try {
       c.list = places(c);
@@ -126,18 +132,18 @@ function measure(c) {
   const g = c.good, m = c.max, r = 1 / Math.max(.01, m - g);
   for (let q = 0; q < N; q++) { let s = 0; for (let i = q * K; i < q * K + K; i++) { const t = d[i] * k; if (d[i] === 65535 || t >= m) break; s += t <= g ? 1 : (m - t) * r; } out[q] = s / K; }
 }
-const live = () => cats.filter(c => c.on && c.dist && c.weight > 0);
+const live = () => cats.filter(c => c.on && c.dist && wt(c) > 0);
 let scoreT;
 const rescore = () => { cancelAnimationFrame(scoreT); scoreT = requestAnimationFrame(doScore); };
 function doScore() {
   if (!grid) return;
   const N = grid.nx * grid.ny, use = live(); total = new Float32Array(N).fill(-2);
   for (const c of use) if (!c.pts) measure(c);
-  const W = use.reduce((s, c) => s + c.weight, 0) || 1;
+  const W = use.reduce((s, c) => s + wt(c), 0) || 1;
   top1 = 1;
   for (let q = 0; q < N; q++) {
     if (grid.edge[q] < 0) continue;
-    let s = 0; for (const c of use) { const p = c.pts[q]; if (c.must && !p) { s = -1; break; } s += p * c.weight; }
+    let s = 0; for (const c of use) { const p = c.pts[q]; if (c.must && !p) { s = -1; break; } s += p * wt(c); }
     total[q] = s < 0 ? -1 : 100 * s / W; if (total[q] > top1) top1 = total[q];
   }
   rank(); paint(); drawAreas(); drawPins(); drawKey(); if (spot) drawSpot();
@@ -176,17 +182,28 @@ function readColours() {
   const probe = el("i"); document.body.append(probe);
   for (const k of ["bg", "ink", "dim", "land", "water", "green", "park", "parkink", "road", "fwy", "hot"]) { probe.style.color = `var(--${k})`; C[k] = getComputedStyle(probe).color; }
   probe.remove(); C.ramp = RAMPS[palette(conf.palette)][dark() ? "dark" : "light"];
-  $("ramp").style.background = `linear-gradient(90deg,${C.ramp.map(c => `rgb(${c})`)})`;
 }
 const shade = v => { const p = Math.max(0, Math.min(.9999, v)) * 4, i = p | 0, f = p - i, a = C.ramp[i], b = C.ramp[i + 1]; return [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])]; };
+/* the cutoff: a score, or minutes when the map is coloured by one category; anything worse takes the lowest colour */
+const cutAt = () => { const c = cat(colour); return c ? Math.min(conf.cut.at[c.id] ?? c.max, Math.round(c.max * 1.5)) : conf.cut.at.all ?? 50; };
+function drawCut() {
+  const c = cat(colour), top = c ? Math.round(c.max * 1.5) : Math.round(top1), at = Math.min(cutAt(), top), r = $("cut"), p = 100 * (c ? top - at : at) / top, on = conf.cut.on;
+  r.max = top; r.value = c ? top - at : at; r.className = on ? "" : "off"; r.setAttribute("aria-valuetext", c ? `${at} minutes` : `score ${at}`);
+  $("cuton").checked = on; $("cutt").textContent = c ? `Cut off past ${at} min` : `Cut off below ${at}`;
+  const rgb = a => `rgb(${a.map(Math.round)})`, stops = C.ramp.map((a, i) => [i * 25, rgb(a)]).filter(([x]) => !on || x > p).map(([x, a]) => `${a} ${x}%`);
+  $("ramp").style.background = `linear-gradient(90deg,${on ? [`${rgb(C.ramp[0])} 0 ${p}%`, `${rgb(shade(p / 100))} ${p}%`, ...stops] : stops})`;
+}
+const setCut = o => { conf.cut = { ...conf.cut, ...o }; store.put("settings/main", { ...conf }); drawCut(); paint(); };
+$("cut").oninput = e => { const c = cat(colour), v = +e.target.value; setCut({ on: true, at: { ...conf.cut.at, [c ? c.id : "all"]: c ? +e.target.max - v : v } }); };
+$("cuton").onchange = e => setCut({ on: e.target.checked });
 function paint() {                                      // colour the squares into a one-pixel-per-square image
   if (!grid || !total) return;
-  const { nx, ny } = grid, im = hx.canvas.width === nx && hx.canvas.height === ny ? hx.createImageData(nx, ny) : (heat.width = nx, heat.height = ny, hx.createImageData(nx, ny)), c = cat(colour), lut = [];
+  const { nx, ny } = grid, im = hx.canvas.width === nx && hx.canvas.height === ny ? hx.createImageData(nx, ny) : (heat.width = nx, heat.height = ny, hx.createImageData(nx, ny)), c = cat(colour), lut = [], cut = conf.cut.on ? cutAt() : null;
   for (let i = 0; i <= 255; i++) lut.push(shade(i / 255));
   for (let j = 0, q = 0; j < ny; j++) for (let i = 0; i < nx; i++, q++) {
     let v = -1;
-    if (colour === "all") v = total[q] < 0 ? -1 : total[q] / top1;
-    else if (c?.dist) { const d = c.dist[q * c.dk]; v = grid.edge[q] < 0 ? -1 : d === 65535 ? 0 : Math.max(0, 1 - mins(d) / (c.max * 1.5)); }
+    if (colour === "all") v = total[q] < 0 ? -1 : cut !== null && Math.round(total[q]) < cut ? 0 : total[q] / top1;
+    else if (c?.dist) { const d = c.dist[q * c.dk]; v = grid.edge[q] < 0 ? -1 : d === 65535 || cut !== null && Math.round(mins(d)) > cut ? 0 : Math.max(0, 1 - mins(d) / (c.max * 1.5)); }
     if (v < 0) continue;                                 // blank means ruled out, or no street to walk on
     const o = ((ny - 1 - j) * nx + i) * 4, k = lut[Math.min(255, v * 255 | 0)]; im.data[o] = k[0]; im.data[o + 1] = k[1]; im.data[o + 2] = k[2]; im.data[o + 3] = 225;
   }
@@ -196,7 +213,7 @@ function drawKey() {
   const c = cat(colour);
   $("keyt").textContent = c ? `Walk to the nearest: ${c.name}` : "Overall score" + (cats.some(x => x.must && x.on && x.dist) ? " (blank = ruled out)" : "");
   $("busk").hidden = !shown("bus");
-  $("k0").textContent = c ? Math.round(c.max * 1.5) + "+ min" : "0"; $("k1").textContent = c ? "0 min" : Math.round(top1);
+  $("k0").textContent = c ? Math.round(c.max * 1.5) + "+ min" : "0"; $("k1").textContent = c ? "0 min" : Math.round(top1); drawCut();
 }
 function indexRoads() {
   nxT = Math.ceil(meta.width / TILE) + 1; nyT = Math.ceil(meta.height / TILE) + 1;
@@ -309,7 +326,8 @@ function halo(t, x, y, size, weight = 700, col = C.ink) { cx.font = `${weight} $
 function dot(x, y, r, fill = C.ink) { cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fillStyle = fill; cx.fill(); cx.lineWidth = 1.5; cx.strokeStyle = C.bg; cx.stroke(); }
 function marks(s) {
   const ends = new Set(), taken = [], fits = (x, y, w, h) => { const b = [x - w / 2, y - h / 2, x + w / 2, y + h / 2]; if (taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])) return false; taken.push(b); return true; };
-  for (const [x, y, w, h] of [[W - 34, 80, 68, 160], [140, 34, 290, 60], [140, H - 70, 290, 140]]) taken.push([x - w / 2, y - h / 2, x + w / 2, y + h / 2]);
+  const kw = $("key").offsetWidth + 30, kh = $("key").offsetHeight + 24;
+  for (const [x, y, w, h] of [[W - 34, 80, 68, 160], [140, 34, 290, 60], [kw / 2, H - kh / 2, kw, kh]]) taken.push([x - w / 2, y - h / 2, x + w / 2, y + h / 2]);
   if (spot?.res) {
     const legs = cats.filter(c => c.on && spot.res[c.id]?.path);
     for (const pass of [0, 1]) for (const c of legs) {
@@ -393,7 +411,7 @@ function scoreSpot(res) {
     if (!c.on || !c.list?.length || !res[c.id]) continue;
     const l = res[c.id].list; let p = 0, left = c.k;
     for (const x of l) { const n = Math.min(left, x.n); p += n * points(mins(x.d), c); left -= n; } p /= c.k;
-    legs.push({ c, p, near: l[0], last: l.length && !left ? l[l.length - 1] : null }); if (c.weight > 0) { s += p * c.weight; w += c.weight; if (c.must && !p) out = true; }
+    legs.push({ c, p, near: l[0], last: l.length && !left ? l[l.length - 1] : null }); if (wt(c) > 0) { s += p * wt(c); w += wt(c); if (c.must && !p) out = true; }
   }
   return { score: w ? 100 * s / w : 0, out, legs };
 }
@@ -420,7 +438,7 @@ async function drawPins() {
   for (const p of pins) { const r = await ask("spot", p.lat, p.lon, cats.filter(c => c.on && c.list?.length).map(c => ({ id: c.id, k: c.k }))); if (no !== pinNo) return; rows.push([p, r && scoreSpot(r)]); }
   rows.sort((a, b) => (b[1]?.score ?? 0) - (a[1]?.score ?? 0));
   $("pins").replaceChildren(...(rows.length ? rows.map(([p, r]) => {
-    const worst = r?.legs.filter(l => l.c.weight > 0).sort((a, b) => (a.p - 1) * a.c.weight - (b.p - 1) * b.c.weight)[0];
+    const worst = r?.legs.filter(l => wt(l.c) > 0).sort((a, b) => (a.p - 1) * wt(a.c) - (b.p - 1) * wt(b.c))[0];
     return el("div", { className: "pin" }, el("button", { onclick: () => { const [x, y] = toM(p.lat, p.lon); flyTo(x, y, .25); inspect(p.lat, p.lon); } }, p.name, el("small", { textContent: r?.out ? "Ruled out by a must-have" : worst && worst.p < .95 ? `Held back most by ${worst.c.name.toLowerCase().replace("la fit", "LA Fit").replace("metro", "Metro")}` : "Strong on everything" })), el("strong", { textContent: r ? Math.round(r.score) : "–" }),
       el("button", { className: "text", textContent: "Remove", onclick: () => { pins = pins.filter(q => q !== p); store.put("spots/" + p.id, { deleted: true }); drawPins(); draw(); toast(`Removed ${p.name}.`, () => { pins.push(p); store.put("spots/" + p.id, { name: p.name, lat: p.lat, lon: p.lon }); drawPins(); draw(); }); } }));
   }) : [el("p", { className: "dim", textContent: "Click an address on the map and save it here to compare apartments side by side." })]));
@@ -430,31 +448,57 @@ async function drawPins() {
 function drawColour() { $("colour").replaceChildren(el("option", { value: "all", textContent: "Overall score" }), ...cats.map(c => el("option", { value: c.id, textContent: "Walk to " + c.name }))); if (!cat(colour)) colour = "all"; $("colour").value = colour; }
 $("colour").onchange = e => { colour = e.target.value; paint(); drawKey(); };
 const about = c => { const n = tally(c); return `${n.toLocaleString()} ${n === 1 ? c.unit.replace(/s$/, "") : c.unit}, ${c.k > 1 ? c.k + " " : ""}within ${c.good} to ${c.max} min${c.must ? ", must-have" : ""}`; };
+/* shares of the score */
+function shares() {                                     // percent of the score; for one that is off, what it would take if switched on
+  const sum = cats.reduce((s, c) => s + (c.on ? wt(c) : 0), 0), out = new Map();
+  for (const c of cats) out.set(c, Math.round(1000 * wt(c) / (sum + (c.on ? 0 : wt(c)) || 1)) / 10);
+  return out;
+}
+const restOf = c => cats.reduce((s, x) => s + (x !== c && x.on ? wt(x) : 0), 0);
+function setShare(c, pct) {                             // give one category this share; the others keep their proportions
+  const rest = restOf(c); if (rest > 0 && isFinite(pct)) { pct = Math.max(0, Math.min(95, pct)); c.w = rest * pct / (100 - pct); store.cat(c); rescore(); } syncShares();
+}
+const newWeight = () => { const on = cats.filter(c => c.on); return cats.every(c => c.w == null) || !on.length ? null : on.reduce((s, c) => s + wt(c), 0) / on.length; };
+function syncShares() {
+  const pct = shares(), bar = $("split"), ids = cats.map(c => c.id).join();
+  if (bar.dataset.ids !== ids) { bar.dataset.ids = ids; bar.replaceChildren(...cats.map(c => { const b = el("i", { id: "s-" + c.id }); b.style.background = markOf(c)[0]; b.append(face(c)); return b; })); }
+  for (const c of cats) {
+    const n = pct.get(c), r = $("w-" + c.id), p = $("p-" + c.id), b = $("s-" + c.id); b.style.flexGrow = c.on ? n : 0; b.className = !c.on || !n ? "none" : n < 8 ? "thin" : ""; b.title = `${c.name} ${n}%`;
+    if (r) { r.value = n; p.value = n; r.disabled = p.disabled = !c.on || !restOf(c); }
+  }
+  $("even").hidden = cats.every(c => c.w == null);
+}
+$("even").onclick = () => {
+  const was = cats.map(c => [c, c.w]), put = () => { cats.forEach(store.cat, store); syncShares(); rescore(); };
+  for (const c of cats) c.w = null; put(); toast("Every category now counts equally.", () => { for (const [c, w] of was) c.w = w; put(); });
+};
 const SVG = "http://www.w3.org/2000/svg";
 function eye(c) {                                       // the show-on-map switch, which doubles as the map's legend
-  const [col, icon] = markOf(c), b = el("button", { className: "eye", id: "show-" + c.id, title: "Show on the map", "aria-label": `Show ${c.name} on the map`, "aria-pressed": String(!!c.show), onclick: () => { c.show = !c.show; store.cat(c); b.setAttribute("aria-pressed", c.show); drawKey(); draw(); } }), face = el("i");
-  b.style.setProperty("--mark", col);
-  if (icon) { const g = document.createElementNS(SVG, "svg"), p = document.createElementNS(SVG, "path"); g.setAttribute("viewBox", "0 0 24 24"); p.setAttribute("d", icon); g.append(p); face.append(g); } else face.textContent = (c.name.trim()[0] || "?").toUpperCase();
-  b.append(face); return b;
+  const b = el("button", { className: "eye", id: "show-" + c.id, title: "Show on the map", "aria-label": `Show ${c.name} on the map`, "aria-pressed": String(!!c.show), onclick: () => { c.show = !c.show; store.cat(c); b.setAttribute("aria-pressed", c.show); drawKey(); draw(); } }), i = el("i");
+  b.style.setProperty("--mark", markOf(c)[0]); i.append(face(c)); b.append(i); return b;
+}
+function face(c) {
+  const icon = markOf(c)[1]; if (!icon) return (c.name.trim()[0] || "?").toUpperCase();
+  { const g = document.createElementNS(SVG, "svg"), p = document.createElementNS(SVG, "path"); g.setAttribute("viewBox", "0 0 24 24"); p.setAttribute("d", icon); g.append(p); return g; }
 }
 function drawCats() {
   $("cats").replaceChildren(...cats.map(c => {
-    const val = el("span", { textContent: c.weight ? "Weight " + c.weight : "Ignored" });
     return el("div", { className: "cat" + (c.on ? "" : " off") },
       el("input", { type: "checkbox", id: "on-" + c.id, checked: c.on, "aria-label": "Include " + c.name, onchange: e => { c.on = e.target.checked; store.cat(c); drawCats(); rescore(); if (spot) inspect(spot.lat, spot.lon, true); } }),
       el("button", { className: "nm", title: "Colour the map by this", onclick: () => { colour = colour === c.id ? "all" : c.id; $("colour").value = colour; paint(); drawKey(); } }, c.name, el("small", { textContent: c.list ? about(c) : "Loading…" })),
       eye(c),
       el("button", { className: "text edit", textContent: "Edit", "aria-label": "Edit " + c.name, onclick: () => openEditor(c) }),
-      el("div", { className: "w" }, el("input", { type: "range", id: "w-" + c.id, min: 0, max: 10, step: 1, value: c.weight, "aria-label": c.name + " weight", oninput: e => { c.weight = +e.target.value; val.textContent = c.weight ? "Weight " + c.weight : "Ignored"; store.cat(c); rescore(); } }), val));
+      el("div", { className: "w" }, el("input", { type: "range", id: "w-" + c.id, min: 0, max: 100, step: .5, "aria-label": c.name + ", share of the score", oninput: e => setShare(c, +e.target.value) }),
+        el("label", { className: "pc" }, el("input", { type: "number", id: "p-" + c.id, min: 0, max: 100, step: "any", inputMode: "decimal", "aria-label": c.name + ", percent of the score", onchange: e => e.target.value === "" ? syncShares() : setShare(c, +e.target.value) }), "%")));
   }));
-  drawColour();
+  drawColour(); syncShares();
 }
 function drawAreas() {
   $("areas").replaceChildren(...(areas.length ? areas.slice(0, 10).map((a, i) => el("button", { className: "area", onclick: () => { const p = cellLL(a.q); flyTo(...toM(p.lat, p.lon), .22); inspect(p.lat, p.lon); } }, el("b", { textContent: i + 1 }), el("span", {}, hoodName(a.h), el("small", { textContent: hoodCity(a.h) })), el("strong", { textContent: Math.round(a.score) }))) : [el("p", { className: "dim", textContent: "Nothing qualifies. Loosen a must-have or turn on a category." })]));
 }
 $("newcat").onsubmit = e => {
   e.preventDefault(); const name = $("newname").value.trim(); if (!name) { $("newname").focus(); return; } $("newname").value = "";
-  const c = { id: "c" + Date.now().toString(36), name, unit: "places", weight: 5, good: 5, max: 20, k: 1, must: false, on: true, show: true, base: false, order: Math.max(0, ...cats.map(c => c.order)) + 1, added: [], removed: [], list: [] };
+  const c = { id: "c" + Date.now().toString(36), name, unit: "places", w: newWeight(), good: 5, max: 20, k: 1, must: false, on: true, show: true, base: false, order: Math.max(0, ...cats.map(c => c.order)) + 1, added: [], removed: [], list: [] };
   cats.push(c); store.cat(c); c.sig = sig(c); drawCats(); openEditor(c);
 };
 const setInputs = () => { $("speed").value = conf.speed; $("speedv").textContent = `${conf.speed.toFixed(1)} km/h (${(conf.speed / KM).toFixed(1)} mph)`; $("size").value = conf.size; $("palette").value = palette(conf.palette); };
@@ -571,7 +615,7 @@ async function start(was = {}) {
     await refresh(cats); if (was.spot) inspect(...was.spot, true); drawCats(); drawPins();
   } catch (e) { console.error(e); $("wait").hidden = false; $("wait").replaceChildren(el("h2", { textContent: "The map didn’t load" }), el("p", { className: "dim", textContent: "Check your connection and reload the page." })); }
 }
-const recolour = () => { readColours(); paint(); draw(); };
+const recolour = () => { readColours(); drawCut(); paint(); draw(); };
 const mo = new MutationObserver(recolour); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); matchMedia("(prefers-color-scheme:dark)").addEventListener("change", recolour);
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ view, spot: spot && [spot.lat, spot.lon] }));
 if (hot?.ready) hot.ready(d => start(d || {})); else start(hot?.data ?? {});

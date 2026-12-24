@@ -56,7 +56,15 @@ label.f{display:block;font-weight:600;font-size:15px;margin-top:14px}
 #pick{position:absolute;top:12px;left:12px;width:min(270px,calc(100% - 84px));display:block}#pick select{box-shadow:0 1px 5px #0004;font-weight:600}
 #zoom{position:absolute;top:12px;right:12px;display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:22px;background:var(--bg);box-shadow:0 1px 5px #0004}
 #key{position:absolute;left:12px;bottom:12px;background:var(--bg);padding:9px 12px;border-radius:6px;width:min(260px,calc(100% - 24px));font-size:13px;box-shadow:0 1px 5px #0004}
-#ramp{height:10px;border-radius:2px;margin:5px 0 3px}#ends{display:flex;justify-content:space-between}#palette{margin-top:6px;font-size:16px}
+#scale{position:relative;height:30px;margin:2px -7px 0}#ramp{position:absolute;inset:9px 7px;border-radius:2px}
+#cut{position:absolute;inset:0;height:30px;-webkit-appearance:none;appearance:none;background:none}
+#cut::-webkit-slider-runnable-track{height:30px;background:none}#cut::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:26px;margin-top:2px;border-radius:4px;background:var(--bg);border:3px solid var(--ink);box-shadow:0 1px 3px #0006}
+#cut::-moz-range-track{background:none}#cut::-moz-range-thumb{box-sizing:border-box;width:14px;height:26px;border-radius:4px;background:var(--bg);border:3px solid var(--ink)}#cut.off::-webkit-slider-thumb{border-color:var(--dim);opacity:.65}#cut.off::-moz-range-thumb{border-color:var(--dim);opacity:.65}
+#cutrow{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px;font-weight:600;cursor:pointer}#cutrow input{width:20px;height:20px}
+#split{display:flex;height:34px;gap:2px;border-radius:6px;overflow:hidden;margin:4px 0 6px}#split i{flex:0 1 0;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;overflow:hidden;transition:flex-grow .25s}#split i.none{display:none}#split i.thin>*{display:none}#split i.thin{font-size:0}
+#split svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media(prefers-reduced-motion:reduce){#split i{transition:none}}
+.pc{display:flex;align-items:center;gap:4px;font-weight:600}.pc input{-moz-appearance:textfield;appearance:textfield;width:52px;min-height:40px;text-align:end;background:var(--bg);border:1px solid light-dark(#a79da3,#6a6069);border-radius:6px;padding:4px 8px}.pc input::-webkit-inner-spin-button{display:none}
+#ends{display:flex;justify-content:space-between}#palette{margin-top:6px;font-size:16px}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:5px;font-size:14px;line-height:1.25;max-width:230px;display:none;z-index:2}#tip b{font-weight:800}
 #wait{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;background:var(--land);padding:24px;z-index:3}#wait progress{width:min(300px,70vw);accent-color:var(--hot)}
 #busy{position:absolute;top:66px;left:12px;background:var(--bg);padding:6px 12px;border-radius:6px;font-size:14px;box-shadow:0 1px 5px #0004}
@@ -72,7 +80,7 @@ label.f{display:block;font-weight:600;font-size:15px;margin-top:14px}
   <label id="pick"><select id="colour" aria-label="Colour the map by"></select></label>
   <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" aria-label="Show all of LA" style="font-size:15px">All</button></div>
   <div id="busy" role="status" hidden></div>
-  <div id="key"><div id="keyt"></div><div id="ramp"></div><div id="ends"><span id="k0"></span><span id="k1"></span></div><div id="busk" hidden>Buses every <span style="--h:5px">5 min</span><span style="--h:2.5px">10</span><span style="--h:1.2px">15, closer in</span></div><select id="palette" aria-label="Map colours"></select></div>
+  <div id="key"><div id="keyt"></div><div id="scale"><div id="ramp"></div><input type="range" id="cut" min="0" step="1" aria-label="Cutoff"></div><div id="ends"><span id="k0"></span><span id="k1"></span></div><label id="cutrow"><input type="checkbox" id="cuton"><span id="cutt"></span></label><div id="busk" hidden>Buses every <span style="--h:5px">5 min</span><span style="--h:2.5px">10</span><span style="--h:1.2px">15, closer in</span></div><select id="palette" aria-label="Map colours"></select></div>
   <div id="tip"></div>
   <div id="wait"><h2>Loading LA’s streets</h2><progress id="bar" max="1" value="0"></progress><p class="dim" id="waitt">Getting the walking network</p></div>
 </main>
@@ -81,7 +89,7 @@ label.f{display:block;font-weight:600;font-size:15px;margin-top:14px}
     <h1>LA walk map</h1>
     <p class="dim">Every square is scored 0 to 100 by how long it takes to walk, along real streets and paths, to the places you care about. Click the map to inspect a spot.</p>
     <div id="spot" hidden></div>
-    <section><header><h2>What matters to you</h2></header><p class="dim" style="margin-bottom:8px">Tap a symbol to show those places on the map.</p><div id="cats"></div>
+    <section><header><h2>What matters to you</h2><button class="text" id="even" hidden>Make equal</button></header><div id="split" aria-hidden="true"></div><p class="dim" style="margin-bottom:8px">Shares of the score add up to 100%. Untick one and the rest take over its share; tick it again and it comes back. Tap a symbol to show those places on the map.</p><div id="cats"></div>
       <form id="newcat" class="row" style="margin-top:12px"><input type="text" id="newname" maxlength="40" placeholder="New category, e.g. Climbing gyms" aria-label="New category name"><button class="fix go">Add</button></form></section>
     <section><header><h2>Best areas</h2></header><p class="dim" id="areanote">Ranked by the best fifth of each area’s squares.</p><div id="areas"></div></section>
     <section><header><h2>Saved spots</h2></header><div id="pins"></div></section>
