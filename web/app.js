@@ -33,7 +33,7 @@ const SPARE = ["#3a3fa8", "#7d1f2e", "#4c5a00", "#5a3a75", "#005d86", "#7a4a00"]
 const markOf = c => MARKS[c.id] || [SPARE[[...c.id].reduce((n, x) => n * 31 + x.charCodeAt(0) >>> 0, 7) % SPARE.length], null];
 const KM = 1.60934;
 let cats = STARTERS.map((c, i) => ({ w: null, must: false, on: true, show: false, base: true, starter: true, order: i, added: [], removed: [], ...c }));
-let pins = [], conf = { speed: 4.8, size: 200, palette: "bluered", cut: { on: false, at: {} }, home: { on: false, by: "count" } };
+let pins = [], conf = { speed: 4.8, size: 200, palette: "bluered", cut: { on: false, at: {} }, home: { on: false, dots: "both", far: 200, minus: true, pts: 100 } };
 let meta, G, shapes, transit = null, hoodOf, grid = null, total = null, top1 = 1, areas = [];
 let spot = null, colour = "all", editing = null, adding = false, focusLeg = null;
 const files = {};                                       // starter places by category id
@@ -75,7 +75,7 @@ const store = {
   take(path, data) {
     const j = plain(data); if (data == null || this.last[path] === j || this.timers[path]) return; this.last[path] = j;
     const [col, id] = path.split("/"), d = JSON.parse(j);
-    if (col === "settings") { conf = { ...conf, speed: +d.speed || 4.8, size: [100, 200, 400].includes(+d.size) ? +d.size : 200, palette: palette(d.palette), cut: { on: !!d.cut?.on, at: Object.fromEntries(Object.entries(d.cut?.at || {}).filter(([, v]) => isFinite(v))) }, home: { on: !!d.home?.on, by: d.home?.by === "reports" ? "reports" : "count" } }; }
+    if (col === "settings") { conf = { ...conf, speed: +d.speed || 4.8, size: [100, 200, 400].includes(+d.size) ? +d.size : 200, palette: palette(d.palette), cut: { on: !!d.cut?.on, at: Object.fromEntries(Object.entries(d.cut?.at || {}).filter(([, v]) => isFinite(v))) }, home: { on: !!d.home?.on, dots: ["count", "reports"].includes(d.home?.dots) ? d.home.dots : "both", far: Math.max(10, Math.min(400, +d.home?.far || 200)), minus: d.home?.minus !== false, pts: Math.max(0, Math.min(100, +(d.home?.pts ?? 100) || 0)) } }; }
     if (col === "spots") { pins = pins.filter(p => p.id !== id); if (!d.deleted) pins.push({ id, name: String(d.name), lat: +d.lat, lon: +d.lon }); }
     if (col === "categories") {
       let c = cat(id); if (d.deleted) { cats = cats.filter(x => x !== c); } else {
@@ -140,11 +140,11 @@ function doScore() {
   const N = grid.nx * grid.ny, use = live(); total = new Float32Array(N).fill(-2);
   for (const c of use) if (!c.pts) measure(c);
   const W = use.reduce((s, c) => s + wt(c), 0) || 1;
-  top1 = 1;
+  top1 = 1; const less = minusGrid();
   for (let q = 0; q < N; q++) {
     if (grid.edge[q] < 0) continue;
     let s = 0; for (const c of use) { const p = c.pts[q]; if (c.must && !p) { s = -1; break; } s += p * wt(c); }
-    total[q] = s < 0 ? -1 : 100 * s / W; if (total[q] > top1) top1 = total[q];
+    total[q] = s < 0 ? -1 : Math.max(0, 100 * s / W - less[q]); if (total[q] > top1) top1 = total[q];
   }
   rank(); paint(); drawAreas(); drawPins(); drawKey(); if (spot) drawSpot();
 }
@@ -261,51 +261,86 @@ function render() {
   if (s > .02) lines(2, .7 + 9 * z, .85);
   lines(1, .8 + 10 * z, .9); cx.setLineDash([]);
   cx.globalAlpha = .9; cx.strokeStyle = C.fwy; cx.lineWidth = px(1.6 + 8 * z); cx.stroke(paths.fwy); cx.globalAlpha = 1;
-  if (home && conf.home.on) drawHome(world);
+  if (home && conf.home.on) drawHome(s, world, flat);
   if (shown("bus")) drawBus(s, world, px);
   if (shown("parks")) { world(); cx.strokeStyle = C.parkink; cx.lineWidth = px(2.5); cx.stroke(paths.green); }
   if (shown("rail")) drawRail(s);
   flat(); marks(s); still = null;
 }
-/* ---------- street homelessness: for information, never part of the score ---------- */
-let home = null;                                         // both sources are totals within a quarter mile of each square
-const HOME = { count: { cuts: [10, 30, 100, 300], unit: "people, tents and vehicles seen", has: 1 }, reports: { cuts: [10, 20, 40], unit: "days with a report", has: 2 } };
-const homeN = (q, by) => by === "count" ? home.people[q] + home.tents[q] + home.vehicles[q] : home.now[q];
-function readHome(m, buf) {
-  const n = m.nx * m.ny, a = i => new Uint16Array(buf, i * 2 * n, n), b = i => new Uint8Array(buf, (6 + i) * n, n);
-  home = { ...m, people: a(0), tents: a(1), vehicles: a(2), now: b(0), then: b(1), cover: b(2), paths: {} };
-  for (const by in HOME) {
-    const p = home.paths[by] = [0, 1, 2, 3, 4].map(() => new Path2D()), u = m.cell / meta.unit, at = q => { const v = homeN(q, by), l = HOME[by].cuts.filter(c => v >= c).length; return l || (home.cover[q] & 4 && !(home.cover[q] & HOME[by].has) ? 0 : -1); };
-    for (let j = 0; j < m.ny; j++) for (let i = 0; i < m.nx;) { const l = at(j * m.nx + i), s = i; while (++i < m.nx && at(j * m.nx + i) === l); if (l >= 0) p[l].rect(s * u, j * u - 1, (i - s) * u, u + 2); }
-  }
+/* ---------- street homelessness: dots on the map, and points off the score ---------- */
+let home = null, haze = document.createElement("canvas"), fieldT;
+const SAMPLES = [["Skid Row", 34.0437, -118.2447], ["Venice boardwalk", 33.9870, -118.4730], ["Hollywood and Highland", 34.1017, -118.3387]], GRAY = "#6b6b6b", BLACK = "#0c0c0c";
+const homeN = q => home.people[q] + home.tents[q] + home.vehicles[q];
+function readHome(m, buf) {                              // same order as homeless.py writes them
+  const n = m.nx * m.ny; let o = 0; const take = (T, k) => { const a = new T(buf, o, k); o += a.byteLength; return a; }, w = k => take(Uint16Array, k), b = k => take(Uint8Array, k), U = meta.unit;
+  home = { ...m, people: w(n), tents: w(n), vehicles: w(n), dense: w(n), seen: Float32Array.from(w(2 * m.dots), v => v * U), said: Float32Array.from(w(2 * m.spots), v => v * U), now: b(n), then: b(n), cover: b(n), each: b(m.spots), none: new Path2D() };
+  home.kg = Float32Array.from(home.each, n => Math.sqrt(n) / 2);   // a complaint counts half as much as a person seen; 9 days of them, 3 times one day
+  const u = m.cell / U, no = q => (home.cover[q] & 5) === 4; for (let j = 0; j < m.ny; j++) for (let i = 0; i < m.nx; i++) { const s = i; while (i < m.nx && no(j * m.nx + i)) i++; if (i > s) home.none.rect(s * u, j * u - 1, (i - s) * u, u + 2); }
 }
-function hatch(level) {                                  // 0 is dots for "no data", 1 to 4 get heavier
-  const n = Math.round([9, 13, 8, 8, 6][level] * dpr), t = document.createElement("canvas"), x = t.getContext("2d"); t.width = t.height = n;
-  if (!level) { x.fillStyle = C.ink; x.globalAlpha = .55; x.beginPath(); x.arc(n / 2, n / 2, .9 * dpr, 0, 7); x.fill(); return t; }
-  if (level === 4) { x.fillStyle = C.ink; x.globalAlpha = .7; x.fillRect(0, 0, n, n); }
-  for (const [ink, w] of level === 4 ? [[C.bg, .8]] : [[C.bg, 3], [C.ink, 1.5]]) {
-    x.strokeStyle = ink; x.lineWidth = w * dpr; x.globalAlpha = ink === C.bg ? .5 : 1; x.beginPath();
-    for (const o of [-n, 0, n]) { x.moveTo(o - n, 2 * n); x.lineTo(o + 2 * n, -n); if (level === 3) { x.moveTo(o - n, -n); x.lineTo(o + 2 * n, 2 * n); } } x.stroke();
+/* What is felt at a point: every sighting within the user's distance, counting 1 beside it and fading to 0 at that distance, added together.
+   The homeless count says how many but only knows the census tract, so it is averaged along the tract's streets; reports are used where they were made.
+   1 is the average of the worst 25 squares of the map at that distance (Skid Row). */
+function field() {
+  const far = conf.home.far; if (home.far === far) return home; const { nx, ny, cell, dense, said, kg } = home, N = nx * ny, count = new Float32Array(N), f = new Float32Array(N), R = Math.ceil(far / cell);
+  const rnd = i => { const v = Math.sin(i * 12.9898) * 43758.5453; return v - Math.floor(v) - .5; };
+  for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) {   // average pull between two squares this far apart
+    let k = 0; const M = far < cell * 1.5 ? 4000 : 300; for (let t = 0; t < M; t++) k += Math.max(0, 1 - Math.hypot(i + rnd(t * 4 + 1) - rnd(t * 4 + 2), j + rnd(t * 4 + 3) - rnd(t * 4 + 4)) * cell / far); k /= M * 100; if (!k) continue;
+    for (let y = Math.max(0, -j); y < Math.min(ny, ny - j); y++) for (let q = y * nx + Math.max(0, -i), z = y * nx + Math.min(nx, nx - i), d = j * nx + i; q < z; q++) if (dense[q]) count[q + d] += dense[q] * k;
   }
-  return t;
+  f.set(count); const P = 60, area = Math.PI * far * far / P / cell / cell;
+  for (let t = 0; t < P; t++) { const d = Math.sqrt((t + .5) / P), a = t * 2.39996, x = far * d * Math.cos(a), y = far * d * Math.sin(a), w = (1 - d) * area; for (let i = 0; i < kg.length; i++) { const u = (said[2 * i] + x) / cell | 0, v = (said[2 * i + 1] + y) / cell | 0; if (u >= 0 && v >= 0 && u < nx && v < ny) f[v * nx + u] += w * kg[i]; } }
+  home.full = Float32Array.from(f).sort().subarray(-25).reduce((s, v) => s + v, 0) / 25; home.far = far; home.count_ = count; home.f = f; return home;
 }
-function drawHome(world) {
-  home.paths[conf.home.by].forEach((p, l) => { cx.save(); world(); cx.clip(p); cx.setTransform(1, 0, 0, 1, Math.round(dpr * sx(0)), Math.round(dpr * sy(0))); cx.fillStyle = cx.createPattern(hatch(l), "repeat"); cx.fillRect(-dpr * sx(0) - 1, -dpr * sy(0) - 1, W * dpr + 2, H * dpr + 2); cx.restore(); });
+function minusAt(x, y) {                                 // points off at an exact spot
+  if (!home || !conf.home.minus) return 0; const { far, count_: c, full, nx, ny, cell, said, kg } = field(), u = x / cell - .5, v = y / cell - .5, i = Math.floor(u), j = Math.floor(v), g = u - i, h = v - j, at = (a, b) => a < 0 || b < 0 || a >= nx || b >= ny ? 0 : c[b * nx + a];
+  let s = (at(i, j) * (1 - g) + at(i + 1, j) * g) * (1 - h) + (at(i, j + 1) * (1 - g) + at(i + 1, j + 1) * g) * h;
+  for (let k = 0; k < kg.length; k++) { const d = Math.hypot(said[2 * k] - x, said[2 * k + 1] - y); if (d < far) s += (1 - d / far) * kg[k]; }
+  return conf.home.pts * Math.min(1, s / full);
+}
+function minusGrid() {                                   // points off for every grid square: its average
+  const out = new Float32Array(grid.nx * grid.ny); if (!home || !conf.home.minus || !conf.home.pts) return out; const { f, full, nx, ny, cell } = field(), k = grid.size / cell, m = conf.home.pts / full / k / k;
+  for (let q = 0; q < f.length; q++) { const i = q % nx / k | 0, j = (q / nx | 0) / k | 0; if (i < grid.nx && j < grid.ny) out[j * grid.nx + i] += f[q] * m; }
+  for (let q = 0; q < out.length; q++) out[q] = Math.min(conf.home.pts, out[q]); return out;
+}
+const off = n => n < .05 ? "0" : "−" + (n < 9.95 ? n.toFixed(1).replace(".0", "") : Math.round(n)), farText = m => `${m} m (${m > 380 ? "¼ mile" : `${Math.round(m * 3.281 / 10) * 10} ft`})`;
+const noData = () => { const n = Math.round(7 * dpr), t = document.createElement("canvas"), x = t.getContext("2d"); t.width = t.height = n; x.strokeStyle = "#555"; x.globalAlpha = .55; x.lineWidth = .8 * dpr; x.beginPath(); for (const o of [-n, 0, n]) { x.moveTo(o - n, 2 * n); x.lineTo(o + 2 * n, -n); } x.stroke(); return t; };
+function drawHome(s, world, flat) {
+  const { dots, far } = conf.home, sets = [dots !== "reports" && [home.seen, null], dots !== "count" && [home.said, home.each]].filter(Boolean);
+  if (dots !== "reports") { cx.save(); world(); cx.clip(home.none); cx.setTransform(1, 0, 0, 1, Math.round(dpr * sx(0)), Math.round(dpr * sy(0))); cx.fillStyle = cx.createPattern(noData(), "repeat"); cx.fillRect(-dpr * sx(0) - 1, -dpr * sy(0) - 1, W * dpr + 2, H * dpr + 2); cx.restore(); }
+  // each sighting's reach, drawn small and scaled up; overlaps darken into one zone
+  const z = Math.min(1, 14 / (far * s)), r = far * s * z, w = haze.width = Math.ceil(W * z) + 2, h = haze.height = Math.ceil(H * z) + 2, zx = haze.getContext("2d");
+  if (r > 1.5) {
+    const n = Math.ceil(2 * r) + 2, tile = document.createElement("canvas"), tx = tile.getContext("2d"); tile.width = tile.height = n; const g = tx.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, r); g.addColorStop(0, "rgba(12,12,12,.34)"); g.addColorStop(1, "rgba(12,12,12,.03)"); tx.fillStyle = g; tx.beginPath(); tx.arc(n / 2, n / 2, r, 0, 7); tx.fill();
+    for (const [p, e] of sets) { zx.globalAlpha = e ? 1 : .35; for (let i = 0; i < p.length; i += 2) { const x = sx(p[i]) * z, y = sy(p[i + 1]) * z; if (x > -r && y > -r && x < w + r && y < h + r) zx.drawImage(tile, x - n / 2, y - n / 2); } }
+    flat(); cx.globalAlpha = .6; cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high"; cx.drawImage(haze, 0, 0, w / z, h / z); cx.globalAlpha = 1;
+  }
+  flat(); const base = Math.max(.8, Math.min(4, .45 + s * 14));
+  if (base <= 1.6) {                                     // far out: small see-through dots that turn black where there are many
+    cx.fillStyle = BLACK; for (const [p, e] of sets) { cx.globalAlpha = e ? .4 : .3; const d = base * .8; for (let i = 0; i < p.length; i += 2) cx.fillRect(sx(p[i]) - d, sy(p[i + 1]) - d, 2 * d, 2 * d); } cx.globalAlpha = 1; return;
+  }
+  for (const [p, e] of sets) for (const rim of [1, 0]) {
+    cx.fillStyle = rim ? "#d8d8d8" : e ? BLACK : GRAY; cx.beginPath();
+    for (let i = 0; i < p.length; i += 2) { const x = sx(p[i]), y = sy(p[i + 1]); if (x < -9 || y < -9 || x > W + 9 || y > H + 9) continue; const d = base * (e ? Math.min(2.4, .85 + .15 * e[i / 2] ** .7) : .8) + rim; cx.moveTo(x + d, y); cx.arc(x, y, d, 0, 7); }
+    cx.fill();
+  }
 }
 const day = s => new Date(s + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }), some = (n, one, many) => `${n || "no"} ${n === 1 ? one : many}`;
 function homeAt(lat, lon) {                              // [what was counted, what was reported] near a point, in words
   if (!home) return []; const [x, y] = toM(lat, lon), i = Math.floor(x / home.cell), j = Math.floor(y / home.cell), q = j * home.nx + i; if (i < 0 || j < 0 || i >= home.nx || j >= home.ny) return [];
-  const c = home.cover[q], n = home.now[q], t = home.then[q], y0 = home.before.slice(0, 4);
-  return [homeN(q, "count") || c & 1 ? `Counted in ${home.count}: about ${some(home.people[q], "person", "people")} outdoors, ${some(home.tents[q], "tent or makeshift shelter", "tents or makeshift shelters")}, ${some(home.vehicles[q], "vehicle that looked lived in", "vehicles that looked lived in")}.` : "Not covered by the homeless count. Long Beach, Glendale and Pasadena run their own.",
-    n || c & 2 ? `Encampments were reported on ${n} of the ${home.days} days to ${day(home.to)}, ${n === t ? "the same as" : n > t ? `up from ${t} in` : `down from ${t} in`} the same weeks of ${y0}.` : "Encampment reports only cover the City of LA."];
+  const c = home.cover[q], n = home.now[q], t = home.then[q], y0 = home.before.slice(0, 4), far = conf.home.far; let k = 0, best = 1e9; for (let a = 0; a < home.each.length; a++) { const d = Math.hypot(home.said[2 * a] - x, home.said[2 * a + 1] - y); if (d < far) k++; if (d < best) best = d; }
+  return [homeN(q) || c & 1 ? `Counted within ¼ mile in ${home.count}: about ${some(home.people[q], "person", "people")} outdoors, ${some(home.tents[q], "tent or makeshift shelter", "tents or makeshift shelters")}, ${some(home.vehicles[q], "vehicle that looked lived in", "vehicles that looked lived in")}.` : "Not covered by the homeless count. Long Beach, Glendale and Pasadena run their own.",
+    n || c & 2 ? `Encampments reported within ¼ mile on ${n} of the ${home.days} days to ${day(home.to)}, ${n === t ? "the same as" : n > t ? `up from ${t} in` : `down from ${t} in`} the same weeks of ${y0}. ${k ? `${some(k, "place", "places")} reported within your ${far} m` : `None within your ${far} m`}${best < 2000 ? `; the nearest is ${Math.max(10, Math.round(best / 10) * 10)} m away` : ""}.` : "Encampment reports only cover the City of LA."];
 }
 function drawHomeKey() {
-  $("home2").hidden = !home; const on = !!(home && conf.home.on), h = HOME[conf.home.by]; $("homk").hidden = !on; $("homeon").checked = conf.home.on; $("homeby").value = conf.home.by; $("homeby").hidden = !on; if (!home) return;
-  $("homenote").textContent = !on ? "For information only: it never changes the score. Click any spot to read what was seen and reported near it." : conf.home.by === "count" ? `Volunteers walked the streets in ${home.count}. This is the better guide to how many people live outside, but it is one snapshot a year.` : `Encampments reported to the city’s 311 line in the ${home.days} days to ${day(home.to)}. This is the better guide to what is going on now, but it shows where people complain, so places like Skid Row are under-reported.`;
-  if (on) $("homk").replaceChildren(el("div", { textContent: `Homelessness: ${h.unit} within ¼ mile` }), el("div", { className: "sw" }, ...[...h.cuts.keys()].map(i => i + 1).concat(0).map(l => { const c = el("canvas", { width: 24 * dpr, height: 16 * dpr }), x = c.getContext("2d"); x.fillStyle = x.createPattern(hatch(l), "repeat"); x.fillRect(0, 0, c.width, c.height); return el("span", {}, c, l ? `${h.cuts[l - 1]}+` : "no data"); })));
+  $("home2").hidden = !home; const { on: o, minus: m, pts, far, dots } = conf.home, on = !!(home && o); $("homk").hidden = !on; $("homeon").checked = o; $("homeby").value = dots; $("homeby").hidden = !on; $("homefar").value = far; $("homefarv").textContent = `Keep my distance: ${farText(far)}`;
+  $("homeminus").checked = m; $("homepts").value = pts; $("homepts").disabled = !m; $("homeptsv").textContent = m ? `Weight: up to ${pts} points off` : "Weight: not in the score"; if (!home) return;
+  $("homeeg").textContent = m ? `${SAMPLES.map(([n, la, lo]) => `${n} ${off(minusAt(...toM(la, lo)))}`).join(", ")}. The weight is multiplied by how many sightings are within your distance and how close they are, compared with the worst blocks in LA.` : "";
+  $("homenote").textContent = !on ? "Click any spot to read what was seen and reported near it." : [dots !== "reports" && `Gray: one dot for each person, tent or lived-in vehicle in the ${home.count} count. The count only gives the census tract, so dots are scattered along its streets.`, dots !== "count" && `Black: a place reported to the City of LA’s 311 line in the ${home.days} days to ${day(home.to)}, bigger when reported on more days.`].filter(Boolean).join(" ");
+  if (on) $("homk").replaceChildren(...[dots !== "reports" && [GRAY, 7, `One seen, ${home.count}`], dots !== "count" && [BLACK, 9, `Reported, last ${home.days} days`]].filter(Boolean).map(([c, d, t]) => el("span", {}, el("i", { style: `background:${c};width:${d}px;height:${d}px` }), t)), el("span", {}, el("i", { className: "reach" }), `Within ${far} m, darker where they add up`), dots !== "reports" ? el("span", {}, el("i", { className: "none" }), "Not counted here") : "");
 }
-const setHome = o => { conf.home = { ...conf.home, ...o }; store.put("settings/main", { ...conf }); drawHomeKey(); draw(); };
-$("homeon").onchange = e => setHome({ on: e.target.checked }); $("homeby").onchange = e => setHome({ by: e.target.value });
+const setHome = o => { conf.home = { ...conf.home, ...o }; store.put("settings/main", { ...conf }); clearTimeout(fieldT); fieldT = setTimeout(() => { drawHomeKey(); if (!("on" in o || "dots" in o)) { rescore(); drawSpot(); } }, "far" in o ? 60 : 0); draw(); };
+$("homeminus").onchange = e => setHome({ minus: e.target.checked }); $("homepts").oninput = e => { $("homeptsv").textContent = `Weight: up to ${e.target.value} points off`; setHome({ pts: +e.target.value }); }; $("homefar").oninput = e => { $("homefarv").textContent = `Keep my distance: ${farText(+e.target.value)}`; setHome({ far: +e.target.value }); };
+$("homeon").onchange = e => setHome({ on: e.target.checked }); $("homeby").onchange = e => setHome({ dots: e.target.value });
 /* ---------- showing where places are ---------- */
 const shown = id => { const c = cat(id); return !!((transit || id === "parks") && c && c.base && (c.show || editing === c || colour === id)); };
 const spots = new WeakMap(), where = c => { let a = spots.get(c.list); if (!a) { a = new Float32Array(c.list.length * 2); c.list.forEach((p, i) => { [a[2 * i], a[2 * i + 1]] = toM(p.lat, p.lon); }); spots.set(c.list, a); } return a; };
@@ -423,8 +458,8 @@ cv.addEventListener("keydown", e => {
 });
 $("zin").onclick = () => view && zoomAt(W / 2, H / 2, 1.7); $("zout").onclick = () => view && zoomAt(W / 2, H / 2, 1 / 1.7); $("zall").onclick = () => { if (view) { fit(); draw(); } };
 function homeTip(x, y) {
-  if (!home || !conf.home.on) return []; const q = Math.floor(y / home.cell) * home.nx + Math.floor(x / home.cell), n = homeN(q, conf.home.by), by = HOME[conf.home.by];
-  return [el("br"), n || home.cover[q] & by.has ? `${n} ${by.unit}` : "No homelessness data here"];
+  if (!home || !conf.home.on) return []; const q = Math.floor(y / home.cell) * home.nx + Math.floor(x / home.cell), n = homeN(q), c = home.cover[q];
+  return [el("br"), [n || c & 1 ? `${n} seen` : "", home.now[q] || c & 2 ? `reported on ${home.now[q]} days` : ""].filter(Boolean).join(", ") + (n || c & 3 ? " within ¼ mile" : "No homelessness data here")];
 }
 function hover([px, py]) {
   const t = $("tip"); if (!grid || !total) return;
@@ -449,7 +484,7 @@ async function inspect(lat, lon, quiet) {
   spot = { lat, lon, res }; if (!quiet) { focusLeg = null; closeEditor(); $("panel").scrollTop = 0; }
   drawSpot(); draw(); if (!quiet && innerWidth < 700) $("spot").scrollIntoView({ block: "nearest" });
 }
-function scoreSpot(res) {
+function scoreSpot(res, at) {
   let s = 0, w = 0, out = false; const legs = [];
   for (const c of cats) {
     if (!c.on || !c.list?.length || !res[c.id]) continue;
@@ -457,12 +492,12 @@ function scoreSpot(res) {
     for (const x of l) { const n = Math.min(left, x.n); p += n * points(mins(x.d), c); left -= n; } p /= c.k;
     legs.push({ c, p, near: l[0], last: l.length && !left ? l[l.length - 1] : null }); if (wt(c) > 0) { s += p * wt(c); w += wt(c); if (c.must && !p) out = true; }
   }
-  return { score: w ? 100 * s / w : 0, out, legs };
+  const less = minusAt(...toM(at.lat, at.lon)); return { score: Math.max(0, (w ? 100 * s / w : 0) - less), out, legs, less, W: w };
 }
 const hoodAt = (lat, lon) => { const [x, y] = toM(lat, lon), q = Math.floor(y / grid.size) * grid.nx + Math.floor(x / grid.size), e = grid.edge[q]; return e >= 0 ? hoodOf[G.eu[e]] : 65535; };
 function drawSpot() {
   const box = $("spot"); if (!spot) { box.hidden = true; return; } box.hidden = false;
-  const { score, out, legs } = scoreSpot(spot.res), h = hoodAt(spot.lat, spot.lon), saved = pins.find(p => p.lat === spot.lat && p.lon === spot.lon), name = saved ? saved.name : hoodName(h);
+  const { score, out, legs, less } = scoreSpot(spot.res, spot), h = hoodAt(spot.lat, spot.lon), saved = pins.find(p => p.lat === spot.lat && p.lon === spot.lon), name = saved ? saved.name : hoodName(h);
   box.replaceChildren(
     el("div", { className: "top" }, el("div", { className: "big", textContent: Math.round(score) }), el("div", {}, el("h2", { textContent: name }), el("p", { className: "dim", textContent: out ? "Ruled out: a must-have is too far" : hoodCity(h) || "Score out of 100" })), el("button", { textContent: "×", "aria-label": "Close this spot", onclick: () => { spot = null; focusLeg = null; drawSpot(); draw(); } })),
     el("div", { style: "margin-top:12px" }, ...legs.map(({ c, p, near, last }) => {
@@ -471,7 +506,7 @@ function drawSpot() {
         el("small", { textContent: near ? c.list[near.i].name : "Nothing in reach" }), el("small", { textContent: c.k > 1 && last ? `${c.k} within ${Math.max(1, Math.ceil(mins(last.d)))} min` : "" }), el("span", { className: "bar" }, el("i", { style: `width:${Math.round(p * 100)}%` })));
       return b;
     })),
-    ...(home ? [el("div", { className: "near" }, el("b", { textContent: "Homelessness within ¼ mile" }), ...homeAt(spot.lat, spot.lon).map(t => el("p", { textContent: t })))] : []),
+    ...(home ? [el("div", { className: "near" }, el("b", {}, "Homelessness nearby", conf.home.minus ? el("span", { textContent: `${off(less)} points` }) : ""), ...homeAt(spot.lat, spot.lon).map(t => el("p", { textContent: t })))] : []),
     saved ? el("p", { className: "dim", style: "margin-top:10px", textContent: "Saved" }) :
       el("form", { className: "row", style: "margin-top:12px", onsubmit: e => { e.preventDefault(); const p = { id: "s" + Date.now().toString(36), name: $("pinname").value.trim() || name, lat: spot.lat, lon: spot.lon }; pins.push(p); store.put("spots/" + p.id, { name: p.name, lat: p.lat, lon: p.lon }); drawPins(); drawSpot(); draw(); } },
         el("input", { type: "text", id: "pinname", maxLength: 60, placeholder: "Name it, e.g. 2-bed on Maple", "aria-label": "Name for this spot" }), el("button", { className: "fix go", textContent: "Save spot" })));
@@ -480,11 +515,11 @@ function frame(p) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i 
 let pinNo = 0;
 async function drawPins() {
   if (!booted) return; const no = ++pinNo, rows = [];
-  for (const p of pins) { const r = await ask("spot", p.lat, p.lon, cats.filter(c => c.on && c.list?.length).map(c => ({ id: c.id, k: c.k }))); if (no !== pinNo) return; rows.push([p, r && scoreSpot(r)]); }
+  for (const p of pins) { const r = await ask("spot", p.lat, p.lon, cats.filter(c => c.on && c.list?.length).map(c => ({ id: c.id, k: c.k }))); if (no !== pinNo) return; rows.push([p, r && scoreSpot(r, p)]); }
   rows.sort((a, b) => (b[1]?.score ?? 0) - (a[1]?.score ?? 0));
   $("pins").replaceChildren(...(rows.length ? rows.map(([p, r]) => {
     const worst = r?.legs.filter(l => wt(l.c) > 0).sort((a, b) => (a.p - 1) * wt(a.c) - (b.p - 1) * wt(b.c))[0];
-    return el("div", { className: "pin" }, el("button", { onclick: () => { const [x, y] = toM(p.lat, p.lon); flyTo(x, y, .25); inspect(p.lat, p.lon); } }, p.name, el("small", { textContent: r?.out ? "Ruled out by a must-have" : worst && worst.p < .95 ? `Held back most by ${worst.c.name.toLowerCase().replace("la fit", "LA Fit").replace("metro", "Metro")}` : "Strong on everything" })), el("strong", { textContent: r ? Math.round(r.score) : "–" }),
+    return el("div", { className: "pin" }, el("button", { onclick: () => { const [x, y] = toM(p.lat, p.lon); flyTo(x, y, .25); inspect(p.lat, p.lon); } }, p.name, el("small", { textContent: r?.out ? "Ruled out by a must-have" : r && r.less > (worst ? 100 * (1 - worst.p) * wt(worst.c) / r.W : 0) && r.less >= 1 ? `Held back most by homelessness (${off(r.less)})` : worst && worst.p < .95 ? `Held back most by ${worst.c.name.toLowerCase().replace("la fit", "LA Fit").replace("metro", "Metro")}` : "Strong on everything" })), el("strong", { textContent: r ? Math.round(r.score) : "–" }),
       el("button", { className: "text", textContent: "Remove", onclick: () => { pins = pins.filter(q => q !== p); store.put("spots/" + p.id, { deleted: true }); drawPins(); draw(); toast(`Removed ${p.name}.`, () => { pins.push(p); store.put("spots/" + p.id, { name: p.name, lat: p.lat, lon: p.lon }); drawPins(); draw(); }); } }));
   }) : [el("p", { className: "dim", textContent: "Click an address on the map and save it here to compare apartments side by side." })]));
 }
@@ -653,7 +688,7 @@ async function start(was = {}) {
     was.view ? view = was.view : fit(); $("wait").hidden = true; draw(); document.fonts?.load("700 14px Overpass").then(draw, () => {});
     busy(1, "Building the walking network…"); await ask("load", m, buf); await opened; busy(-1); setInputs(); recolour(); drawCats();
     json("data/transit.json").then(t => { transit = t; paths.bus = {}; for (const l of [1, 2, 3]) { const p = paths.bus[l] = new Path2D(); for (const b of t.bus) if (b[0] === l) for (let i = 2; i < b.length; i += 2) i > 2 ? p.lineTo(b[i], b[i + 1]) : p.moveTo(b[i], b[i + 1]); } drawKey(); draw(); }).catch(e => { console.error(e); toast("Couldn’t load the transit lines."); });
-    Promise.all([json("data/homeless.json"), get("data/homeless.bin")]).then(([m, b]) => { readHome(m, b); drawHomeKey(); if (spot) drawSpot(); draw(); }).catch(e => { console.error(e); toast("Couldn’t load the homelessness data."); });
+    Promise.all([json("data/homeless.json"), get("data/homeless.bin")]).then(([m, b]) => { readHome(m, b); drawHomeKey(); if (booted) { rescore(); drawPins(); } if (spot) drawSpot(); draw(); }).catch(e => { console.error(e); toast("Couldn’t load the homelessness data."); });
     await layGrid();
     await Promise.all(cats.filter(c => c.starter).map(async c => { files[c.id] = readCSV(new TextDecoder().decode(await get(`data/sets/${c.id}.csv`))).slice(1).filter(r => r.length === 4).map(r => ({ name: r[0], lat: +r[1], lon: +r[2], count: +r[3] })); }));
     for (const c of cats) c.list = places(c); drawCats(); booted = true;
@@ -665,5 +700,5 @@ const recolour = () => { readColours(); drawHomeKey(); drawCut(); paint(); draw(
 const mo = new MutationObserver(recolour); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); matchMedia("(prefers-color-scheme:dark)").addEventListener("change", recolour);
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ view, spot: spot && [spot.lat, spot.lon] }));
 if (hot?.ready) hot.ready(d => start(d || {})); else start(hot?.data ?? {});
-window.walkmap = { get state() { return { cats, pins, areas: areas.map(a => [hoodName(a.h), hoodCity(a.h), +a.score.toFixed(1)]), view, total, booted, pending, spot }; }, inspect, parsePlaces };
+window.walkmap = { get state() { return { cats, pins, areas: areas.map(a => [hoodName(a.h), hoodCity(a.h), +a.score.toFixed(1)]), view, total, booted, pending, spot }; }, inspect, parsePlaces, minusAt: (la, lo) => minusAt(...toM(la, lo)), field, get home() { return conf.home; } };
 }
