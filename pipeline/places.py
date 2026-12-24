@@ -3,9 +3,10 @@
 Writes sets/<id>.csv (name,lat,lon,count), directory.csv, shapes.json and hoods.bin. Run graph.py first.
 """
 import csv, json, os, re, sys, time
-from collections import defaultdict
+from collections import Counter, defaultdict
 import duckdb, numpy as np, shapely
 from scipy.spatial import cKDTree
+from access import Access
 from graph import W, S, E, N, MX, MY, UNIT, to_xy, quant
 
 BUS_DAY, BUS_DOW = "20270113", "wednesday"           # an ordinary weekday in the current timetable
@@ -43,10 +44,11 @@ def dedupe(rows, metres, key=lambda r: norm(r[0])):
 NOT_PARK = re.compile(r"marine|wildlife refuge|field lab|buffer|unfenced|mitigation|country club|golf|school|private|hoa\b|national monument|national recreation area", re.I)
 size = lambda a: f"{a * 2.471:,.0f} acres" if a * 2.471 >= 1.5 else "1 acre" if a * 2.471 >= .75 else "pocket park"
 
-def find_parks(db, raw, out, LU, LG, ha, proj, nodes):
+def find_parks(db, raw, out, LU, LG, ha, proj, nodes, access, school):
     """Any public green block you can walk into: parks of every size, recreation grounds, village greens, dog parks, named gardens
     and nature reserves, plus unnamed parks of an acre or more. Left out: golf courses, cemeteries, school fields, plain grass, and park-agency boundaries with homes inside.
 
+    Only the ones the public may enter get entrances; the others are returned in `shut` so the map can say so.
     A park is reached where a street or path actually crosses its edge; only when none is mapped, from the pavement beside it."""
     meta = json.load(open(f"{out}/graph.json")); buf = open(f"{out}/graph.bin", "rb").read()
     sec = lambda k: np.frombuffer(buf, meta["sections"][k][0], meta["sections"][k][2], meta["sections"][k][1])
@@ -55,24 +57,28 @@ def find_parks(db, raw, out, LU, LG, ha, proj, nodes):
     order = np.argsort(np.concatenate([np.arange(m) * 3, np.repeat(np.arange(m), cnt) * 3 + 1, np.arange(m) * 3 + 2]), kind="stable")
     lines = shapely.linestrings(np.concatenate([nd[sec("eu")], geom, nd[sec("ev")]])[order], indices=np.repeat(np.arange(m), cnt + 2))
     tree = shapely.STRtree(lines); cls, L = sec("ecls"), sec("elen") / 10
-    school = proj([r[0] for r in db.sql(f"select geometry from '{raw}/land_use.parquet' where subtype='education'").fetchall()]); sch = shapely.STRtree(school)
+    sch = shapely.STRtree(school)
     pl = db.sql(f"""select names.primary, geometry from '{raw}/place.parquet' where basic_category='park' and confidence >= .7 and coalesce(operating_status,'open')='open'
         and regexp_matches(names.primary, '(?i)park|garden|green|playground|plaza|recreation|field') order by confidence desc, id""").fetchall()
     lname = [r[0] for r in pl]; lt = shapely.STRtree(proj([r[1] for r in pl]))
-    green, ent = [], []; bare = 0
+    green, ent, shut, why = [], [], [], Counter(); bare = 0
     for r, g, a in zip(LU, LG, ha):
         n, sub, c = r[0].strip(), r[1], r[2]
         if shapely.get_dimensions(g) != 2 or NOT_PARK.search(n): continue
-        if not n and c in ("park", "dog_park") and a > .02:   # borrow the name of a park listing that sits on it
-            k = lt.query(g, predicate="dwithin", distance=30); n = lname[k[0]] if len(k) else ""
+        listed = lt.query(g, predicate="dwithin", distance=30) if not n and c in ("park", "dog_park") and a > .02 else []
         if c in ("garden", "nature_reserve", "state_park"): good = bool(n) and a > .1
-        elif c in ("park", "dog_park"): good = a > .02 if n else a > .4
+        elif c in ("park", "dog_park"): good = a > .02 if n or len(listed) else a > .4
         elif c in ("recreation_ground", "village_green"): good = bool(n) and a > .02   # unnamed ones are mostly private courtyards
         else: good = False
         if not good or (not n and len(sch.query(g.representative_point(), predicate="within"))): continue
         shapely.prepare(g); hit = tree.query(g, predicate="intersects")
         homes = hit[cls[hit] == 4]
-        if a > 20 and L[homes][shapely.contains(g, lines[homes])].sum() > 12 * a: continue        # a boundary drawn round a neighbourhood
+        if a > 20 and L[homes][shapely.contains(g, lines[homes])].sum() > 12 * a and access.open_share(g) < .8: continue        # a boundary drawn round a neighbourhood
+        verdict, reason = access.judge(n, dict(r[4] or {}), g); why[verdict, reason.split(",")[0].split(" by ")[0]] += 1
+        if verdict != "public":
+            if a > .1: shut.append((n, a, g, verdict))
+            continue
+        if not n: n = access.unit(g) or (lname[listed[0]] if len(listed) else "")       # only a public park may take its name from a listing
         n = n or ("Unnamed dog park" if c == "dog_park" else "Unnamed park"); green.append((n, a, g))
         rim = g.boundary; shapely.prepare(rim); cross = hit[shapely.intersects(lines[hit], rim)]
         cross = cross[shapely.length(shapely.intersection(lines[cross], g)) > min(12, a * 60 + 3)]
@@ -87,7 +93,8 @@ def find_parks(db, raw, out, LU, LG, ha, proj, nodes):
             if all(np.hypot(*(p - t)) > gap for t in taken): taken.append(p)
         if taken: ent.append((n, a, taken))
     print("parks", len(green), "| reachable", len(ent), "| no mapped way in, so measured from the pavement", bare)
-    return green, ent
+    for (v, w), k in why.most_common(): print(f"  {v:12s}{k:5d}  {w}")
+    return green, ent, shut
 
 def tree_near(nodes, g, d):
     x0, y0, x1, y1 = g.bounds; i = np.flatnonzero((nodes[:, 0] > x0 - d) & (nodes[:, 0] < x1 + d) & (nodes[:, 1] > y0 - d) & (nodes[:, 1] < y1 + d))
@@ -146,19 +153,28 @@ def main(raw, out):
 
     # --- parks and trailheads, from polygons + the walking graph ---
     G = np.load(f"{raw}/graph_nodes.npz"); nodes = G["xy"]; tree = cKDTree(nodes)
-    LU = db.sql(f"select coalesce(names.primary,''), subtype, class, geometry from '{raw}/land_use.parquet' where class in ('park','nature_reserve','recreation_ground','village_green','dog_park','golf_course','cemetery','garden') or subtype='protected'").fetchall()
+    LU = db.sql(f"select coalesce(names.primary,''), subtype, class, geometry, source_tags from '{raw}/land_use.parquet' where class in ('park','nature_reserve','recreation_ground','village_green','dog_park','golf_course','cemetery','garden') or subtype='protected'").fetchall()
     proj = lambda gs: shapely.transform(shapely.make_valid(shapely.from_wkb([bytes(b) for b in gs])), to_xy)
     LG = proj([r[3] for r in LU]); ha = shapely.area(LG) / 1e4
     street = np.zeros(len(nodes), bool); trail = np.zeros(len(nodes), bool)
     for k in ("eu", "ev"):
         street[G[k][np.isin(G["ecls"], [1, 2, 3, 4, 8])]] = True; trail[G[k][G["ecls"] == 7]] = True
     pts = shapely.points(nodes)
-    green, entrances = find_parks(db, raw, out, LU, LG, ha, proj, nodes)
+    area = lambda w: proj([r[0] for r in db.sql(f"select geometry from '{raw}/land_use.parquet' where {w}").fetchall()])
+    school = area("subtype='education'"); homes = area("class='residential' and source_tags['residential'] in ('apartments','gated','condominium','trailer_park')")
+    web = db.sql(f"select names.primary, websites[1], geometry from '{raw}/place.parquet' where basic_category in ('park','sport_or_fitness_facility') and websites is not null and names.primary is not null").fetchall()
+    access = Access(raw, homes, school, [(r[0], r[1], p) for r, p in zip(web, proj([r[2] for r in web]))])
+    extra = access.absent(LG[[r[2] not in ("golf_course", "cemetery") and (r[1] != "protected" or r[2] in ("park", "nature_reserve")) for r in LU]])
+    print("added from the state inventory", len(extra))
+    LU += [(n, "park", "park", None, {}) for n, _ in extra]; LG = np.r_[LG, [g for _, g in extra]]; ha = shapely.area(LG) / 1e4
+    green, entrances, shut = find_parks(db, raw, out, LU, LG, ha, proj, nodes, access, school)
     parks = [(f"{n} ({size(a)})", *ll(*q)) for n, a, qs in entrances for q in qs]
     save("parks", parks)
     big = [i for i in range(len(LU)) if LU[i][2] in ("park", "nature_reserve") or LU[i][1] == "protected"]
     skip = re.compile(r"beach|marine|wildlife|field lab|athletic|wetland|unfenced|mitigation|buffer", re.I)
     big = [i for i in big if ha[i] > 35 and not skip.search(LU[i][0])]
+    barred = [i for i in big if LU[i][0] and access.judge(LU[i][0], dict(LU[i][4] or {}), LG[i])[0] in ("private", "restricted")]
+    print("no trailheads into", [LU[i][0] for i in barred]); big = [i for i in big if i not in set(barred)]; bar = shapely.unary_union(LG[barred])
     heads = np.flatnonzero(street & trail); found = []
     bt = shapely.STRtree(LG[big])
     pi, gi = bt.query(pts[heads], predicate="dwithin", distance=120)
@@ -168,6 +184,7 @@ def main(raw, out):
     m = G["ecls"] == 7; mid = (nodes[G["eu"][m]] + nodes[G["ev"][m]]) / 2; tl = G["elen"][m] / 10; tt = cKDTree(mid)
     for a, gs in byhead.items():
         p = nodes[heads[a]]
+        if bar.contains(pts[heads[a]]): continue
         if tl[tt.query_ball_point(p, 1200)].sum() < 1500: continue
         named = sorted((g for g in gs if LU[g][0]), key=lambda g: ha[g])
         if named and all(np.hypot(*(p - q[1])) > 200 for q in found): found.append((LU[named[0]][0] + " trailhead", p))
@@ -192,9 +209,11 @@ def main(raw, out):
     wg = shapely.unary_union(shapely.intersection(wg, box))
     calm = np.array([r[2] in ("golf_course", "cemetery") or r[1] == "protected" for r in LU])
     shapes = {"water": rings(wg, 8, 8000), "calm": rings(shapely.unary_union(shapely.intersection(LG[calm & (ha > 1.5)], box)), 10, 12000),
-              "green": rings(shapely.unary_union(shapely.intersection([g for _, _, g in green], box)), 3, 150)}
+              "green": rings(shapely.unary_union(shapely.intersection([g for _, _, g in green], box)), 3, 150),
+              "shut": rings(shapely.unary_union(shapely.intersection([g for _, _, g, _ in shut], box)), 5, 800)}
+    say = {"private": "private", "restricted": "limited or no public access", "unconfirmed": "public access not confirmed"}
     named = {}
-    for n, a, g in green:                                # one label per park, on its largest piece
+    for n, a, g in green + [(f"{n} ({say[v]})", a, g) for n, a, g, v in shut if n]:                                # one label per park, on its largest piece
         if n != "Unnamed park" and box.contains(c := g.representative_point()) and a > named.get((n, round(c.x / 1500), round(c.y / 1500)), (0,))[0]: named[n, round(c.x / 1500), round(c.y / 1500)] = (a, c)
     shapes["parks"] = [[k[0], *quant([[c.x, c.y]])[0].tolist(), round(a, 1)] for k, (a, c) in sorted(named.items(), key=lambda t: -t[1][0])]
 

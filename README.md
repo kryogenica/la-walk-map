@@ -3,7 +3,7 @@
 Scores every grid square of Los Angeles by real walking time to the places you care about.
 
 - `web/` is the app: `engine.js` (routing, runs in a Web Worker), `app.js` (map, scoring, editing), `data/` (streets, starter lists, place directory). Serve the folder with any static server, e.g. `python3 -m http.server`.
-- `pipeline/` rebuilds `web/data` from Overture Maps and LA Metro GTFS:
+- `pipeline/` rebuilds `web/data` from Overture Maps, LA Metro GTFS, the California Protected Areas Database (CPAD, www.calands.org, December 2025) and CAL FIRE's land ownership layer (CC BY 4.0):
 
 ```
 pip install pyarrow duckdb numpy scipy shapely
@@ -16,7 +16,9 @@ node verify.js ../web/data ../sample.json && python3 verify.py ../raw ../web/dat
 
 **Score.** Each category gives full points up to its near limit, falling in a straight line to zero at its far limit, averaged over its nearest *k* places. The overall score is the weighted average, 0 to 100. A must-have with no points rules the square out.
 
-**Parks** are green blocks you can walk into: named parks, recreation grounds, dog parks, gardens and nature reserves of any size, and unnamed parks of an acre or more. Golf courses, cemeteries and school fields don't count. A park is reached where a path or street crosses its edge; if none is mapped, from the pavement beside it.
+**Parks** are green blocks open to the public: parks of every size, recreation grounds, dog parks, named gardens and nature reserves. Golf courses, cemeteries and school fields don't count. A park is reached where a path or street crosses its edge; if none is mapped, from the pavement beside it.
+
+`pipeline/access.py` decides who may enter each one: `public`, `private`, `restricted` (closed, ticket, permit) or `unconfirmed` (campus lawns, and anything without a record). Only `public` ones count; the rest are drawn as dashed outlines. The evidence, in order: `pipeline/park_reviews.csv`, OpenStreetMap access tags, the state's parks inventory, the operator, a city or county web page, and who owns the land. To correct a park, add a row to `park_reviews.csv` with its source and rebuild. Open parks in the state inventory that the map data lacks are added.
 
 **Colours** are the `RAMPS` list at the top of the map section in `web/app.js`: five stops each for light and dark. New entries appear in the legend's menu; the first is the default.
 

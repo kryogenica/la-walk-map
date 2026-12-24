@@ -192,7 +192,7 @@ function indexRoads() {
   const f = at.slice(), list = new Uint32Array(m); for (let e = 0; e < m; e++) list[f[id[e]]++] = e;
   tiles = { at, list, T };
   const poly = rs => { const p = new Path2D(); for (const r of rs) for (const h of r) { p.moveTo(h[0], h[1]); for (let i = 2; i < h.length; i += 2) p.lineTo(h[i], h[i + 1]); p.closePath(); } return p; };
-  paths.water = poly(shapes.water); paths.green = poly(shapes.green); paths.calm = poly(shapes.calm); paths.fwy = new Path2D();
+  paths.water = poly(shapes.water); paths.green = poly(shapes.green); paths.shut = poly(shapes.shut); paths.calm = poly(shapes.calm); paths.fwy = new Path2D();
   let k = 0; for (const n of G.fcount) { for (let i = 0; i < n; i++, k++) i ? paths.fwy.lineTo(G.fgeom[2 * k], G.fgeom[2 * k + 1]) : paths.fwy.moveTo(G.fgeom[2 * k], G.fgeom[2 * k + 1]); }
 }
 function* seen(cls) {
@@ -216,7 +216,7 @@ function render() {
   flat(); cx.globalAlpha = 1; cx.fillStyle = C.land; cx.fillRect(0, 0, W, H);
   world(); cx.fillStyle = C.green; cx.fill(paths.calm); cx.fillStyle = C.water; cx.fill(paths.water, "evenodd");
   if (grid && total) { flat(); cx.imageSmoothingEnabled = false; const g = grid.size * s; cx.drawImage(heat, sx(0), sy(grid.ny * grid.size), grid.nx * g, grid.ny * g); }
-  world(); cx.fillStyle = C.park; cx.fill(paths.green, "evenodd"); cx.lineCap = cx.lineJoin = "round"; if (s > .1) { cx.strokeStyle = C.parkink; cx.lineWidth = px(1.5); cx.stroke(paths.green); } cx.strokeStyle = C.road;
+  world(); cx.fillStyle = C.park; cx.fill(paths.green, "evenodd"); cx.lineCap = cx.lineJoin = "round"; if (s > .1) { cx.strokeStyle = C.parkink; cx.lineWidth = px(1.5); cx.stroke(paths.green); cx.setLineDash([px(5), px(4)]); cx.stroke(paths.shut); cx.setLineDash([]); } cx.strokeStyle = C.road;
   const lines = (cls, w, a, dash) => {
     cx.beginPath(); const { nodes, eu, ev, gstart, geom } = G;
     for (const e of seen(cls)) { cx.moveTo(nodes[2 * eu[e]], nodes[2 * eu[e] + 1]); for (let i = gstart[e]; i < gstart[e + 1]; i++) cx.lineTo(geom[2 * i], geom[2 * i + 1]); cx.lineTo(nodes[2 * ev[e]], nodes[2 * ev[e] + 1]); }

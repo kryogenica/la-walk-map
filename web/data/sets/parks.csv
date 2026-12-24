@@ -2,11 +2,11 @@ name,lat,lon,count
 Point Vicente Picnic Area (8 acres),33.74379,-118.40999,1
 Point Vicente Picnic Area (8 acres),33.74634,-118.41275,1
 Lunada Bay Park (pocket park),33.77510,-118.41742,1
-Unnamed park (1 acre),33.76883,-118.41344,1
-Unnamed park (1 acre),33.76798,-118.41141,1
-Unnamed park (2 acres),33.76922,-118.41625,1
-Unnamed park (2 acres),33.76874,-118.41491,1
-Unnamed park (2 acres),33.76846,-118.41360,1
+Palos Verdes Estates City Parkland (1 acre),33.76883,-118.41344,1
+Palos Verdes Estates City Parkland (1 acre),33.76798,-118.41141,1
+Palos Verdes Estates City Parkland (2 acres),33.76922,-118.41625,1
+Palos Verdes Estates City Parkland (2 acres),33.76874,-118.41491,1
+Palos Verdes Estates City Parkland (2 acres),33.76846,-118.41360,1
 Los Verdes Park (9 acres),33.75232,-118.39582,1
 Los Verdes Park (9 acres),33.75122,-118.39306,1
 Zumaya Canyon (6 acres),33.77264,-118.40843,1
@@ -16,10 +16,6 @@ Fred Hesse Jr. Community Park (28 acres),33.76792,-118.39129,1
 Fred Hesse Jr. Community Park (28 acres),33.76575,-118.39480,1
 Fred Hesse Jr. Community Park (28 acres),33.76643,-118.39161,1
 Fred Hesse Jr. Community Park (28 acres),33.76633,-118.39638,1
-Country Lane Park (pocket park),33.76617,-118.38578,1
-Unnamed park (2 acres),33.76428,-118.38182,1
-Unnamed park (2 acres),33.76435,-118.38097,1
-Unnamed park (2 acres),33.76509,-118.38111,1
 Highridge Park (10 acres),33.76611,-118.38139,1
 Highridge Park (10 acres),33.76792,-118.38241,1
 Vista del Norte Reserve (18 acres),33.77157,-118.37538,1
@@ -115,23 +111,14 @@ Ladera Linda Park (25 acres),33.73752,-118.34762,1
 Ladera Linda Park (25 acres),33.73964,-118.34877,1
 Ladera Linda Park (25 acres),33.74036,-118.34928,1
 Ladera Linda Park (25 acres),33.74103,-118.34999,1
-Storm Hill Park (8 acres),33.77337,-118.35277,1
-Storm Hill Park (8 acres),33.77122,-118.35384,1
-Storm Hill Park (8 acres),33.77194,-118.35289,1
-Storm Hill Park (8 acres),33.77261,-118.35425,1
-Storm Hill Park (8 acres),33.77221,-118.35476,1
 George F Canyon Nature Preserve (34 acres),33.77210,-118.32712,1
 George F Canyon Nature Preserve (34 acres),33.77132,-118.32611,1
 George F Canyon Nature Preserve (34 acres),33.76678,-118.33557,1
 Dapplegray Park (1 acre),33.77355,-118.32747,1
-Unnamed park (2 acres),33.76686,-118.30898,1
-Unnamed park (2 acres),33.76664,-118.31039,1
 Eastview Park (10 acres),33.76257,-118.30904,1
 Gaffey Street Community Gardens (pocket park),33.75708,-118.29121,1
 Gaffey Street Community Gardens (6 acres),33.75766,-118.29172,1
-Field of Dreams (18 acres),33.76375,-118.29097,1
 Harbor Highlands Park (3 acres),33.75876,-118.29473,1
-Unnamed park (1 acre),33.77651,-118.30239,1
 Wilmington Waterfront Park (29 acres),33.77109,-118.26828,1
 Wilmington Waterfront Park (29 acres),33.77128,-118.26713,1
 Wilmington Waterfront Park (29 acres),33.77220,-118.26960,1
@@ -165,12 +152,11 @@ Rena Park (1 acre),33.74845,-118.29991,1
 Bandini Park (5 acres),33.74562,-118.29449,1
 Bandini Park (5 acres),33.74681,-118.29670,1
 Bandini Park (5 acres),33.74680,-118.29447,1
-Unnamed park (2 acres),33.74647,-118.29246,1
-Unnamed park (2 acres),33.74677,-118.29318,1
+Bandini Canyon Park (2 acres),33.74647,-118.29246,1
+Bandini Canyon Park (2 acres),33.74677,-118.29318,1
 Los Angeles Sister Cities Plaza (pocket park),33.74604,-118.29225,1
 John S Gibson Junior Park (1 acre),33.73884,-118.27993,1
 John S Gibson Junior Park (1 acre),33.74039,-118.27981,1
-West Harbor - Pop Up Park (pocket park),33.73802,-118.27918,1
 San Pedro Plaza Park (4 acres),33.73248,-118.28031,1
 San Pedro Plaza Park (4 acres),33.73722,-118.28007,1
 Alma Park (3 acres),33.72519,-118.29783,1
@@ -180,8 +166,6 @@ Alma Park (3 acres),33.72519,-118.29692,1
 22nd Street Park (30 acres),33.72568,-118.28045,1
 22nd Street Park (30 acres),33.72921,-118.27993,1
 22nd Street Park (30 acres),33.72712,-118.28380,1
-Unnamed park (2 acres),33.72268,-118.26644,1
-Unnamed park (2 acres),33.72331,-118.26571,1
 Point Fermin Park (28 acres),33.70626,-118.28994,1
 Point Fermin Park (28 acres),33.70592,-118.29157,1
 Point Fermin Park (28 acres),33.70665,-118.29343,1
@@ -189,6 +173,12 @@ Point Fermin Park (28 acres),33.70780,-118.29474,1
 Wilder Annex Point Fermin Park (11 acres),33.70998,-118.29904,1
 Wilder Annex Point Fermin Park (11 acres),33.71053,-118.29873,1
 Wilder Annex Point Fermin Park (11 acres),33.71122,-118.30143,1
+Angels Gate Park (70 acres),33.70920,-118.29531,1
+Angels Gate Park (70 acres),33.71305,-118.29602,1
+Angels Gate Park (70 acres),33.71519,-118.29296,1
+Angels Gate Park (70 acres),33.71595,-118.29439,1
+Angels Gate Park (70 acres),33.71453,-118.29555,1
+Angels Gate Park (70 acres),33.71303,-118.29714,1
 Lookout Point Park (1 acre),33.71153,-118.29284,1
 Lookout Point Park (1 acre),33.71337,-118.29228,1
 White Point Nature Preserve (94 acres),33.71503,-118.31225,1
@@ -202,7 +192,6 @@ White Point Nature Preserve (94 acres),33.71476,-118.31123,1
 White Point Nature Preserve (94 acres),33.71738,-118.31120,1
 White Point Park (2 acres),33.71608,-118.31770,1
 White Point Park (2 acres),33.71624,-118.31861,1
-Least Tern Site (15 acres),33.71776,-118.25025,1
 Cesar Chavez Park (2 acres),33.77305,-118.20279,1
 Cesar Chavez Park (7 acres),33.77067,-118.20199,1
 Cesar Chavez Park (7 acres),33.77174,-118.20199,1
@@ -232,7 +221,6 @@ Shoreline Aquatic Park (37 acres),33.76355,-118.19727,1
 Shoreline Aquatic Park (37 acres),33.76385,-118.19517,1
 Shoreline Aquatic Park (37 acres),33.76173,-118.19028,1
 Shoreline Aquatic Park (37 acres),33.76233,-118.19168,1
-Pike Park (pocket park),33.76579,-118.19322,1
 Promenade Square (1 acre),33.76860,-118.19045,1
 Promenade Square (1 acre),33.76820,-118.19110,1
 Harvey Milk Park (pocket park),33.77051,-118.19174,1
@@ -270,19 +258,16 @@ Bluff Park (11 acres),33.76435,-118.16827,1
 Bluff Park (11 acres),33.76423,-118.16747,1
 Bluff Park (11 acres),33.76350,-118.16799,1
 Valparaiso Plaza (pocket park),33.76410,-118.16666,1
-River's End Park (5 acres),33.74427,-118.11240,1
-River's End Park (5 acres),33.74416,-118.11368,1
-River's End Park (5 acres),33.74490,-118.11344,1
 Eisenhower Park (2 acres),33.73936,-118.10516,1
 Eisenhower Park (2 acres),33.73953,-118.10615,1
 Eisenhower Park (2 acres),33.74019,-118.10681,1
-Electric Ave Median Park (5 acres),33.73811,-118.09860,1
-Electric Ave Median Park (5 acres),33.73926,-118.10023,1
-Electric Ave Median Park (5 acres),33.74063,-118.10174,1
-Electric Ave Median Park (5 acres),33.74235,-118.10341,1
-Greenbelt (2 acres),33.74330,-118.10463,1
-Greenbelt (2 acres),33.74375,-118.10512,1
-Greenbelt (2 acres),33.74473,-118.10596,1
+Electric Ave Greenbelt (5 acres),33.73811,-118.09860,1
+Electric Ave Greenbelt (5 acres),33.73926,-118.10023,1
+Electric Ave Greenbelt (5 acres),33.74063,-118.10174,1
+Electric Ave Greenbelt (5 acres),33.74235,-118.10341,1
+Electric Ave Greenbelt (2 acres),33.74330,-118.10463,1
+Electric Ave Greenbelt (2 acres),33.74375,-118.10512,1
+Electric Ave Greenbelt (2 acres),33.74473,-118.10596,1
 Gum Grove Park (10 acres),33.74981,-118.09271,1
 Marina Community Park (6 acres),33.74518,-118.11045,1
 Marina Community Park (6 acres),33.74762,-118.10905,1
@@ -323,10 +308,7 @@ Recreation Park South (33 acres),33.77524,-118.13484,1
 Recreation Park South (33 acres),33.77523,-118.12873,1
 Will Rogers Mini Park (2 acres),33.76850,-118.13162,1
 Conductor Larry Curtis Concert Park (1 acre),33.76826,-118.13081,1
-Jellyfish Cove Park (pocket park),33.76746,-118.12502,1
-Del Lago Madrid Park (pocket park),33.76783,-118.11916,1
-Del Lago Green Belt (pocket park),33.76848,-118.11911,1
-Del Lago Green Belt (pocket park),33.76945,-118.11942,1
+Marine Stadium Park (pocket park),33.76746,-118.12502,1
 Ashlee's Park at Channel View Park (pocket park),33.77171,-118.10425,1
 Old Garden (pocket park),33.77711,-118.10663,1
 Old Garden (pocket park),33.77752,-118.10732,1
@@ -343,11 +325,8 @@ Edison Park (10 acres),33.77485,-118.09652,1
 Edison Park (10 acres),33.77905,-118.09661,1
 Gummere Park (1 acre),33.77551,-118.06134,1
 Gummere Park (1 acre),33.77527,-118.06200,1
-Unnamed park (3 acres),33.71210,-118.06500,1
-Unnamed park (3 acres),33.71253,-118.06550,1
-Chevron Employees Park (13 acres),33.91578,-118.39702,1
-Unnamed park (13 acres),33.91626,-118.39133,1
-Unnamed park (13 acres),33.91467,-118.39272,1
+Sunset Beach Greenbelt (3 acres),33.71210,-118.06500,1
+Sunset Beach Greenbelt (3 acres),33.71253,-118.06550,1
 Del Aire Park (6 acres),33.91742,-118.37447,1
 Del Aire Park (6 acres),33.91841,-118.37462,1
 Unnamed park (1 acre),33.91893,-118.40660,1
@@ -362,11 +341,8 @@ Recreation Park (19 acres),33.92219,-118.40927,1
 Kansas Park (pocket park),33.92081,-118.40121,1
 Hilltop Park (1 acre),33.91944,-118.40784,1
 Hilltop Park (1 acre),33.91991,-118.40660,1
-Campus El Segundo Athletic Fields (5 acres),33.92434,-118.38543,1
-Campus El Segundo Athletic Fields (5 acres),33.92380,-118.38544,1
-Freedom Park (2 acres),33.92510,-118.39907,1
-Freedom Park (2 acres),33.92370,-118.39907,1
-Playground (1 acre),33.92361,-118.40467,1
+Washington Par Course (2 acres),33.92510,-118.39907,1
+Washington Par Course (2 acres),33.92370,-118.39907,1
 Freedom Park (3 acres),33.92370,-118.39907,1
 Freedom Park (3 acres),33.92088,-118.39842,1
 Freedom Park (3 acres),33.92236,-118.39853,1
@@ -387,8 +363,6 @@ Imperial Strip and Memory Tree Row (7 acres),33.93083,-118.41952,1
 Clutter's Park (pocket park),33.93086,-118.41214,1
 El Segundo Dog Park (1 acre),33.93134,-118.40824,1
 Trask Triangle Park (pocket park),33.95197,-118.44281,1
-Unnamed park (2 acres),33.95284,-118.44024,1
-Unnamed park (2 acres),33.95162,-118.44618,1
 Westchester Park (25 acres),33.95665,-118.41584,1
 Westchester Park (25 acres),33.95820,-118.41743,1
 Westchester Park (25 acres),33.95968,-118.41366,1
@@ -396,8 +370,6 @@ Westchester Park (25 acres),33.95967,-118.41576,1
 Carl E Nielsen Youth Park (7 acres),33.95655,-118.38963,1
 Carl E Nielsen Youth Park (7 acres),33.95501,-118.38929,1
 Carl E Nielsen Youth Park (7 acres),33.95660,-118.38822,1
-Lax Park (1 acre),33.95308,-118.39737,1
-Lax Park (1 acre),33.95288,-118.39644,1
 Vista del Mar Park (1 acre),33.94458,-118.44208,1
 Dockweiler State Beach (252 acres),33.91633,-118.42860,1
 Dockweiler State Beach (252 acres),33.91642,-118.42774,1
@@ -423,13 +395,10 @@ Watts Towers Arts Center (2 acres),33.93946,-118.24291,1
 Watts Towers Arts Center (2 acres),33.93899,-118.24136,1
 Watts Towers Cultural Crescent (3 acres),33.93869,-118.24025,1
 Watts Towers Cultural Crescent (3 acres),33.93986,-118.24262,1
-Watts Urban Greenway (1 acre),33.93914,-118.24286,1
-Watts Urban Greenway (1 acre),33.94082,-118.24307,1
-Watts Urban Greenway (1 acre),33.94134,-118.24272,1
 Ted Watkins Memorial Park (25 acres),33.94338,-118.25191,1
 Ted Watkins Memorial Park (25 acres),33.94338,-118.25356,1
-Watts Senior Center & Rose Garden (1 acre),33.94562,-118.24346,1
-Watts Senior Center & Rose Garden (1 acre),33.94667,-118.24425,1
+Watts Senior Citizen Center and Rose Garden (1 acre),33.94562,-118.24346,1
+Watts Senior Citizen Center and Rose Garden (1 acre),33.94667,-118.24425,1
 Jacaranda Park (5 acres),33.94727,-118.26500,1
 Jacaranda Park (5 acres),33.94732,-118.26122,1
 Jesse Owens Community Regional Park (35 acres),33.94560,-118.30921,1
@@ -495,8 +464,6 @@ South Gate Park (85 acres),33.94573,-118.18238,1
 South Gate Park (85 acres),33.94647,-118.18231,1
 South Gate Park (85 acres),33.94700,-118.18276,1
 South Gate Park (85 acres),33.94861,-118.18469,1
-Century Gateway Park (pocket park),33.94589,-118.23589,1
-Freedom Tree Park (1 acre),33.94557,-118.23455,1
 Grape Street Park (pocket park),33.93818,-118.23641,1
 Little Pillar Park (pocket park),33.93660,-118.22297,1
 Circle Park (5 acres),33.93843,-118.16756,1
@@ -515,7 +482,6 @@ Lynwood Park (27 acres),33.92867,-118.20492,1
 Lynwood Park (27 acres),33.92905,-118.20397,1
 Rose Park (1 acre),33.92676,-118.21804,1
 Faith and Hope Park (pocket park),33.92461,-118.23195,1
-Fernwood Avenue Park (1 acre),33.92869,-118.21707,1
 Carnation Park (1 acre),33.93203,-118.21675,1
 Watts Serenity Park (1 acre),33.93256,-118.24023,1
 Watts Serenity Park (1 acre),33.93112,-118.24021,1
@@ -525,7 +491,11 @@ Arvella Grigsby Park (pocket park),33.93032,-118.24010,1
 Watts Skate Park (1 acre),33.93004,-118.23998,1
 G W Carver Park (7 acres),33.92618,-118.24941,1
 G W Carver Park (7 acres),33.92629,-118.25048,1
-Dog Park (1 acre),33.91881,-118.25707,1
+Magic Johnson Park (126 acres),33.91649,-118.26258,1
+Magic Johnson Park (126 acres),33.91650,-118.25952,1
+Magic Johnson Park (126 acres),33.91651,-118.25784,1
+Magic Johnson Park (126 acres),33.91651,-118.25656,1
+Magic Johnson Park (126 acres),33.91889,-118.26508,1
 Holly Park (13 acres),33.92296,-118.31768,1
 Eucalyptus Park (4 acres),33.92186,-118.35964,1
 Hawthorne Memorial Park (6 acres),33.91653,-118.34243,1
@@ -567,8 +537,6 @@ Ricardo Lara Linear Park (7 acres),33.92397,-118.20641,1
 Ricardo Lara Linear Park (7 acres),33.91663,-118.18956,1
 Ricardo Lara Linear Park (7 acres),33.91738,-118.19124,1
 Brookshire Children's Park (1 acre),33.92076,-118.14189,1
-Rancho Los Amigos Sports Center (5 acres),33.92122,-118.16343,1
-Rancho Los Amigos Sports Center (5 acres),33.92040,-118.16330,1
 Discovery Sports Complex (11 acres),33.91879,-118.13414,1
 Discovery Sports Complex (11 acres),33.92029,-118.13413,1
 Discovery Sports Complex (11 acres),33.92028,-118.13079,1
@@ -672,8 +640,8 @@ Sand Dune Park (9 acres),33.89740,-118.41184,1
 Sand Dune Park (9 acres),33.89755,-118.41288,1
 Sand Dune Park (9 acres),33.89822,-118.41323,1
 Sand Dune Park (9 acres),33.89859,-118.41224,1
-Manhattan Parkway (2 acres),33.89594,-118.40064,1
-Manhattan Parkway (2 acres),33.89482,-118.40331,1
+Veterans Parkway (2 acres),33.89594,-118.40064,1
+Veterans Parkway (2 acres),33.89482,-118.40331,1
 Bruce’s Beach (1 acre),33.89422,-118.41594,1
 Bruce’s Beach (1 acre),33.89474,-118.41526,1
 Manhattan County Beach (103 acres),33.90509,-118.42278,1
@@ -690,12 +658,12 @@ Manhattan County Beach (103 acres),33.90164,-118.42027,1
 Manhattan County Beach (103 acres),33.90412,-118.42152,1
 Manhattan County Beach (103 acres),33.90470,-118.42181,1
 Manhattan County Beach (103 acres),33.90531,-118.42210,1
-Manhattan Beach Dog Park (7 acres),33.88841,-118.40928,1
-Manhattan Beach Dog Park (7 acres),33.88921,-118.40945,1
-Manhattan Beach Dog Park (7 acres),33.89007,-118.40970,1
-Manhattan Beach Dog Park (7 acres),33.89110,-118.40945,1
-Manhattan Beach Dog Park (7 acres),33.89343,-118.40622,1
-Manhattan Beach Dog Park (7 acres),33.89482,-118.40352,1
+Veterans Parkway (7 acres),33.88841,-118.40928,1
+Veterans Parkway (7 acres),33.88921,-118.40945,1
+Veterans Parkway (7 acres),33.89007,-118.40970,1
+Veterans Parkway (7 acres),33.89110,-118.40945,1
+Veterans Parkway (7 acres),33.89343,-118.40622,1
+Veterans Parkway (7 acres),33.89482,-118.40352,1
 Aviation Park (15 acres),33.88753,-118.37700,1
 Aviation Park (15 acres),33.89111,-118.37732,1
 Polliwog Park (18 acres),33.88749,-118.38629,1
@@ -709,15 +677,11 @@ Manhattan Beach Botanical Garden (pocket park),33.88870,-118.38721,1
 Begg Field (5 acres),33.88920,-118.38634,1
 Live Oak Park (6 acres),33.89076,-118.41013,1
 Live Oak Park (6 acres),33.88989,-118.41020,1
-Unnamed park (1 acre),33.88807,-118.40932,1
-Unnamed park (1 acre),33.88703,-118.40860,1
-Unnamed park (1 acre),33.88603,-118.40752,1
+Veterans Parkway (1 acre),33.88807,-118.40932,1
+Veterans Parkway (1 acre),33.88703,-118.40860,1
+Veterans Parkway (1 acre),33.88603,-118.40752,1
 Manhattan Heights Park (3 acres),33.88723,-118.38508,1
 8th Street Park (pocket park),33.88373,-118.38138,1
-Water Tower Park (1 acre),33.88286,-118.38892,1
-Water Tower Park (1 acre),33.88287,-118.38974,1
-Water Tower Park (1 acre),33.88367,-118.38976,1
-Water Tower Park (1 acre),33.88370,-118.38873,1
 Glenn M. Anderson Park (11 acres),33.88275,-118.37005,1
 Glenn M. Anderson Park (11 acres),33.88201,-118.37270,1
 Glenn M. Anderson Park (11 acres),33.88262,-118.37271,1
@@ -726,36 +690,21 @@ Glenn M. Anderson Park (11 acres),33.88368,-118.37195,1
 Glenn M. Anderson Park (11 acres),33.88368,-118.37028,1
 Glenn M. Anderson Park (11 acres),33.88368,-118.37112,1
 Dale Page Park (1 acre),33.88149,-118.36564,1
-Unnamed park (3 acres),33.87985,-118.40248,1
-Unnamed park (3 acres),33.88160,-118.40377,1
-Unnamed park (3 acres),33.88269,-118.40463,1
+Veterans Parkway (3 acres),33.87985,-118.40248,1
+Veterans Parkway (3 acres),33.88160,-118.40377,1
+Veterans Parkway (3 acres),33.88269,-118.40463,1
 Larsson Street Parkette (pocket park),33.88064,-118.39714,1
-Unnamed park (3 acres),33.88288,-118.40504,1
-Unnamed park (3 acres),33.88365,-118.40540,1
-Unnamed park (3 acres),33.88545,-118.40744,1
+Veterans Parkway (3 acres),33.88288,-118.40504,1
+Veterans Parkway (3 acres),33.88365,-118.40540,1
+Veterans Parkway (3 acres),33.88545,-118.40744,1
 Manhattan State Beach (4 acres),33.88430,-118.41171,1
-Unnamed park (2 acres),33.87461,-118.40080,1
-Unnamed park (2 acres),33.87624,-118.40175,1
-Green Belt (3 acres),33.87637,-118.40179,1
-Green Belt (3 acres),33.87794,-118.40177,1
-Green Belt (3 acres),33.87956,-118.40236,1
+Hermosa Valley Greenbelt Park (2 acres),33.87461,-118.40080,1
+Hermosa Valley Greenbelt Park (2 acres),33.87624,-118.40175,1
+Veterans Parkway (3 acres),33.87637,-118.40179,1
+Veterans Parkway (3 acres),33.87794,-118.40177,1
+Veterans Parkway (3 acres),33.87956,-118.40236,1
 Shaffer Park (pocket park),33.87767,-118.40311,1
-Unnamed park (1 acre),33.87856,-118.36584,1
-Unnamed park (1 acre),33.87936,-118.36585,1
-Unnamed park (1 acre),33.87762,-118.36584,1
-Unnamed park (1 acre),33.87842,-118.36584,1
-Unnamed park (1 acre),33.87669,-118.36584,1
-Unnamed park (1 acre),33.87749,-118.36584,1
-Unnamed park (1 acre),33.87574,-118.36559,1
-Unnamed park (1 acre),33.87656,-118.36584,1
-Meadows Field (3 acres),33.87552,-118.39171,1
 Mathews Parkette (pocket park),33.87385,-118.37739,1
-Unnamed park (1 acre),33.87482,-118.36583,1
-Unnamed park (1 acre),33.87562,-118.36583,1
-Unnamed park (1 acre),33.87388,-118.36583,1
-Unnamed park (1 acre),33.87468,-118.36583,1
-Unnamed park (1 acre),33.87103,-118.36582,1
-Unnamed park (1 acre),33.87183,-118.36578,1
 Valley Park (9 acres),33.87288,-118.39917,1
 Valley Park (9 acres),33.87389,-118.40264,1
 Valley Park (9 acres),33.87429,-118.40155,1
@@ -771,15 +720,8 @@ Ford Parkette (pocket park),33.86858,-118.38501,1
 Huntington Parkette (pocket park),33.86802,-118.37991,1
 Andrews Park (pocket park),33.87002,-118.38060,1
 Andrews Park (1 acre),33.86990,-118.38064,1
-Unnamed park (1 acre),33.87009,-118.36597,1
-Unnamed park (1 acre),33.87089,-118.36581,1
-Unnamed park (2 acres),33.86977,-118.36437,1
-Unnamed park (2 acres),33.86996,-118.36597,1
-Unnamed park (2 acres),33.86998,-118.36504,1
 Perry Park (4 acres),33.86951,-118.37050,1
 Perry Park (4 acres),33.86914,-118.36916,1
-Unnamed park (2 acres),33.86970,-118.36226,1
-Unnamed park (2 acres),33.86977,-118.36424,1
 McMaster Park (4 acres),33.87131,-118.33735,1
 McMaster Park (4 acres),33.87246,-118.33615,1
 Descanso Park (3 acres),33.87198,-118.32207,1
@@ -788,7 +730,6 @@ Guenser Park (8 acres),33.86787,-118.31349,1
 Guenser Park (8 acres),33.86932,-118.31240,1
 Stevenson Park (11 acres),33.87032,-118.25752,1
 Stevenson Park (11 acres),33.87030,-118.25819,1
-Gardena Willows Wetland Preserve (14 acres),33.87521,-118.29468,1
 Arthur Lee Johnson Memorial Park (6 acres),33.87538,-118.29652,1
 Arthur Lee Johnson Memorial Park (6 acres),33.87653,-118.29656,1
 Arthur Lee Johnson Memorial Park (6 acres),33.87521,-118.29468,1
@@ -797,9 +738,6 @@ Osage Park (pocket park),33.87538,-118.34467,1
 William Green Park (4 acres),33.87850,-118.35772,1
 Frank Hogan Tot Lot (pocket park),33.87868,-118.34559,1
 Frank Hogan Tot Lot (pocket park),33.87929,-118.34607,1
-ECC grass (pocket park),33.88301,-118.32694,1
-Gardena Civic Center (1 acre),33.88291,-118.30674,1
-Gardena Civic Center (1 acre),33.88320,-118.30737,1
 Alondra Community Regional Park (203 acres),33.88022,-118.33536,1
 Alondra Community Regional Park (203 acres),33.88141,-118.33162,1
 Alondra Community Regional Park (203 acres),33.87931,-118.33812,1
@@ -811,8 +749,6 @@ Alondra Community Regional Park (203 acres),33.88725,-118.34239,1
 Charles Hopper Park (pocket park),33.88270,-118.35335,1
 Rogers-Anderson Park (11 acres),33.88877,-118.34765,1
 Rogers-Anderson Park (11 acres),33.88854,-118.34676,1
-North Field (1 acre),33.88566,-118.33195,1
-North Field (1 acre),33.88566,-118.33053,1
 Mas Fukai Park (5 acres),33.88695,-118.30078,1
 Mas Fukai Park (5 acres),33.88741,-118.29941,1
 Mas Fukai Park (5 acres),33.88559,-118.30077,1
@@ -837,7 +773,6 @@ South Park (4 acres),33.88298,-118.21395,1
 Ellerman Park (2 acres),33.88235,-118.22956,1
 Raymond Street Park (2 acres),33.88720,-118.22871,1
 Meadows Park (pocket park),33.88919,-118.17476,1
-Carosmith Park (pocket park),33.88817,-118.18178,1
 Kelly Park (4 acres),33.88636,-118.19804,1
 Kelly Park (4 acres),33.88504,-118.19794,1
 Kelly Park (4 acres),33.88504,-118.19656,1
@@ -863,7 +798,6 @@ Constitution Park (2 acres),33.87105,-118.14358,1
 Ramona Park (7 acres),33.87214,-118.15448,1
 Mayfair Park (18 acres),33.85915,-118.13175,1
 Mayfair Park (18 acres),33.86017,-118.13338,1
-Michelson Street Park (3 acres),33.85696,-118.14886,1
 South Street Parkway (2 acres),33.86016,-118.19214,1
 South Street Parkway (2 acres),33.86057,-118.19260,1
 Anderson Park (8 acres),33.85806,-118.23496,1
@@ -889,11 +823,6 @@ Franklin Park (4 acres),33.86061,-118.35912,1
 Columbia Park (54 acres),33.86185,-118.34889,1
 Columbia Park (54 acres),33.86185,-118.34734,1
 Columbia Park (54 acres),33.86172,-118.34394,1
-Pegasus Park (9 acres),33.85800,-118.34237,1
-Pegasus Park (9 acres),33.85640,-118.34238,1
-Pegasus Park (9 acres),33.85821,-118.33985,1
-Dominguez Nature Preserve (9 acres),33.86172,-118.26587,1
-Dominguez Nature Preserve (9 acres),33.86035,-118.26238,1
 Victoria Community Regional Park (35 acres),33.85866,-118.26814,1
 Victoria Community Regional Park (35 acres),33.85677,-118.27085,1
 Victoria Community Regional Park (35 acres),33.85790,-118.27421,1
@@ -913,8 +842,6 @@ Doctor Thomas G Mills Park (5 acres),33.84884,-118.24831,1
 Del Amo Park (9 acres),33.84760,-118.26305,1
 C. David Molina Park (4 acres),33.84643,-118.20154,1
 C. David Molina Park (4 acres),33.84623,-118.20035,1
-Community Gardens (4 acres),33.84741,-118.18315,1
-community gardens (1 acre),33.84778,-118.18197,1
 51st Street Greenbelt (6 acres),33.84821,-118.20237,1
 51st Street Greenbelt (6 acres),33.84668,-118.20245,1
 51st Street Greenbelt (6 acres),33.84961,-118.20105,1
@@ -935,7 +862,6 @@ Simon Bolivar Park (10 acres),33.84526,-118.15400,1
 Simon Bolivar Park (10 acres),33.84693,-118.15390,1
 Simon Bolivar Park (10 acres),33.84526,-118.15102,1
 Simon Bolivar Park (10 acres),33.84696,-118.15120,1
-Unnamed park (1 acre),33.84267,-118.11826,1
 Jose Del Valle Park (17 acres),33.84102,-118.11621,1
 Jose Del Valle Park (17 acres),33.84316,-118.11620,1
 Pan American Park (12 acres),33.83967,-118.13179,1
@@ -955,8 +881,6 @@ Cherry Park (10 acres),33.84056,-118.16775,1
 Somerset Park (4 acres),33.83244,-118.17420,1
 Somerset Park (4 acres),33.83242,-118.17203,1
 Somerset Park (4 acres),33.83148,-118.17303,1
-Unnamed park (2 acres),33.83085,-118.15035,1
-Unnamed park (2 acres),33.82956,-118.15011,1
 Heartwell Park (37 acres),33.83038,-118.13158,1
 Heartwell Park (37 acres),33.83216,-118.13366,1
 Heartwell Park (37 acres),33.83036,-118.12735,1
@@ -970,14 +894,12 @@ Heartwell Park (39 acres),33.83210,-118.11635,1
 Heartwell Park (39 acres),33.83214,-118.11082,1
 Heartwell Park (39 acres),33.83215,-118.11397,1
 Heartwell Park (39 acres),33.83211,-118.10846,1
-labyrinth (pocket park),33.82890,-118.11659,1
 Rosie the Riveter Park (3 acres),33.82496,-118.13420,1
 Los Cerritos Park (8 acres),33.82596,-118.19855,1
 Los Cerritos Park (8 acres),33.82554,-118.19946,1
 Los Cerritos Park (8 acres),33.82682,-118.19867,1
 Baker Street Park (1 acre),33.82349,-118.20241,1
 Tanaka Park (1 acre),33.82414,-118.21281,1
-Bixby Knolls National Park (pocket park),33.82894,-118.18959,1
 Perry Street Mini-park (1 acre),33.83306,-118.25281,1
 Calas Park (9 acres),33.82471,-118.25783,1
 Calas Park (9 acres),33.82615,-118.25784,1
@@ -1000,15 +922,7 @@ Madrona Marsh Native Garden (pocket park),33.82861,-118.34191,1
 El Prado Park (3 acres),33.83178,-118.32041,1
 El Prado Park (3 acres),33.83268,-118.31854,1
 El Prado Park (3 acres),33.83384,-118.31704,1
-John F. Kennedy Memorial Park (pocket park),33.83434,-118.31489,1
 Greenwood Park (2 acres),33.83437,-118.33342,1
-Unnamed park (5 acres),33.83843,-118.31605,1
-Unnamed park (3 acres),33.83782,-118.31165,1
-Unnamed park (4 acres),33.83686,-118.31585,1
-Unnamed park (4 acres),33.83707,-118.31363,1
-Unnamed park (4 acres),33.83643,-118.31538,1
-Unnamed park (4 acres),33.83756,-118.31454,1
-Thomas Keller Memorial Park (pocket park),33.83434,-118.31489,1
 Carson Park (11 acres),33.83357,-118.27756,1
 Carson Park (11 acres),33.83422,-118.27857,1
 Carson Park (11 acres),33.83353,-118.27567,1
@@ -1017,9 +931,6 @@ Carson Park (11 acres),33.83527,-118.27461,1
 Dolphin Park (13 acres),33.83687,-118.24097,1
 Dolphin Park (13 acres),33.83778,-118.24096,1
 Janet Shour Pocket Park (pocket park),33.84158,-118.30397,1
-Unnamed park (5 acres),33.84242,-118.36017,1
-Unnamed park (5 acres),33.84143,-118.35938,1
-Henrietta Basin (7 acres),33.84497,-118.37108,1
 Vincent Park (1 acre),33.84432,-118.38430,1
 Czuleger Park (4 acres),33.84222,-118.39134,1
 Czuleger Park (4 acres),33.84256,-118.39081,1
@@ -1036,7 +947,6 @@ Alta Vista Park (18 acres),33.82959,-118.37905,1
 Alta Vista Park (18 acres),33.83050,-118.37722,1
 Alta Vista Park (18 acres),33.83090,-118.38003,1
 F E Hopkins Wilderness Park (11 acres),33.82851,-118.37421,1
-Greene Parkette (pocket park),33.82851,-118.38188,1
 Moonstone Park (pocket park),33.84835,-118.39908,1
 Sunnyglen Park (5 acres),33.84874,-118.37445,1
 Sunnyglen Park (5 acres),33.84944,-118.37497,1
@@ -1061,8 +971,8 @@ The Greenbelt (4 acres),33.85680,-118.39464,1
 The Greenbelt (4 acres),33.85782,-118.39383,1
 The Greenbelt (4 acres),33.85842,-118.39388,1
 The Greenbelt (4 acres),33.86009,-118.39415,1
-Unnamed dog park (3 acres),33.85735,-118.37794,1
-Unnamed dog park (3 acres),33.85794,-118.37578,1
+Dominguez Park (3 acres),33.85735,-118.37794,1
+Dominguez Park (3 acres),33.85794,-118.37578,1
 Perry Allison Playfield (pocket park),33.85841,-118.37495,1
 Lilienthal Park (1 acre),33.85842,-118.36559,1
 Lilienthal Park (1 acre),33.86014,-118.36549,1
@@ -1073,11 +983,10 @@ Fort Lots-o-Fun Park (pocket park),33.85979,-118.38837,1
 La Paz Parkette (pocket park),33.86149,-118.37771,1
 Fulton Playfield (1 acre),33.86187,-118.37248,1
 McNeill - Jaycee Parkette (pocket park),33.86138,-118.38406,1
-Lawn Bowling Green (pocket park),33.86111,-118.39450,1
-The Greenbelt (3 acres),33.86446,-118.39536,1
-The Greenbelt (3 acres),33.86031,-118.39396,1
-The Greenbelt (3 acres),33.86111,-118.39446,1
-The Greenbelt (3 acres),33.86259,-118.39486,1
+Hermosa Valley Greenbelt Park (3 acres),33.86446,-118.39536,1
+Hermosa Valley Greenbelt Park (3 acres),33.86031,-118.39396,1
+Hermosa Valley Greenbelt Park (3 acres),33.86111,-118.39446,1
+Hermosa Valley Greenbelt Park (3 acres),33.86259,-118.39486,1
 Clark Stadium (6 acres),33.86072,-118.39590,1
 Clark Stadium (6 acres),33.86216,-118.39530,1
 Clark Stadium (6 acres),33.86111,-118.39450,1
@@ -1103,31 +1012,19 @@ Sea-Aire Park (5 acres),33.82168,-118.36642,1
 Massena Parkette (pocket park),33.81907,-118.37530,1
 El Retiro Park (5 acres),33.81544,-118.37982,1
 El Retiro Park (5 acres),33.81543,-118.37711,1
-Riviera Parkette (pocket park),33.81519,-118.38654,1
 Miramar Park (1 acre),33.81460,-118.39054,1
 Miramar Park (1 acre),33.81509,-118.38997,1
 Miramar Park (1 acre),33.81534,-118.39061,1
 Los Arboles Rocketship Park (3 acres),33.80745,-118.37086,1
 La Selva Park (pocket park),33.80341,-118.37149,1
-Unnamed park (5 acres),33.80232,-118.39444,1
-Unnamed park (5 acres),33.80192,-118.39266,1
-Palos Verde Memorial Park (1 acre),33.80044,-118.39155,1
-Palos Verde Memorial Park (1 acre),33.80041,-118.39076,1
+Memorial Garden (1 acre),33.80044,-118.39155,1
+Memorial Garden (1 acre),33.80041,-118.39076,1
 Walteria Park (4 acres),33.80444,-118.35339,1
 Walteria Park (4 acres),33.80453,-118.35436,1
 Lomita Park (8 acres),33.80365,-118.31454,1
 Lomita Park (8 acres),33.80327,-118.31332,1
 Lomita Park (8 acres),33.80314,-118.31189,1
-Scottsdale Townhouse Association's Neighborhood Park (pocket park),33.80958,-118.26287,1
 Sur La Brea Park (8 acres),33.81120,-118.31435,1
-Walteria Lake (25 acres),33.80907,-118.35389,1
-Walteria Lake (25 acres),33.80897,-118.35243,1
-Walteria Lake (25 acres),33.81273,-118.35454,1
-Walteria Lake (25 acres),33.81144,-118.35452,1
-Walteria Lake (25 acres),33.81014,-118.35452,1
-Walteria Lake (25 acres),33.81385,-118.35213,1
-Torrance Community Garden (2 acres),33.80957,-118.35618,1
-Torrance Community Garden (2 acres),33.81115,-118.35620,1
 Lago Seco Park (15 acres),33.80954,-118.35670,1
 Lago Seco Park (15 acres),33.80987,-118.35454,1
 Lago Seco Park (15 acres),33.81072,-118.35453,1
@@ -1178,8 +1075,6 @@ Sunset View Park (pocket park),33.79830,-118.16309,1
 Sunset View Park (pocket park),33.79880,-118.16363,1
 Discovery Well Park (4 acres),33.79839,-118.15819,1
 Discovery Well Park (4 acres),33.79751,-118.15885,1
-National Guard Armory Drought Tolerant Garden (1 acre),33.79713,-118.15141,1
-National Guard Armory Drought Tolerant Garden (1 acre),33.79609,-118.15051,1
 Signal Hill Park (9 acres),33.79538,-118.16934,1
 Signal Hill Park (9 acres),33.79577,-118.16790,1
 Signal Hill Park (9 acres),33.79694,-118.17027,1
@@ -1194,7 +1089,6 @@ Whaley Park (4 acres),33.79019,-118.12125,1
 Plaza Zaferia (1 acre),33.78956,-118.15245,1
 Rotary Centennial Park (1 acre),33.78986,-118.16549,1
 Hillbrook Park (pocket park),33.79075,-118.15960,1
-Horticulture (1 acre),33.79090,-118.17302,1
 Chittick Field (19 acres),33.79169,-118.16933,1
 Chittick Field (19 acres),33.79387,-118.17164,1
 Daryle Black Park (pocket park),33.79440,-118.18779,1
@@ -1214,8 +1108,8 @@ Jenni Rivera Memorial Park (3 acres),33.79685,-118.17622,1
 Hudson Park (12 acres),33.79720,-118.22119,1
 Hudson Park (12 acres),33.79722,-118.22262,1
 Hudson Park (12 acres),33.79806,-118.21987,1
-Unnamed park (18 acres),33.79414,-118.28143,1
-Unnamed park (18 acres),33.79652,-118.28259,1
+Wilmington Athletic Complex (18 acres),33.79414,-118.28143,1
+Wilmington Athletic Complex (18 acres),33.79652,-118.28259,1
 Harbor City Recreation Center (11 acres),33.79781,-118.30116,1
 Harbor City Recreation Center (11 acres),33.79818,-118.29917,1
 Harbor City Recreation Center (11 acres),33.80018,-118.30106,1
@@ -1229,8 +1123,6 @@ De Portola Park (12 acres),33.79226,-118.34291,1
 Ernie J Howlett Park (28 acres),33.79167,-118.35397,1
 Ernie J Howlett Park (28 acres),33.79338,-118.35388,1
 Ernie J Howlett Park (28 acres),33.79116,-118.35374,1
-Nansen Field (3 acres),33.79163,-118.35724,1
-Nansen Field (3 acres),33.79265,-118.35681,1
 Silver Spur Park (1 acre),33.79163,-118.36363,1
 Silver Spur Park (1 acre),33.79132,-118.36234,1
 Hathaway Park (1 acre),33.79097,-118.32534,1
@@ -1259,18 +1151,11 @@ Rockbluff Park (2 acres),33.78783,-118.35826,1
 Chandler Park (1 acre),33.78379,-118.35373,1
 Alta Loma Park (5 acres),33.78365,-118.33236,1
 Desert Garden (pocket park),33.78240,-118.34691,1
-South Coast Botanic Garden (80 acres),33.78032,-118.34223,1
-South Coast Botanic Garden (80 acres),33.78461,-118.34770,1
-South Coast Botanic Garden (80 acres),33.78196,-118.34779,1
-South Coast Botanic Garden (80 acres),33.78415,-118.35044,1
 Pepperwood Park (pocket park),33.78281,-118.35246,1
 Linden H. Chandler Preserve (28 acres),33.77837,-118.33384,1
 Linden H. Chandler Preserve (28 acres),33.77856,-118.33682,1
 Linden H. Chandler Preserve (28 acres),33.77854,-118.33750,1
 Wilmington Town Square Park (pocket park),33.78126,-118.26189,1
-John Mendez Baseball Park (3 acres),33.78298,-118.25752,1
-John Mendez Baseball Park (3 acres),33.78155,-118.25741,1
-John Mendez Baseball Park (3 acres),33.78304,-118.25621,1
 Drake Park (6 acres),33.77793,-118.20071,1
 Drake Park (6 acres),33.77815,-118.20173,1
 Drake Park (6 acres),33.77826,-118.20284,1
@@ -1304,11 +1189,6 @@ Whaley Park (9 acres),33.78769,-118.12287,1
 Whaley Park (9 acres),33.78864,-118.12234,1
 Earl Burns Miller Japanese Garden at CSULB (1 acre),33.78518,-118.11931,1
 Los Altos Plaza Park (pocket park),33.78408,-118.13158,1
-Patients' Garden (pocket park),33.78153,-118.11587,1
-Unnamed park (2 acres),33.78143,-118.12225,1
-Unnamed park (2 acres),33.78063,-118.12099,1
-Long Beach Greenbelt (2 acres),33.77889,-118.14827,1
-Long Beach Greenbelt (2 acres),33.77742,-118.14601,1
 Recreation Park (179 acres),33.77544,-118.13350,1
 Recreation Park (179 acres),33.77548,-118.13732,1
 Recreation Park (179 acres),33.77544,-118.13483,1
@@ -1322,7 +1202,6 @@ Rush Park (8 acres),33.78317,-118.08221,1
 Rush Park (8 acres),33.78452,-118.08019,1
 Rush Park (8 acres),33.78453,-118.08132,1
 Rush Park (8 acres),33.78452,-118.08261,1
-Aster Park (pocket park),33.77760,-118.06031,1
 South Highlands Park (2 acres),33.78539,-118.06920,1
 Sterns Park (pocket park),33.79946,-118.06541,1
 Little Cottonwood Park (7 acres),33.79925,-118.06221,1
@@ -1340,8 +1219,6 @@ El Dorado Park West (270 acres),33.81029,-118.09896,1
 El Dorado Park West (270 acres),33.81031,-118.09563,1
 Oak Academy Park (12 acres),33.80608,-118.08053,1
 Coyote Creek Park (4 acres),33.80678,-118.07983,1
-Long Beach Community Gardens (8 acres),33.80866,-118.08366,1
-Long Beach Community Gardens (8 acres),33.80675,-118.08307,1
 El Dorado Dog Park (3 acres),33.81057,-118.08492,1
 Good Neighbor Park (1 acre),33.80692,-118.09925,1
 El Dorado East Regional Park (446 acres),33.80922,-118.09037,1
@@ -1415,8 +1292,8 @@ Ruth R. Caruthers Park (15 acres),33.88010,-118.10941,1
 Ruth R. Caruthers Park (15 acres),33.87936,-118.11140,1
 Ruth R. Caruthers Park (15 acres),33.88007,-118.11140,1
 Ruth R. Caruthers Park (15 acres),33.87842,-118.11135,1
-Unnamed park (5 acres),33.88043,-118.10875,1
-Unnamed park (5 acres),33.88726,-118.10901,1
+Caruthers Park North (5 acres),33.88043,-118.10875,1
+Caruthers Park North (5 acres),33.88726,-118.10901,1
 Satellite Park (2 acres),33.88206,-118.06795,1
 Hermosillo Park (9 acres),33.88409,-118.07702,1
 Frontier Park (4 acres),33.87724,-118.06027,1
@@ -1433,15 +1310,12 @@ Riverview Park (16 acres),33.88814,-118.10910,1
 Riverview Park (16 acres),33.89665,-118.10974,1
 Glazier Park (2 acres),33.89487,-118.10386,1
 Glazier Park (2 acres),33.89557,-118.10403,1
-Unnamed park (1 acre),33.89687,-118.10751,1
 New River Park (1 acre),33.90659,-118.10251,1
 Foster Road Greenbelt (pocket park),33.90969,-118.10252,1
 Foster Road Greenbelt (pocket park),33.90969,-118.10103,1
 Foster Road Greenbelt (2 acres),33.90977,-118.10584,1
 Foster Road Greenbelt (2 acres),33.90973,-118.10345,1
 Foster Road Greenbelt (2 acres),33.90976,-118.10260,1
-Foster Road Greenbelt (pocket park),33.90991,-118.10942,1
-Foster Road Greenbelt (pocket park),33.90991,-118.10810,1
 Foster Road Greenbelt (1 acre),33.90973,-118.10735,1
 Foster Road Greenbelt (1 acre),33.90978,-118.10605,1
 Robert White Park (5 acres),33.92260,-118.10383,1
@@ -1505,7 +1379,6 @@ Green Ranch (27 acres),34.29527,-118.59296,1
 Green Ranch (27 acres),34.29640,-118.59008,1
 Green Ranch (27 acres),34.29669,-118.59153,1
 Green Ranch (27 acres),34.29683,-118.59335,1
-Unnamed park (5 acres),34.29611,-118.55469,1
 Porter Ridge Park (8 acres),34.29566,-118.54374,1
 Porter Ridge Park (8 acres),34.29679,-118.54414,1
 Porter Ridge Park (8 acres),34.29648,-118.54180,1
@@ -1539,8 +1412,6 @@ Aliso Canyon Park (108 acres),34.29291,-118.53376,1
 Aliso Canyon Park (108 acres),34.29825,-118.53928,1
 Eddleston Park (6 acres),34.28573,-118.53427,1
 Eddleston Park (6 acres),34.28622,-118.53191,1
-Unnamed park (2 acres),34.28527,-118.53399,1
-Unnamed park (2 acres),34.28528,-118.53237,1
 Limekiln Canyon Park (123 acres),34.26583,-118.55710,1
 Limekiln Canyon Park (123 acres),34.26639,-118.55558,1
 Limekiln Canyon Park (123 acres),34.27295,-118.55758,1
@@ -1637,7 +1508,6 @@ Rancho Santa Susana Community Park (45 acres),34.27188,-118.69345,1
 Rancho Santa Susana Community Park (45 acres),34.27199,-118.69766,1
 Rancho Santa Susana Community Park (45 acres),34.27394,-118.69155,1
 Rancho Santa Susana Community Park (45 acres),34.27535,-118.69646,1
-Metrolink Memorial Park (pocket park),34.26984,-118.69447,1
 Rancho Simi RPD Open Space (105 acres),34.26449,-118.69434,1
 Rancho Simi RPD Open Space (105 acres),34.26706,-118.69272,1
 Rancho Simi RPD Open Space (105 acres),34.26644,-118.69236,1
@@ -1706,24 +1576,13 @@ Stoney Point Park (81 acres),34.27209,-118.60386,1
 Stoney Point Park (81 acres),34.27091,-118.60552,1
 Stoney Point Park (81 acres),34.27716,-118.60475,1
 Garden of the Gods (29 acres),34.27402,-118.61093,1
-Unnamed park (3 acres),34.27192,-118.57994,1
-Unnamed park (3 acres),34.27138,-118.58442,1
-Unnamed park (3 acres),34.27176,-118.58075,1
-Unnamed park (3 acres),34.27180,-118.58399,1
-Unnamed park (2 acres),34.27214,-118.56229,1
-Unnamed park (2 acres),34.27173,-118.56684,1
-Unnamed park (3 acres),34.27193,-118.57960,1
-Unnamed park (3 acres),34.27258,-118.57494,1
-Unnamed park (3 acres),34.27261,-118.57743,1
-Unnamed park (3 acres),34.27271,-118.57590,1
-Unnamed park (11 acres),34.27180,-118.57171,1
-Unnamed park (11 acres),34.27180,-118.56943,1
-Unnamed park (11 acres),34.27258,-118.57494,1
-Unnamed park (5 acres),34.27173,-118.56684,1
-Unnamed park (5 acres),34.27177,-118.56926,1
-Unnamed park (7 acres),34.27181,-118.58746,1
-Unnamed park (7 acres),34.27199,-118.58426,1
-Unnamed park (3 acres),34.27924,-118.56534,1
+Porter Ranch Park (2 acres),34.27214,-118.56229,1
+Porter Ranch Park (2 acres),34.27173,-118.56684,1
+Old Mission Trail (11 acres),34.27180,-118.57171,1
+Old Mission Trail (11 acres),34.27180,-118.56943,1
+Old Mission Trail (11 acres),34.27258,-118.57494,1
+Old Mission Trail (5 acres),34.27173,-118.56684,1
+Old Mission Trail (5 acres),34.27177,-118.56926,1
 Viking Park (5 acres),34.27997,-118.54456,1
 Viking Park (5 acres),34.28004,-118.54520,1
 Viking Park (5 acres),34.28123,-118.54557,1
@@ -1733,10 +1592,10 @@ Mason Park (17 acres),34.25940,-118.57936,1
 Mason Park (17 acres),34.26102,-118.57971,1
 Mason Park (17 acres),34.26212,-118.57966,1
 Mason Park (17 acres),34.26212,-118.57725,1
-Unnamed park (39 acres),34.25742,-118.55845,1
-Unnamed park (39 acres),34.25928,-118.55853,1
-Unnamed park (39 acres),34.25932,-118.55733,1
-Unnamed park (39 acres),34.26557,-118.55695,1
+Porter Ranch Park (39 acres),34.25742,-118.55845,1
+Porter Ranch Park (39 acres),34.25928,-118.55853,1
+Porter Ranch Park (39 acres),34.25932,-118.55733,1
+Porter Ranch Park (39 acres),34.26557,-118.55695,1
 Oakridge Estate Park (9 acres),34.25716,-118.54090,1
 Northridge Park (24 acres),34.25281,-118.53594,1
 Northridge Park (24 acres),34.25420,-118.53118,1
@@ -1745,12 +1604,6 @@ Northridge Park (24 acres),34.25537,-118.53133,1
 MRCA Open Space (2 acres),34.25099,-118.63790,1
 Rancho Simi RPD Open Space (8 acres),34.24956,-118.65017,1
 MRCA Open Space (2 acres),34.24868,-118.65667,1
-Andora Open Space (71 acres),34.24222,-118.62895,1
-Andora Open Space (71 acres),34.24220,-118.63157,1
-Andora Open Space (71 acres),34.24221,-118.62976,1
-Andora Open Space (71 acres),34.24309,-118.62573,1
-Andora Open Space (71 acres),34.24840,-118.62726,1
-Andora Open Space (71 acres),34.24931,-118.62588,1
 MRCA Open Space (49 acres),34.23811,-118.64828,1
 MRCA Open Space (49 acres),34.23671,-118.64734,1
 MRCA Open Space (49 acres),34.23433,-118.65459,1
@@ -1760,16 +1613,12 @@ MRCA Open Space (49 acres),34.23657,-118.65180,1
 MRCA Open Space (49 acres),34.23523,-118.65070,1
 MRCA Open Space (49 acres),34.23504,-118.64966,1
 MRCA Open Space (49 acres),34.23679,-118.65460,1
-Old Chatsworth Reservoir (429 acres),34.22801,-118.61599,1
 Vanalden Park (8 acres),34.23246,-118.54920,1
 Vanalden Park (8 acres),34.23310,-118.54911,1
 Wilbur Basin Meadow (City) (3 acres),34.23236,-118.54544,1
-Wilbur Basin Meadow (County) (2 acres),34.23202,-118.54790,1
 Winnetka Park (15 acres),34.22195,-118.57123,1
 Winnetka Park (15 acres),34.22451,-118.57316,1
 Winnetka Park (15 acres),34.22451,-118.57126,1
-Aliso Creek Pocket Park (pocket park),34.22459,-118.54643,1
-Cleveland Pool Facility (1 acre),34.21723,-118.54898,1
 Lanark Park (19 acres),34.21562,-118.60389,1
 Lanark Park (19 acres),34.21701,-118.60175,1
 Lanark Park (19 acres),34.21751,-118.60382,1
@@ -1787,7 +1636,6 @@ Roscoe-Valley Circle Park (44 acres),34.21822,-118.64809,1
 Orcutt Ranch Horticultural Center Park (25 acres),34.21677,-118.63884,1
 Orcutt Ranch Horticultural Center Park (25 acres),34.21697,-118.63962,1
 Orcutt Ranch Horticultural Center Park (25 acres),34.21913,-118.63750,1
-Sterling Ranch Park (1 acre),34.21991,-118.64905,1
 Sean Brown Park (6 acres),34.22278,-118.61789,1
 Sean Brown Park (6 acres),34.22297,-118.61858,1
 Fallbrook Park (pocket park),34.22570,-118.62473,1
@@ -1842,10 +1690,6 @@ Gates Canyon Park (6 acres),34.16065,-118.69197,1
 Gates Canyon Park (6 acres),34.16110,-118.69157,1
 Gates Canyon Park (6 acres),34.16218,-118.69107,1
 Gates Canyon Park (6 acres),34.16148,-118.69295,1
-Bell Creek Park (4 acres),34.20249,-118.67459,1
-Bell Creek Park (4 acres),34.20313,-118.67474,1
-Bell Creek Park (4 acres),34.20336,-118.67314,1
-Bell Creek Park (4 acres),34.20251,-118.67368,1
 Bell Canyon Park (106 acres),34.19860,-118.66308,1
 Bell Canyon Park (106 acres),34.19988,-118.66713,1
 Bell Canyon Park (106 acres),34.20172,-118.65829,1
@@ -1885,22 +1729,16 @@ John Quimby Park (4 acres),34.19781,-118.58748,1
 John Quimby Park (4 acres),34.19806,-118.58831,1
 John Quimby Park (4 acres),34.19896,-118.58748,1
 John Quimby Park (4 acres),34.19862,-118.58831,1
-Forest Glen Park (pocket park),34.20714,-118.57255,1
 Runnymede Recreation Center (6 acres),34.20360,-118.57300,1
 Runnymede Recreation Center (6 acres),34.20436,-118.57355,1
 Runnymede Recreation Center (6 acres),34.20511,-118.57355,1
 Runnymede Recreation Center (6 acres),34.20583,-118.57292,1
-Crebs Park (2 acres),34.19398,-118.54380,1
-Crebs Park (2 acres),34.20099,-118.54380,1
 Los Angeles River & Aliso Creek Confluence Park (pocket park),34.19355,-118.54410,1
 Randal D. Simmons Park (9 acres),34.19217,-118.54915,1
 Randal D. Simmons Park (9 acres),34.19350,-118.54492,1
 Randal D. Simmons Park (9 acres),34.19386,-118.54709,1
 Randal D. Simmons Park (9 acres),34.19208,-118.54478,1
 Haynes Street Greenway (pocket park),34.19015,-118.56764,1
-Pierce College Farm Fields (23 acres),34.18677,-118.58137,1
-Cleveland Park / Old Trapper's (pocket park),34.18493,-118.58323,1
-Australian Natives (pocket park),34.18474,-118.57545,1
 S. Mark Taper Life Science Botanical Garden (2 acres),34.18417,-118.57575,1
 S. Mark Taper Life Science Botanical Garden (2 acres),34.18495,-118.57595,1
 Los Angeles River & Aliso Creek Confluence Park (2 acres),34.19006,-118.54188,1
@@ -1915,19 +1753,6 @@ Reseda Park and Recreation Center (28 acres),34.19018,-118.53472,1
 Tarzana Recreation Center (6 acres),34.17400,-118.55127,1
 Tarzana Recreation Center (6 acres),34.17384,-118.55020,1
 Tarzana Recreation Center (6 acres),34.17476,-118.55021,1
-Cañón de Lana Nature Preserve (16 acres),34.17935,-118.58710,1
-Cañón de Lana Nature Preserve (16 acres),34.18198,-118.58674,1
-Cañón de Lana Nature Preserve (16 acres),34.18196,-118.58523,1
-exercise area (3 acres),34.17941,-118.57909,1
-Arboretum and Braille Trail (6 acres),34.17984,-118.57336,1
-Arboretum and Braille Trail (6 acres),34.18089,-118.57272,1
-Arboretum and Braille Trail (6 acres),34.18156,-118.57183,1
-Old Orchard Meadow (5 acres),34.18212,-118.57563,1
-Old Orchard Meadow (5 acres),34.18165,-118.57399,1
-Pierce Farm Pastures and Meadows (98 acres),34.18058,-118.57915,1
-Pierce Farm Pastures and Meadows (98 acres),34.18149,-118.58214,1
-Pierce Farm Pastures and Meadows (98 acres),34.18180,-118.58421,1
-Pierce Farm Pastures and Meadows (98 acres),34.18431,-118.58187,1
 Woodland Hills Recreation Center (19 acres),34.17596,-118.61447,1
 Warner Park (15 acres),34.17545,-118.60192,1
 Warner Park (15 acres),34.17545,-118.60342,1
@@ -1940,7 +1765,6 @@ Costanso Fire Station 84 Park (pocket park),34.16737,-118.59750,1
 Chalk Hill Nature Reserve (20 acres),34.16414,-118.58333,1
 Chalk Hill Nature Reserve (20 acres),34.16427,-118.57891,1
 Chalk Hill Nature Reserve (20 acres),34.16554,-118.57918,1
-Tarzana Community & Cultural Center (1 acre),34.17200,-118.55008,1
 Mecca Park (pocket park),34.16687,-118.53755,1
 Serrania Avenue Park (37 acres),34.15258,-118.58729,1
 Serrania Avenue Park (37 acres),34.15754,-118.58555,1
@@ -2008,8 +1832,6 @@ Marvin Braude Mulholland Gateway Park (890 acres),34.14381,-118.59330,1
 Marvin Braude Mulholland Gateway Park (890 acres),34.14653,-118.57996,1
 Marvin Braude Mulholland Gateway Park (890 acres),34.14743,-118.57794,1
 LA County Open Space (3 acres),34.13750,-118.58407,1
-LADWP Open Space (2 acres),34.13861,-118.58695,1
-LADWP Open Space (2 acres),34.13905,-118.58642,1
 Caplow Property (17 acres),34.13990,-118.58678,1
 Caplow Property (17 acres),34.14104,-118.58824,1
 Caplow Property (17 acres),34.14278,-118.58571,1
@@ -2024,40 +1846,16 @@ Calabasas Open Space (19 acres),34.13932,-118.60423,1
 Calabasas Open Space (19 acres),34.13835,-118.60458,1
 LA County Open Space (3 acres),34.13932,-118.60423,1
 LA County Open Space (3 acres),34.13835,-118.60458,1
-Calabasas Hills Park (5 acres),34.14006,-118.65209,1
-Calabasas Open Space Park (25 acres),34.15011,-118.64635,1
-Calabasas Open Space Park (25 acres),34.15342,-118.64296,1
-Lake Calabasas Park (40 acres),34.14948,-118.63273,1
-Lake Calabasas Park (40 acres),34.15070,-118.64204,1
-Lake Calabasas Park (40 acres),34.15119,-118.64165,1
-Lake Calabasas Park (40 acres),34.15027,-118.64091,1
-Lake Calabasas Park (40 acres),34.15042,-118.63962,1
-Lake Calabasas Park (40 acres),34.15093,-118.63475,1
-Lake Calabasas Park (40 acres),34.15178,-118.63637,1
-Lake Calabasas Park (40 acres),34.15201,-118.63908,1
-Lake Calabasas Park (40 acres),34.15198,-118.63697,1
-Lake Calabasas Park (40 acres),34.15291,-118.63806,1
-Lake Calabasas Park (40 acres),34.15271,-118.63611,1
-Lake Calabasas Park (40 acres),34.15359,-118.63666,1
-Lake Calabasas Park (40 acres),34.15502,-118.63669,1
-Lake Calabasas Park (40 acres),34.15545,-118.63766,1
 MRCA Open Space (6 acres),34.15018,-118.61548,1
 MRCA Open Space (6 acres),34.15155,-118.61595,1
 Alizondo Drive Park (4 acres),34.14905,-118.60532,1
 Alizondo Drive Park (4 acres),34.15045,-118.60945,1
 Alizondo Drive Park (4 acres),34.15169,-118.60676,1
-Unnamed park (2 acres),34.15169,-118.60676,1
-Unnamed park (2 acres),34.15172,-118.60501,1
-Unnamed park (7 acres),34.15050,-118.60951,1
 MRCA Open Space (3 acres),34.15633,-118.61901,1
 MRCA Open Space (2 acres),34.15902,-118.61411,1
 MRCA Open Space (2 acres),34.15816,-118.61392,1
-Calabasas Creek Park (1 acre),34.15765,-118.63851,1
 Calabasas Swim and Tennis Center (9 acres),34.15363,-118.63871,1
-Tennis Stadium (pocket park),34.15485,-118.63931,1
 Zev Yaroslavsky Las Virgenes Highlands Park (193 acres),34.15181,-118.69744,1
-Calabasas Park Estates Tennis Courts West (pocket park),34.13865,-118.66692,1
-Calabasas Park Estates Tennis Courts East (pocket park),34.13382,-118.66109,1
 Las Virgenes View Park (964 acres),34.12912,-118.68922,1
 Las Virgenes View Park (964 acres),34.13631,-118.69362,1
 Las Virgenes View Park (964 acres),34.12626,-118.67356,1
@@ -2082,13 +1880,7 @@ Las Virgenes View Park (964 acres),34.14830,-118.69382,1
 Las Virgenes View Park (964 acres),34.14904,-118.69382,1
 Las Virgenes View Park (964 acres),34.15024,-118.69382,1
 Las Virgenes View Park (964 acres),34.15025,-118.67786,1
-Las Virgenes MWD Open Space (678 acres),34.12542,-118.69104,1
-Las Virgenes MWD Open Space (678 acres),34.12905,-118.69141,1
-Las Virgenes MWD Open Space (678 acres),34.12907,-118.69263,1
-Las Virgenes MWD Open Space (678 acres),34.12903,-118.68951,1
-Las Virgenes MWD Open Space (678 acres),34.13631,-118.69362,1
 MRCA Open Space (37 acres),34.12177,-118.69260,1
-Mountains Restoration Trust Land (2 acres),34.12289,-118.66144,1
 MRCA Open Space (46 acres),34.11417,-118.67530,1
 Calabasas Peak Open Space (39 acres),34.11082,-118.65175,1
 Calabasas Peak Open Space (39 acres),34.11082,-118.65353,1
@@ -2104,9 +1896,6 @@ Fritz & Alma Meier Natural Use Area (123 acres),34.11447,-118.63811,1
 MRCA Open Space (81 acres),34.11447,-118.65137,1
 MRCA Open Space (81 acres),34.11810,-118.64656,1
 MRCA Open Space (81 acres),34.11810,-118.65154,1
-Topanga Pet Resort (1 acre),34.11206,-118.63414,1
-Henry Ridge Open Space (41 acres),34.11444,-118.61557,1
-Henry Ridge Open Space (41 acres),34.11485,-118.61508,1
 MRCA Open Space (42 acres),34.11591,-118.62205,1
 MRCA Open Space (42 acres),34.11980,-118.62084,1
 MRCA Open Space (92 acres),34.12173,-118.61636,1
@@ -2168,8 +1957,6 @@ Wild Walnut Park (28 acres),34.13263,-118.62863,1
 Wild Walnut Park (28 acres),34.13546,-118.63100,1
 MRCA Open Space (104 acres),34.12931,-118.64116,1
 MRCA Open Space (104 acres),34.13701,-118.63832,1
-Tanterra Homeowners Association Park (1 acre),34.13202,-118.61788,1
-Cairnloch Park (3 acres),34.13374,-118.61119,1
 Summit Valley Edmund D. Edelman Park (669 acres),34.12533,-118.60262,1
 Summit Valley Edmund D. Edelman Park (669 acres),34.12532,-118.60380,1
 Summit Valley Edmund D. Edelman Park (669 acres),34.11901,-118.58667,1
@@ -2262,12 +2049,7 @@ Red Rock Canyon Park (237 acres),34.10934,-118.64112,1
 SMMC Open Space (5 acres),34.10018,-118.65443,1
 SMMC Open Space (5 acres),34.10072,-118.65597,1
 SMMC Open Space (5 acres),34.10072,-118.65430,1
-Mountains Restoration Trust Land (1 acre),34.10421,-118.62341,1
-Mountains Restoration Trust Land (84 acres),34.10215,-118.62131,1
-Mountains Restoration Trust Land (2 acres),34.10147,-118.59618,1
 MRCA Open Space (2 acres),34.10305,-118.60170,1
-MRCA Open Space (2 acres),34.10145,-118.59598,1
-Mountains Restoration Trust Land (99 acres),34.10358,-118.62846,1
 Cold Creek Valley Preserve (93 acres),34.09625,-118.65423,1
 Cold Creek Valley Preserve (93 acres),34.09763,-118.65761,1
 Cold Creek Valley Preserve (93 acres),34.10021,-118.65022,1
@@ -2276,33 +2058,11 @@ Cold Creek Valley Preserve (93 acres),34.09900,-118.65786,1
 Cold Creek Valley Preserve (93 acres),34.10018,-118.65411,1
 Cold Creek Valley Preserve (93 acres),34.10072,-118.65597,1
 Cold Creek Valley Preserve (93 acres),34.10044,-118.65783,1
-Stunt Ranch Santa Monica Mountains Reserve (320 acres),34.09996,-118.64611,1
-Stunt Ranch Santa Monica Mountains Reserve (320 acres),34.09688,-118.64113,1
-Stunt Ranch Santa Monica Mountains Reserve (320 acres),34.08891,-118.65812,1
-Stunt Ranch Santa Monica Mountains Reserve (320 acres),34.09062,-118.65712,1
-Stunt Ranch Santa Monica Mountains Reserve (320 acres),34.09057,-118.65538,1
-Stunt Ranch Santa Monica Mountains Reserve (320 acres),34.09506,-118.64855,1
-Stunt Ranch Santa Monica Mountains Reserve (320 acres),34.09625,-118.65423,1
-Stunt Ranch Santa Monica Mountains Reserve (320 acres),34.09997,-118.65002,1
-Stunt Ranch Santa Monica Mountains Reserve (320 acres),34.09664,-118.65018,1
-Stunt Ranch Santa Monica Mountains Reserve (320 acres),34.09531,-118.64960,1
 LA County Open Space (2 acres),34.09173,-118.63623,1
 LA County Open Space (2 acres),34.09229,-118.63637,1
 Los Angeles County Waterworks District No. 29 Open Space (21 acres),34.09184,-118.63685,1
 Los Angeles County Waterworks District No. 29 Open Space (21 acres),34.09265,-118.63780,1
 Los Angeles County Waterworks District No. 29 Open Space (21 acres),34.09264,-118.63714,1
-Cold Creek Canyon Preserve (681 acres),34.08194,-118.64414,1
-Cold Creek Canyon Preserve (681 acres),34.08892,-118.63726,1
-Cold Creek Canyon Preserve (681 acres),34.08790,-118.63752,1
-Cold Creek Canyon Preserve (681 acres),34.08543,-118.63867,1
-Cold Creek Canyon Preserve (681 acres),34.09173,-118.63623,1
-Cold Creek Canyon Preserve (681 acres),34.09229,-118.63637,1
-Cold Creek Canyon Preserve (681 acres),34.09265,-118.63780,1
-Cold Creek Canyon Preserve (681 acres),34.09264,-118.63714,1
-Cold Creek Canyon Preserve (681 acres),34.08343,-118.64126,1
-Cold Creek Canyon Preserve (681 acres),34.09688,-118.64113,1
-Cold Creek Canyon Preserve (681 acres),34.08617,-118.65883,1
-Cold Creek Canyon Preserve (681 acres),34.08891,-118.65812,1
 NPS Land (15 acres),34.09436,-118.61969,1
 "Topanga State Park (11,525 acres)",34.05632,-118.50823,1
 "Topanga State Park (11,525 acres)",34.04210,-118.55476,1
@@ -2439,9 +2199,6 @@ NPS Land (15 acres),34.09436,-118.61969,1
 "Topanga State Park (11,525 acres)",34.15064,-118.56685,1
 "Topanga State Park (11,525 acres)",34.14837,-118.57362,1
 Rocky Ledge (31 acres),34.07501,-118.60812,1
-Mountains Restoration Trust Land (5 acres),34.06545,-118.60386,1
-Mountains Restoration Trust Land (5 acres),34.06545,-118.60258,1
-Mountains Restoration Trust Land (5 acres),34.06454,-118.60253,1
 NPS Land (15 acres),34.06539,-118.60409,1
 NPS Land (15 acres),34.06454,-118.60275,1
 NPS Land (15 acres),34.06454,-118.60202,1
@@ -2458,15 +2215,12 @@ Saddle Peak (130 acres),34.07906,-118.65680,1
 Saddle Peak (130 acres),34.08185,-118.65037,1
 Hepatic Gulch Open Space (30 acres),34.08003,-118.64336,1
 Hepatic Gulch Open Space (30 acres),34.07922,-118.64387,1
-NPS Land (16 acres),34.08543,-118.63867,1
-NPS Land (16 acres),34.08343,-118.64126,1
 Cold Creek Nature Preserve (86 acres),34.09022,-118.67634,1
 Cold Creek Nature Preserve (86 acres),34.09087,-118.67634,1
 Cold Creek Nature Preserve (86 acres),34.09171,-118.67987,1
 MRCA Open Space (71 acres),34.07446,-118.68300,1
 MRCA Open Space (71 acres),34.07518,-118.68436,1
 MRCA Open Space (71 acres),34.07527,-118.68523,1
-LA County Open Space (9 acres),34.07265,-118.65654,1
 MRCA Open Space (66 acres),34.06955,-118.69174,1
 MRCA Open Space (66 acres),34.07026,-118.69359,1
 MRCA Open Space (4 acres),34.06819,-118.68903,1
@@ -2478,7 +2232,6 @@ David M. Brown Overlook (75 acres),34.07341,-118.69757,1
 NPS Land (5 acres),34.08989,-118.66993,1
 NPS Land (5 acres),34.09023,-118.66890,1
 NPS Land (5 acres),34.09077,-118.66989,1
-MRCA Open Space (3 acres),34.09076,-118.66500,1
 Cold Creek West Preserve (303 acres),34.08989,-118.66993,1
 Cold Creek West Preserve (303 acres),34.08895,-118.67066,1
 Cold Creek West Preserve (303 acres),34.08664,-118.68442,1
@@ -2568,12 +2321,8 @@ MRCA Open Space (24 acres),34.04628,-118.66943,1
 "Tuna Canyon Park (1,410 acres)",34.05653,-118.60132,1
 "Tuna Canyon Park (1,410 acres)",34.05961,-118.61656,1
 Tom & Giselle Hennesy Nature Preserve (14 acres),34.04894,-118.63894,1
-Mountains Restoration Trust Land (3 acres),34.04906,-118.64565,1
 MRCA Open Space (37 acres),34.04829,-118.65583,1
 MRCA Open Space (37 acres),34.05159,-118.65871,1
-Camp 8 (NPS land) (125 acres),34.05656,-118.64153,1
-Camp 8 (NPS land) (125 acres),34.06195,-118.64855,1
-Mountains Restoration Trust Land (5 acres),34.06306,-118.63976,1
 Las Flores Canyon Open Space (360 acres),34.05457,-118.64019,1
 Las Flores Canyon Open Space (360 acres),34.06496,-118.64068,1
 Las Flores Canyon Open Space (360 acres),34.06442,-118.64082,1
@@ -2611,6 +2360,16 @@ Big Rock Beach (3 acres),34.03761,-118.62113,1
 Big Rock Beach (3 acres),34.03643,-118.61022,1
 La Costa Beach (7 acres),34.03830,-118.64794,1
 La Costa Beach (7 acres),34.03719,-118.63819,1
+Temescal Gateway Park (164 acres),34.04991,-118.52933,1
+Temescal Gateway Park (164 acres),34.05152,-118.52821,1
+Temescal Gateway Park (164 acres),34.05080,-118.52866,1
+Temescal Gateway Park (164 acres),34.05517,-118.52944,1
+Temescal Gateway Park (164 acres),34.05935,-118.53079,1
+Temescal Gateway Park (164 acres),34.05349,-118.52644,1
+Temescal Gateway Park (164 acres),34.05938,-118.52364,1
+Temescal Gateway Park (164 acres),34.06027,-118.52367,1
+Temescal Gateway Park (164 acres),34.06172,-118.52645,1
+Temescal Gateway Park (164 acres),34.06262,-118.53165,1
 Palisades Recreation Center (16 acres),34.04023,-118.52474,1
 Palisades Recreation Center (16 acres),34.04066,-118.52348,1
 Palisades Recreation Center (16 acres),34.04160,-118.52572,1
@@ -2639,7 +2398,6 @@ Palisades Park (21 acres),34.02011,-118.50531,1
 Palisades Park (21 acres),34.02072,-118.50594,1
 Palisades Park (21 acres),34.02538,-118.51244,1
 Palisades Park (21 acres),34.02687,-118.51516,1
-Mandela Park (pocket park),34.01988,-118.50294,1
 Santa Monica State Beach (264 acres),33.99768,-118.48342,1
 Santa Monica State Beach (264 acres),33.99877,-118.48449,1
 Santa Monica State Beach (264 acres),34.00243,-118.48750,1
@@ -2704,12 +2462,8 @@ Venice Beach Recreation Center (9 acres),33.98632,-118.47325,1
 Venice Beach Recreation Center (9 acres),33.98684,-118.47370,1
 Venice Beach Recreation Center (9 acres),33.98684,-118.47467,1
 Venice Beach Recreation Center (9 acres),33.98741,-118.47420,1
-Unnamed park (2 acres),33.99018,-118.47434,1
-Unnamed park (2 acres),33.99082,-118.47318,1
-Unnamed park (2 acres),33.98956,-118.47327,1
 Westminster Dog Park (1 acre),33.99082,-118.47318,1
 Westminster Dog Park (1 acre),33.98961,-118.47331,1
-Abbott Kinney Circle (pocket park),33.98828,-118.47094,1
 Linnie Canal Park (pocket park),33.98488,-118.46685,1
 Ozone Park (pocket park),34.00197,-118.47162,1
 South Beach Park (1 acre),33.99727,-118.48249,1
@@ -2726,7 +2480,6 @@ Memorial Park (10 acres),34.02124,-118.47898,1
 Memorial Park (10 acres),34.02224,-118.48003,1
 Schader Park (pocket park),34.03047,-118.47635,1
 Park Drive Park (pocket park),34.03106,-118.47496,1
-Will Rogers Elementary Regenerative Farm (pocket park),34.01243,-118.46995,1
 Virginia Avenue Park (9 acres),34.02166,-118.46916,1
 Virginia Avenue Park (9 acres),34.02155,-118.46597,1
 Virginia Avenue Park (9 acres),34.02039,-118.46805,1
@@ -2734,7 +2487,6 @@ Virginia Avenue Park (9 acres),34.02214,-118.46665,1
 Virginia Avenue Park (9 acres),34.02248,-118.46817,1
 Colorado Center Park (3 acres),34.03118,-118.47201,1
 Colorado Center Park (3 acres),34.03178,-118.47275,1
-Unnamed park (2 acres),34.04354,-118.47553,1
 Douglas Park (4 acres),34.03540,-118.47848,1
 Douglas Park (4 acres),34.03591,-118.47907,1
 Douglas Park (4 acres),34.03577,-118.48022,1
@@ -2745,7 +2497,6 @@ Tongva Park (6 acres),34.01065,-118.49375,1
 Tongva Park (6 acres),34.01094,-118.49178,1
 Tongva Park (6 acres),34.01105,-118.49422,1
 Tongva Park (6 acres),34.01188,-118.49276,1
-Triangle Square (pocket park),34.01242,-118.49361,1
 Chess Park (pocket park),34.00948,-118.49509,1
 Pier Playground (pocket park),34.00970,-118.49562,1
 Reed Park (4 acres),34.02240,-118.49497,1
@@ -2757,7 +2508,6 @@ MRCA Open Space (26 acres),34.08318,-118.48824,1
 MRCA Open Space (26 acres),34.08375,-118.48840,1
 Crestwood Hills Park (16 acres),34.07695,-118.48943,1
 Crestwood Hills Park (16 acres),34.07839,-118.48611,1
-Central Garden (1 acre),34.07658,-118.47449,1
 Barrington Recreation Center (4 acres),34.06083,-118.46833,1
 Veterans Barrington Park (10 acres),34.06162,-118.46687,1
 Getty View Park (180 acres),34.08896,-118.47250,1
@@ -2766,8 +2516,6 @@ Getty View Park (180 acres),34.10572,-118.47461,1
 Getty View Park (180 acres),34.10563,-118.47389,1
 Getty View Park (180 acres),34.09698,-118.47641,1
 Getty View Park (180 acres),34.09646,-118.47582,1
-Fran and Ray Stark Sculpture Garden (pocket park),34.08699,-118.47604,1
-Fran and Ray Stark Sculpture Garden (pocket park),34.08823,-118.47631,1
 Sepulveda Pass Open Space (94 acres),34.12270,-118.47758,1
 Sepulveda Pass Open Space (59 acres),34.11384,-118.47180,1
 Sepulveda Pass Open Space (59 acres),34.11619,-118.47231,1
@@ -2829,22 +2577,10 @@ Rivas Canyon Park (82 acres),34.06027,-118.52367,1
 Rivas Canyon Park (82 acres),34.06070,-118.52059,1
 MRCA Open Space (pocket park),34.12894,-118.52776,1
 MRCA Open Space (pocket park),34.12891,-118.52704,1
-"Encino Reservoir (1,056 acres)",34.13512,-118.53159,1
-"Encino Reservoir (1,056 acres)",34.13254,-118.53159,1
-"Encino Reservoir (1,056 acres)",34.12993,-118.52874,1
-"Encino Reservoir (1,056 acres)",34.13807,-118.52665,1
-"Encino Reservoir (1,056 acres)",34.13131,-118.50851,1
-"Encino Reservoir (1,056 acres)",34.12852,-118.52105,1
-"Encino Reservoir (1,056 acres)",34.12882,-118.52035,1
-"Encino Reservoir (1,056 acres)",34.12940,-118.51877,1
-"Encino Reservoir (1,056 acres)",34.14658,-118.50684,1
-"Encino Reservoir (1,056 acres)",34.14896,-118.51852,1
-"Encino Reservoir (1,056 acres)",34.14698,-118.52062,1
-"Encino Reservoir (1,056 acres)",34.15098,-118.51401,1
 Caballero Creek Park (2 acres),34.18538,-118.52742,1
 Jesse Owens Park (2 acres),34.19932,-118.51750,1
 Jesse Owens Park (2 acres),34.19993,-118.51763,1
-Unnamed dog park (4 acres),34.18554,-118.51837,1
+Sepulveda Basin Recreation Area (4 acres),34.18554,-118.51837,1
 Sepulveda Basin Off-Leash Dog Park (9 acres),34.18554,-118.51845,1
 Encino Park (4 acres),34.15978,-118.50328,1
 Encino Park (4 acres),34.16177,-118.50329,1
@@ -2861,23 +2597,14 @@ Balboa Sports Center (83 acres),34.17302,-118.50131,1
 Balboa Sports Center (83 acres),34.18016,-118.50550,1
 Balboa Sports Center (83 acres),34.17948,-118.50139,1
 Balboa Sports Center (83 acres),34.17989,-118.50228,1
-Quad (1 acre),34.18807,-118.50604,1
-Quad (1 acre),34.18813,-118.50536,1
 Louise Park (6 acres),34.20099,-118.50770,1
 Pedlow Field (pocket park),34.18646,-118.51202,1
-Unnamed dog park (1 acre),34.18523,-118.51455,1
+Sepulveda Basin Recreation Area (1 acre),34.18523,-118.51455,1
 Dearborn Park (9 acres),34.23593,-118.50727,1
 Dearborn Park (9 acres),34.23595,-118.50899,1
 Dearborn Park (9 acres),34.23651,-118.50702,1
 Dearborn Park (9 acres),34.23705,-118.50834,1
 Dearborn Park (9 acres),34.23932,-118.50854,1
-University Library Lawn (1 acre),34.23946,-118.52941,1
-Rainforest (pocket park),34.23912,-118.52601,1
-Botanical Garden (1 acre),34.23858,-118.52714,1
-Botanical Garden (1 acre),34.23914,-118.52645,1
-Kinesthetics (pocket park),34.24281,-118.52747,1
-Veterans Memorial Park (pocket park),34.26478,-118.52355,1
-Canyon Crest Park (1 acre),34.30004,-118.52533,1
 Zelzah Park (10 acres),34.28303,-118.52576,1
 Newhall Pass Trailhead (28 acres),34.34049,-118.52638,1
 Newhall Pass Trailhead (28 acres),34.33817,-118.52261,1
@@ -2908,8 +2635,6 @@ Granada Hills Recreation Center aka Petit Park (17 acres),34.26288,-118.49581,1
 Granada Hills Recreation Center aka Petit Park (17 acres),34.26324,-118.49783,1
 Granada Hills Recreation Center aka Petit Park (17 acres),34.26464,-118.49739,1
 Granada Hills Recreation Center aka Petit Park (17 acres),34.26462,-118.49580,1
-Granada Hills Youth Recreation Center (23 acres),34.30911,-118.49609,1
-Granada Hills Youth Recreation Center (23 acres),34.30526,-118.49974,1
 Elsmere Canyon (845 acres),34.32823,-118.48865,1
 Elsmere Canyon (845 acres),34.32873,-118.48946,1
 Elsmere Canyon (845 acres),34.32957,-118.49086,1
@@ -2939,9 +2664,6 @@ MRCA Open Space (147 acres),34.32931,-118.47490,1
 MRCA Open Space (147 acres),34.33012,-118.46885,1
 MRCA Open Space (147 acres),34.33008,-118.46791,1
 MRCA Open Space (147 acres),34.33076,-118.46706,1
-Unnamed park (3 acres),34.32550,-118.46787,1
-Unnamed park (3 acres),34.32655,-118.46751,1
-Unnamed park (3 acres),34.32581,-118.46623,1
 Stetson Ranch Park (27 acres),34.32507,-118.47579,1
 Stetson Ranch Park (27 acres),34.32603,-118.47316,1
 Stetson Ranch Park (27 acres),34.32775,-118.47390,1
@@ -2953,6 +2675,13 @@ Nordhoff Recreation Center (7 acres),34.23385,-118.48718,1
 Nordhoff Recreation Center (7 acres),34.23466,-118.48781,1
 Nordhoff Recreation Center (7 acres),34.23449,-118.48633,1
 Nordhoff Recreation Center (7 acres),34.23553,-118.48722,1
+Beilenson Park / Lake Balboa Park (154 acres),34.17702,-118.49242,1
+Beilenson Park / Lake Balboa Park (154 acres),34.18520,-118.49275,1
+Beilenson Park / Lake Balboa Park (154 acres),34.17993,-118.50012,1
+Beilenson Park / Lake Balboa Park (154 acres),34.18167,-118.50086,1
+Beilenson Park / Lake Balboa Park (154 acres),34.18298,-118.49274,1
+Beilenson Park / Lake Balboa Park (154 acres),34.18409,-118.50093,1
+Beilenson Park / Lake Balboa Park (154 acres),34.18576,-118.50090,1
 "Sepulveda Basin Recreation Area (1,942 acres)",34.16561,-118.49223,1
 "Sepulveda Basin Recreation Area (1,942 acres)",34.16099,-118.48810,1
 "Sepulveda Basin Recreation Area (1,942 acres)",34.16343,-118.49221,1
@@ -2997,8 +2726,6 @@ Sepulveda Wildlife Reserve (261 acres),34.17446,-118.48078,1
 Sepulveda Wildlife Reserve (261 acres),34.17111,-118.47761,1
 Sepulveda Wildlife Reserve (261 acres),34.17750,-118.47655,1
 Sepulveda Wildlife Reserve (261 acres),34.18026,-118.48318,1
-The Japanese Garden (7 acres),34.18230,-118.48090,1
-The Japanese Garden (7 acres),34.18453,-118.48150,1
 Woodley Park (117 acres),34.17876,-118.47405,1
 Woodley Park (117 acres),34.17855,-118.48009,1
 Woodley Park (117 acres),34.17750,-118.47655,1
@@ -3007,9 +2734,7 @@ Woodley Park (117 acres),34.18453,-118.48322,1
 Woodley Park (117 acres),34.17921,-118.47078,1
 Teichman Family Magnolia Park (1 acre),34.16489,-118.46875,1
 Teichman Family Magnolia Park (1 acre),34.16665,-118.46873,1
-Morrision Street Park (1 acre),34.16113,-118.46392,1
 Delano Recreation Center (4 acres),34.18212,-118.46183,1
-VNMS Grass Field (1 acre),34.16759,-118.45308,1
 Van Nuys-Sherman Oaks War Memorial Park (65 acres),34.16387,-118.44781,1
 Van Nuys-Sherman Oaks War Memorial Park (65 acres),34.15950,-118.44256,1
 Van Nuys-Sherman Oaks War Memorial Park (65 acres),34.15950,-118.44422,1
@@ -3034,11 +2759,6 @@ North Hills Community Park (4 acres),34.23061,-118.46701,1
 Andrés Pico Adobe Park (2 acres),34.26848,-118.46682,1
 Memory Garden (2 acres),34.27238,-118.46277,1
 Memory Garden (2 acres),34.27276,-118.46139,1
-West Mission Garden (1 acre),34.27287,-118.46206,1
-West Mission Garden (1 acre),34.27405,-118.46189,1
-Camposanto (pocket park),34.27420,-118.46213,1
-Bob Hope Memorial Garden (pocket park),34.27448,-118.46225,1
-East Mission Garden (1 acre),34.27405,-118.46189,1
 Brand Park (18 acres),34.27191,-118.46253,1
 Brand Park (18 acres),34.27200,-118.46073,1
 Brand Park (18 acres),34.27202,-118.46158,1
@@ -3085,7 +2805,6 @@ Wilson Canyon Park (259 acres),34.33281,-118.44745,1
 Wilson Canyon Park (259 acres),34.33740,-118.44496,1
 César Estrada Chávez Memorial Park (pocket park),34.28028,-118.43694,1
 Senator Tom Carrell Memorial Court (pocket park),34.28461,-118.43863,1
-El Paseo de San Fernando (pocket park),34.28242,-118.44177,1
 Rudy Ortega Memorial Park (3 acres),34.29496,-118.44410,1
 Rudy Ortega Memorial Park (3 acres),34.29370,-118.44451,1
 Layne Park (1 acre),34.28941,-118.44468,1
@@ -3111,9 +2830,6 @@ MRCA Open Space (21 acres),34.33551,-118.43506,1
 MRCA Open Space (21 acres),34.33550,-118.43242,1
 MRCA Open Space (21 acres),34.33551,-118.43379,1
 MRCA Open Space (21 acres),34.33737,-118.43220,1
-May Canyon Flood Control Area (12 acres),34.32923,-118.42938,1
-May Canyon Flood Control Area (12 acres),34.33032,-118.42968,1
-Robins Field (2 acres),34.30844,-118.41148,1
 El Cariso Mountain Garden (pocket park),34.31641,-118.41103,1
 El Cariso Park (78 acres),34.31488,-118.41623,1
 El Cariso Park (78 acres),34.31515,-118.41120,1
@@ -3124,8 +2840,6 @@ El Cariso Park (78 acres),34.32043,-118.41551,1
 Veterans Memorial Park (86 acres),34.32516,-118.41352,1
 Veterans Memorial Park (86 acres),34.32493,-118.41706,1
 Veterans Memorial Park (86 acres),34.32814,-118.41889,1
-Sylmar Independent Baseball League (23 acres),34.31316,-118.40873,1
-Sylmar Independent Baseball League (23 acres),34.31644,-118.40921,1
 Hubert H. Humphrey Memorial Park (9 acres),34.28146,-118.40829,1
 Hubert H. Humphrey Memorial Park (9 acres),34.28227,-118.40718,1
 Hubert H. Humphrey Memorial Park (9 acres),34.28029,-118.40704,1
@@ -3133,7 +2847,6 @@ Pacoima Park (7 acres),34.26742,-118.41308,1
 Pacoima Park (7 acres),34.26882,-118.41457,1
 Pacoima Park (7 acres),34.26888,-118.41243,1
 Roger W. Jessup Park (15 acres),34.25820,-118.40402,1
-Tujunga Spreading Grounds Community Open Space (17 acres),34.23074,-118.40568,1
 Fernangeles Recreation Center (9 acres),34.22966,-118.40147,1
 Jaime Beth Slavin Park (5 acres),34.21561,-118.40786,1
 Jaime Beth Slavin Park (5 acres),34.21491,-118.40744,1
@@ -3153,32 +2866,25 @@ Branford Park (13 acres),34.23296,-118.42240,1
 Branford Park (13 acres),34.23190,-118.42128,1
 Branford Park (13 acres),34.23177,-118.42414,1
 Branford Park (13 acres),34.23277,-118.42418,1
-Cottonwood Urban Farm (pocket park),34.22260,-118.42886,1
-Unnamed park (13 acres),34.18705,-118.41824,1
-Unnamed park (13 acres),34.19329,-118.42239,1
-Unnamed park (13 acres),34.19383,-118.42214,1
-Unnamed park (13 acres),34.18734,-118.41769,1
+Mountains Recreation and Conservation Authority Open Space (13 acres),34.18705,-118.41824,1
+Mountains Recreation and Conservation Authority Open Space (13 acres),34.19329,-118.42239,1
+Mountains Recreation and Conservation Authority Open Space (13 acres),34.19383,-118.42214,1
+Mountains Recreation and Conservation Authority Open Space (13 acres),34.18734,-118.41769,1
 Erwin Park (6 acres),34.18299,-118.41996,1
 Kittridge St. Mini Park (pocket park),34.19016,-118.42593,1
-Unnamed park (4 acres),34.20107,-118.42704,1
-Unnamed park (4 acres),34.19407,-118.42295,1
-Tujunga Wash Greenway (4 acres),34.20107,-118.42650,1
-Tujunga Wash Greenway (4 acres),34.19455,-118.42268,1
-8th Grade Lawn (1 acre),34.16317,-118.42898,1
-8th Grade Lawn (1 acre),34.16366,-118.42833,1
-Unnamed park (1 acre),34.17157,-118.41389,1
-Unnamed park (1 acre),34.16880,-118.41366,1
-Unnamed park (3 acres),34.17278,-118.41358,1
-Unnamed park (3 acres),34.17778,-118.41392,1
-Unnamed park (3 acres),34.17927,-118.41394,1
-Unnamed park (4 acres),34.17228,-118.41407,1
-Unnamed park (4 acres),34.17930,-118.41451,1
-Unnamed park (1 acre),34.18489,-118.41625,1
-Unnamed park (1 acre),34.18655,-118.41724,1
-Unnamed park (4 acres),34.18655,-118.41781,1
-Unnamed park (4 acres),34.17954,-118.41451,1
-Unnamed park (2 acres),34.17973,-118.41392,1
-Unnamed park (2 acres),34.18299,-118.41497,1
+Tujunga Greenbelt (1 acre),34.17157,-118.41389,1
+Tujunga Greenbelt (1 acre),34.16880,-118.41366,1
+Tujunga Greenbelt (3 acres),34.17278,-118.41358,1
+Tujunga Greenbelt (3 acres),34.17778,-118.41392,1
+Tujunga Greenbelt (3 acres),34.17927,-118.41394,1
+Tujunga Greenbelt (4 acres),34.17228,-118.41407,1
+Tujunga Greenbelt (4 acres),34.17930,-118.41451,1
+Mountains Recreation and Conservation Authority Open Space (1 acre),34.18489,-118.41625,1
+Mountains Recreation and Conservation Authority Open Space (1 acre),34.18655,-118.41724,1
+Mountains Recreation and Conservation Authority Open Space (4 acres),34.18655,-118.41781,1
+Mountains Recreation and Conservation Authority Open Space (4 acres),34.17954,-118.41451,1
+Mountains Recreation and Conservation Authority Open Space (2 acres),34.17973,-118.41392,1
+Mountains Recreation and Conservation Authority Open Space (2 acres),34.18299,-118.41497,1
 Whitsett Fields Park (31 acres),34.19563,-118.40514,1
 Whitsett Fields Park (31 acres),34.19669,-118.40514,1
 Whitsett Fields Park (31 acres),34.19772,-118.40514,1
@@ -3228,11 +2934,11 @@ Coldwater Canyon Park (42 acres),34.13036,-118.40101,1
 Coldwater Canyon Park (42 acres),34.12859,-118.40647,1
 Coldwater Canyon Park (42 acres),34.12915,-118.40665,1
 Coldwater Canyon Park (42 acres),34.13115,-118.40491,1
-Unnamed park (1 acre),34.07169,-118.40392,1
-Unnamed park (1 acre),34.07158,-118.40508,1
+Beverly Gardens Park (1 acre),34.07169,-118.40392,1
+Beverly Gardens Park (1 acre),34.07158,-118.40508,1
 Beverly Gardens Park (2 acres),34.07283,-118.40327,1
-Beverly Hills Gateway Park/ Fountain (1 acre),34.07256,-118.40265,1
-Beverly Hills Gateway Park/ Fountain (1 acre),34.07310,-118.40186,1
+Beverly Gardens Park (1 acre),34.07256,-118.40265,1
+Beverly Gardens Park (1 acre),34.07310,-118.40186,1
 Roxbury Park (12 acres),34.05790,-118.40633,1
 Roxbury Park (12 acres),34.05766,-118.40741,1
 Roxbury Park (12 acres),34.05956,-118.40639,1
@@ -3262,7 +2968,6 @@ Holmby Park (8 acres),34.07196,-118.42810,1
 Holmby Park (8 acres),34.07344,-118.42999,1
 Holmby Park (8 acres),34.07399,-118.43104,1
 Holmby Park (8 acres),34.07349,-118.43139,1
-Senior Garden (pocket park),34.08911,-118.43315,1
 MRCA Open Space (3 acres),34.10531,-118.43180,1
 Parma Open Space (29 acres),34.10665,-118.43185,1
 Dixie Canyon Park (18 acres),34.13292,-118.42389,1
@@ -3270,7 +2975,6 @@ Dixie Canyon Park (18 acres),34.13324,-118.42240,1
 Longridge Park (54 acres),34.13262,-118.41893,1
 Longridge Park (54 acres),34.13672,-118.42083,1
 MRCA Open Space (pocket park),34.11324,-118.43989,1
-MRCA Open Space (9 acres),34.11613,-118.43969,1
 Sheila Agnes Nature Preserve (37 acres),34.12598,-118.44037,1
 Sheila Agnes Nature Preserve (37 acres),34.12567,-118.43871,1
 Sheila Agnes Nature Preserve (37 acres),34.12559,-118.43945,1
@@ -3279,12 +2983,6 @@ Beverly Glen Park (86 acres),34.11452,-118.44643,1
 Beverly Glen Park (86 acres),34.10885,-118.44412,1
 Beverly Glen Park (86 acres),34.11357,-118.44016,1
 Beverly Glen Park (86 acres),34.11487,-118.44396,1
-MRCA Open Space (pocket park),34.10730,-118.44467,1
-MRCA Open Space (pocket park),34.10713,-118.44401,1
-LA City Open Space (1 acre),34.11279,-118.44661,1
-LA City Open Space (pocket park),34.11198,-118.44670,1
-MRCA Open Space (1 acre),34.11846,-118.44812,1
-MRCA Open Space (1 acre),34.11604,-118.44628,1
 MRCA Open Space (pocket park),34.10745,-118.44757,1
 Oak Forest Canyon Natural Area (1 acre),34.13679,-118.44555,1
 Oak Forest Canyon Natural Area (1 acre),34.13589,-118.44610,1
@@ -3293,59 +2991,16 @@ Fossil Ridge Park (57 acres),34.13761,-118.44425,1
 Fossil Ridge Park (57 acres),34.13805,-118.44366,1
 Fossil Ridge Park (57 acres),34.13300,-118.44208,1
 Oak Forest West (12 acres),34.14117,-118.44514,1
-Library Square Dog Park (pocket park),34.15050,-118.44348,1
 Deervale-Stone Canyon Park (78 acres),34.13839,-118.45592,1
 Deervale-Stone Canyon Park (78 acres),34.13743,-118.45546,1
 Deervale-Stone Canyon Park (78 acres),34.14469,-118.45656,1
 MRCA Open Space (2 acres),34.14002,-118.46331,1
 MRCA Open Space (1 acre),34.13621,-118.46176,1
-Stone Canyon Reservoir & Watershed (735 acres),34.10778,-118.44905,1
-Stone Canyon Reservoir & Watershed (735 acres),34.10607,-118.44957,1
-Stone Canyon Reservoir & Watershed (735 acres),34.10660,-118.44976,1
-Stone Canyon Reservoir & Watershed (735 acres),34.10727,-118.44928,1
-Stone Canyon Reservoir & Watershed (735 acres),34.10859,-118.44949,1
-Stone Canyon Reservoir & Watershed (735 acres),34.11771,-118.44843,1
-Stone Canyon Reservoir & Watershed (735 acres),34.11740,-118.44902,1
-Japanese Garden (2 acres),34.06286,-118.46362,1
-Sycamore Tennis Courts (1 acre),34.07178,-118.45470,1
-Sunset Canyon Recreation Center (7 acres),34.07510,-118.45341,1
-Sunset Canyon Recreation Center (7 acres),34.07571,-118.45234,1
-Sunset Canyon Recreation Center (7 acres),34.07501,-118.45155,1
-Spaulding Field (3 acres),34.06870,-118.44629,1
-Spaulding Field (3 acres),34.06870,-118.44742,1
-Irma and Norman Switzer Plaza (2 acres),34.06543,-118.44369,1
-Irma and Norman Switzer Plaza (2 acres),34.06460,-118.44278,1
-Wilson Plaza (2 acres),34.07191,-118.44464,1
-Wilson Plaza (2 acres),34.07220,-118.44366,1
-Wilson Plaza (2 acres),34.07245,-118.44454,1
-Intramural Field (7 acres),34.07324,-118.44720,1
-Intramural Field (7 acres),34.07097,-118.44749,1
-Intramural Field (7 acres),34.07097,-118.44608,1
-Intramural Field (7 acres),34.07211,-118.44609,1
-Sunset Tennis Court (pocket park),34.07431,-118.45037,1
-Sunset Tennis Court (pocket park),34.07449,-118.45096,1
 MRCA Open Space (pocket park),34.10618,-118.44744,1
-LA City Open Space (1 acre),34.10487,-118.44429,1
 MRCA Open Space (pocket park),34.10487,-118.44429,1
 MRCA Open Space (1 acre),34.10489,-118.44245,1
-LA City Open Space (pocket park),34.10135,-118.44307,1
-Hannah Carter Japanese Garden (pocket park),34.08221,-118.44575,1
-LA City Open Space (pocket park),34.09318,-118.43943,1
 MRCA Open Space (1 acre),34.10248,-118.44117,1
-MRCA Open Space (10 acres),34.09977,-118.43547,1
 De Neve Square (1 acre),34.08515,-118.43518,1
-Dickson Plaza (1 acre),34.07202,-118.44164,1
-Dickson Court South (2 acres),34.07139,-118.44043,1
-Dickson Court South (2 acres),34.07197,-118.44066,1
-Dickson Court North (2 acres),34.07241,-118.44067,1
-Dickson Court North (2 acres),34.07301,-118.43985,1
-Dickson Court North (2 acres),34.07301,-118.44061,1
-Murphy Sculpture Garden (3 acres),34.07458,-118.43965,1
-Murphy Sculpture Garden (3 acres),34.07524,-118.43944,1
-Murphy Sculpture Garden (3 acres),34.07530,-118.44042,1
-Court of Sciences (2 acres),34.06747,-118.44224,1
-Court of Sciences (2 acres),34.06857,-118.44243,1
-Court of Sciences (2 acres),34.06920,-118.44203,1
 Mildred E. Mathias Botanical Garden (8 acres),34.06484,-118.44168,1
 Mildred E. Mathias Botanical Garden (8 acres),34.06641,-118.44007,1
 Mildred E. Mathias Botanical Garden (8 acres),34.06639,-118.44151,1
@@ -3358,8 +3013,7 @@ Airport Park (14 acres),34.01606,-118.44617,1
 Airport Park (14 acres),34.01720,-118.44411,1
 Airport Dog Park (1 acre),34.01719,-118.44410,1
 Airport Dog Park (1 acre),34.01705,-118.44539,1
-DOG PPL (pocket park),34.02267,-118.44941,1
-Veteran Park Playground (pocket park),34.05411,-118.44602,1
+Westwood Park (pocket park),34.05411,-118.44602,1
 Westwood Park (21 acres),34.05253,-118.44831,1
 Westwood Park (21 acres),34.05336,-118.44902,1
 Westwood Park (21 acres),34.05336,-118.44408,1
@@ -3367,9 +3021,6 @@ Stoner Recreation Center (9 acres),34.03703,-118.45438,1
 Stoner Recreation Center (9 acres),34.03763,-118.45336,1
 Stoner Recreation Center (9 acres),34.03803,-118.45268,1
 Stoner Recreation Center (9 acres),34.03890,-118.45452,1
-The Landmark Park (pocket park),34.04848,-118.46175,1
-Bundy Triangle (pocket park),34.04080,-118.46244,1
-Bundy Triangle (pocket park),34.04041,-118.46293,1
 Ishihara Park (2 acres),34.02880,-118.46202,1
 Ishihara Park (2 acres),34.02910,-118.46053,1
 Ishihara Park (2 acres),34.02827,-118.46472,1
@@ -3386,8 +3037,6 @@ Penmar Recreation Center (12 acres),34.00707,-118.45551,1
 Penmar Recreation Center (12 acres),34.00616,-118.45856,1
 Penmar Recreation Center (12 acres),34.00707,-118.45684,1
 Oakwood Recreation Center (4 acres),33.99469,-118.46337,1
-Marco Place Parkway (pocket park),33.99279,-118.45926,1
-Marco Place Parkway (pocket park),33.99158,-118.46007,1
 Del Rey Lagoon Park (15 acres),33.95871,-118.44978,1
 Del Rey Lagoon Park (15 acres),33.96269,-118.45274,1
 Del Rey Lagoon Park (15 acres),33.95981,-118.44985,1
@@ -3396,24 +3045,7 @@ Burton Chace Park (7 acres),33.97786,-118.44378,1
 Burton Chace Park (7 acres),33.97624,-118.44642,1
 Admiralty Park (6 acres),33.98480,-118.44975,1
 Admiralty Park (6 acres),33.98345,-118.44373,1
-Ballona Wetlands Ecological Reserve (176 acres),33.97605,-118.43311,1
-Ballona Wetlands Ecological Reserve (176 acres),33.97809,-118.43598,1
-Ballona Wetlands Ecological Reserve (176 acres),33.96889,-118.44422,1
-Ballona Wetlands Ecological Reserve (333 acres),33.96562,-118.42588,1
-Ballona Wetlands Ecological Reserve (333 acres),33.97179,-118.43045,1
-Ballona Wetlands Ecological Reserve (333 acres),33.96025,-118.44820,1
-Ballona Wetlands Ecological Reserve (333 acres),33.96147,-118.44603,1
-Ballona Wetlands Ecological Reserve (333 acres),33.96177,-118.44472,1
-Ballona Wetlands Ecological Reserve (333 acres),33.96553,-118.43805,1
-Ballona Wetlands Ecological Reserve (333 acres),33.96378,-118.45092,1
-Ballona Wetlands Ecological Reserve (333 acres),33.96301,-118.45040,1
-Gas Company Field (4 acres),33.96059,-118.43791,1
-Gas Company Field (4 acres),33.96217,-118.43791,1
-Coastal View Park at One Westbluff (pocket park),33.96517,-118.43187,1
 Fountain Park (pocket park),33.97391,-118.43006,1
-Ballona Creek Park (1 acre),33.97470,-118.43161,1
-Ballona Creek Park (1 acre),33.97623,-118.42892,1
-Unnamed park (14 acres),33.97840,-118.43089,1
 Longwood Park (pocket park),33.97352,-118.42567,1
 Westwind Park (pocket park),33.97007,-118.42745,1
 Sunset Park (pocket park),33.96924,-118.42740,1
@@ -3423,14 +3055,10 @@ Crescent Park (3 acres),33.97185,-118.42884,1
 Crescent Park (3 acres),33.97106,-118.42786,1
 Vista Park (pocket park),33.96998,-118.42766,1
 Spyglass Park (pocket park),33.97084,-118.42829,1
-Ocean Bluff Park at One Westbluff (pocket park),33.96386,-118.42869,1
-Bluff Trail Park (pocket park),33.96483,-118.42638,1
 The Sports Park at Playa Vista (7 acres),33.96801,-118.42626,1
 The Sports Park at Playa Vista (7 acres),33.96728,-118.42452,1
 The Sports Park at Playa Vista (7 acres),33.96837,-118.42546,1
 Icon Park (pocket park),33.97099,-118.42375,1
-Ballona Discovery Park (2 acres),33.96860,-118.42375,1
-Ballona Discovery Park (2 acres),33.97017,-118.42332,1
 Chess Park (pocket park),33.97493,-118.42242,1
 Chess Park (pocket park),33.97545,-118.42120,1
 Celadon Park (pocket park),33.97292,-118.42115,1
@@ -3454,8 +3082,6 @@ Mar Vista Recreation Center (19 acres),34.01808,-118.42894,1
 Mar Vista Recreation Center (19 acres),34.01800,-118.42606,1
 Mar Vista Recreation Center (19 acres),34.01834,-118.42538,1
 Mar Vista Recreation Center (19 acres),34.01948,-118.42626,1
-Sara Berman Greenway (1 acre),34.03670,-118.42605,1
-Sara Berman Greenway (1 acre),34.03600,-118.43103,1
 Tellefson Park (2 acres),34.01023,-118.41311,1
 Tellefson Park (2 acres),34.01019,-118.41169,1
 Palms Park (5 acres),34.03293,-118.41778,1
@@ -3474,8 +3100,8 @@ Veterans Memorial Park (11 acres),34.01322,-118.40280,1
 Culver Slauson Park (3 acres),33.99355,-118.40667,1
 Culver Slauson Park (3 acres),33.99491,-118.40552,1
 Culver Slauson Park (3 acres),33.99442,-118.40618,1
-Unnamed park (2 acres),33.99516,-118.41769,1
-Unnamed park (2 acres),33.99800,-118.41559,1
+Culver Boulevard Median Bicycle Path (2 acres),33.99516,-118.41769,1
+Culver Boulevard Median Bicycle Path (2 acres),33.99800,-118.41559,1
 Mar Vista Gardens (3 acres),33.99292,-118.41085,1
 Mar Vista Gardens (3 acres),33.99362,-118.41200,1
 Corner Greens (pocket park),33.97832,-118.41146,1
@@ -3489,14 +3115,11 @@ Bluff Creek Fields (3 acres),33.97511,-118.41385,1
 Bluff Creek Fields (3 acres),33.97543,-118.41273,1
 Bluff Creek Fields (3 acres),33.97438,-118.41591,1
 Bluff Creek Fields (3 acres),33.97481,-118.41476,1
-Hannon Field (2 acres),33.96863,-118.41751,1
-Hannon Field (2 acres),33.96747,-118.41682,1
 The Spot (pocket park),33.97913,-118.40963,1
 The Spot (pocket park),33.97969,-118.40961,1
 Central Park at Playa Vista (8 acres),33.98263,-118.40410,1
 Central Park at Playa Vista (8 acres),33.98278,-118.40336,1
 Central Park at Playa Vista (8 acres),33.98159,-118.40621,1
-Emerson Ave Community Garden (1 acre),33.96684,-118.40479,1
 Ashwood Park (2 acres),33.96079,-118.36822,1
 Ashwood Park (2 acres),33.95877,-118.36821,1
 Grevillea Art Park (1 acre),33.96099,-118.35490,1
@@ -3522,8 +3145,8 @@ Ladera Park (16 acres),33.98792,-118.35967,1
 North Park (2 acres),33.97933,-118.34826,1
 North Park (2 acres),33.97934,-118.34742,1
 North Park (2 acres),33.98043,-118.34744,1
-Unnamed park (8 acres),33.98919,-118.31917,1
-Unnamed park (8 acres),33.99087,-118.31724,1
+Van Ness Recreation Center (8 acres),33.98919,-118.31917,1
+Van Ness Recreation Center (8 acres),33.99087,-118.31724,1
 Chesterfield Square Park (2 acres),33.99242,-118.31376,1
 Chesterfield Square Park (2 acres),33.99313,-118.31270,1
 Chesterfield Square Park (2 acres),33.99312,-118.31377,1
@@ -3567,8 +3190,6 @@ Salt Lake Park (32 acres),33.97343,-118.20371,1
 Salt Lake Park (32 acres),33.97445,-118.20552,1
 Salt Lake Park (32 acres),33.97451,-118.20401,1
 Salt Lake Park (32 acres),33.97611,-118.20704,1
-Camp Little Bear Park and Lodge (2 acres),33.97624,-118.19985,1
-Camp Little Bear Park and Lodge (2 acres),33.97671,-118.19816,1
 Walnut Pocket Park (pocket park),33.96916,-118.22522,1
 Roosevelt Park (23 acres),33.96754,-118.24131,1
 Roosevelt Park (23 acres),33.96949,-118.24290,1
@@ -3596,21 +3217,13 @@ South Los Angeles Wetlands Park (9 acres),33.99338,-118.26536,1
 Augustus F. Hawkins Natural Park (8 acres),33.99112,-118.24571,1
 Augustus F. Hawkins Natural Park (8 acres),33.99114,-118.24762,1
 Mary McLeod Bethune Park (5 acres),33.98321,-118.25222,1
-Avalon & Gage Park (pocket park),33.98248,-118.26571,1
+Gage and Avalon Triangle Pocket Park (pocket park),33.98248,-118.26571,1
 Hoover-Gage Park (pocket park),33.98227,-118.28721,1
 Vermont Square Park (2 acres),34.00010,-118.29797,1
 Vermont Square Park (2 acres),34.00057,-118.29679,1
 Vermont Square (2 acres),34.00055,-118.29582,1
 Julian C. Dixon Park (1 acre),33.99964,-118.28725,1
 Julian C. Dixon Park (1 acre),33.99866,-118.28668,1
-Unnamed park (14 acres),34.01232,-118.29142,1
-Unnamed park (14 acres),34.01290,-118.29142,1
-Unnamed park (14 acres),34.01228,-118.29024,1
-Unnamed park (14 acres),34.01352,-118.29024,1
-Unnamed park (14 acres),34.01380,-118.29142,1
-Unnamed park (14 acres),34.01490,-118.29024,1
-Unnamed park (14 acres),34.01619,-118.29023,1
-W. M. Keck Foundation Amphitheatre (pocket park),34.01174,-118.28955,1
 Gilbert Lindsay Recreation Center (9 acres),34.00810,-118.26727,1
 Avalon San Pedro Park (pocket park),34.01022,-118.26525,1
 Ross Snyder Dog Park (pocket park),34.01004,-118.24872,1
@@ -3633,16 +3246,6 @@ Central Recreation Center (2 acres),34.02061,-118.25025,1
 Central Recreation Center (2 acres),34.02094,-118.25177,1
 Trinity Park (2 acres),34.02405,-118.26369,1
 Trinity Park (2 acres),34.02397,-118.26259,1
-Hutton Park (1 acre),34.02141,-118.28539,1
-Hutton Park (1 acre),34.02168,-118.28478,1
-Hutton Park (1 acre),34.02198,-118.28551,1
-McCarthy Quad (1 acre),34.02053,-118.28313,1
-McCarthy Quad (1 acre),34.02116,-118.28272,1
-Alumni Park (1 acre),34.02012,-118.28445,1
-Alumni Park (1 acre),34.02066,-118.28492,1
-Alumni Park (1 acre),34.02071,-118.28406,1
-Norman Stadium (pocket park),34.02058,-118.28152,1
-Parkside Field (pocket park),34.01908,-118.28939,1
 Jesse A. Brewer Jr. Park (2 acres),34.01710,-118.29026,1
 Jesse A. Brewer Jr. Park (2 acres),34.01791,-118.29123,1
 Jesse A. Brewer Jr. Park (2 acres),34.01794,-118.29037,1
@@ -3651,12 +3254,6 @@ Exposition Park Rose Garden (7 acres),34.01651,-118.28756,1
 Exposition Park Rose Garden (7 acres),34.01664,-118.28615,1
 Exposition Park Rose Garden (7 acres),34.01765,-118.28463,1
 Exposition Park Rose Garden (7 acres),34.01651,-118.28464,1
-Associates Park (pocket park),34.02088,-118.28608,1
-Associates Park (pocket park),34.02141,-118.28563,1
-Allyson Felix Field (2 acres),34.02172,-118.28844,1
-Brittingham Intramural Field (1 acre),34.02280,-118.28848,1
-Howard Jones Field (2 acres),34.02280,-118.28848,1
-Great Lawn (2 acres),34.02728,-118.28472,1
 Saint James Park (1 acre),34.03115,-118.27974,1
 Saint James Park (1 acre),34.03175,-118.27982,1
 Hoover Recreation Center (2 acres),34.03257,-118.28275,1
@@ -3669,7 +3266,6 @@ Loren Miller Park (3 acres),34.03081,-118.30339,1
 Leslie N Shaw Park (1 acre),34.02557,-118.31942,1
 Leslie N Shaw Park (1 acre),34.02567,-118.32016,1
 Vineyard Recreation Center (1 acre),34.02796,-118.34690,1
-Pocket Park (pocket park),34.02081,-118.32835,1
 Rolland Curtis Park (pocket park),34.01687,-118.30029,1
 Martin Luther King Junior Park (6 acres),34.01290,-118.30776,1
 Martin Luther King Junior Park (6 acres),34.01282,-118.30881,1
@@ -3700,8 +3296,6 @@ Ingold Park (3 acres),33.99705,-118.35661,1
 Norman O. Houston Park (10 acres),33.99758,-118.35782,1
 Norman O. Houston Park (10 acres),33.99865,-118.35797,1
 Norman O. Houston Park (10 acres),34.00023,-118.35853,1
-Leiffer Mall (pocket park),34.00431,-118.38612,1
-Leiffer Mall (pocket park),34.00482,-118.38632,1
 Lindberg Park (4 acres),34.00284,-118.39813,1
 Lindberg Park (4 acres),34.00379,-118.39778,1
 Lindberg Park (4 acres),34.00435,-118.39828,1
@@ -3728,14 +3322,12 @@ Syd Kronenthal Park (7 acres),34.02727,-118.37865,1
 Syd Kronenthal Park (7 acres),34.02817,-118.37812,1
 Syd Kronenthal Park (7 acres),34.02849,-118.37733,1
 Syd Kronenthal Park (7 acres),34.02862,-118.37639,1
-Platform Park (pocket park),34.02777,-118.38698,1
 Media Park (1 acre),34.02553,-118.39355,1
 Media Park (1 acre),34.02621,-118.39306,1
 Media Park (1 acre),34.02671,-118.39267,1
 Reynier Park (1 acre),34.03509,-118.38697,1
 Reynier Park (1 acre),34.03580,-118.38591,1
 Irving Schachter Park (pocket park),34.03994,-118.39892,1
-Circle Park (1 acre),34.04545,-118.39530,1
 Robertson Recreation Center (1 acre),34.04895,-118.38532,1
 Genesee Avenue Park (pocket park),34.03651,-118.36883,1
 Benny H. Potter West Adams Avenues Memorial Park (2 acres),34.03445,-118.31942,1
@@ -3754,16 +3346,8 @@ Harold A Henry Park (2 acres),34.05791,-118.32425,1
 Harold A Henry Park (2 acres),34.05768,-118.32621,1
 Harold A Henry Park (2 acres),34.05762,-118.32512,1
 Wilton Place Park (pocket park),34.05233,-118.31505,1
-Koreatown Pavilion Garden (pocket park),34.05329,-118.30029,1
 Seoul International Park (3 acres),34.05305,-118.30036,1
 Seoul International Park (3 acres),34.05439,-118.30101,1
-Liberty Park (2 acres),34.06086,-118.30774,1
-Liberty Park (2 acres),34.06170,-118.30687,1
-Park La Brea Tower 37 (1 acre),34.06736,-118.35258,1
-Park La Brea Tower 37 (1 acre),34.06714,-118.35197,1
-Park La Brea Tower 37 (1 acre),34.06775,-118.35182,1
-Park La Brea Fitness (3 acres),34.06721,-118.35567,1
-Unnamed park (1 acre),34.06754,-118.35885,1
 Hancock Park (15 acres),34.06338,-118.35477,1
 Hancock Park (15 acres),34.06421,-118.35477,1
 Hancock Park (15 acres),34.06475,-118.35737,1
@@ -3771,8 +3355,6 @@ Hancock Park (15 acres),34.06264,-118.35672,1
 Hancock Park (15 acres),34.06320,-118.35676,1
 Hancock Park (15 acres),34.06371,-118.35726,1
 Hancock Park (15 acres),34.06443,-118.35871,1
-Wilshire Green Park (1 acre),34.06060,-118.35354,1
-Wilshire Green Park (1 acre),34.06107,-118.35547,1
 Carthay Circle Park (pocket park),34.06154,-118.36781,1
 Lower Carthay Circle Park (pocket park),34.06048,-118.36834,1
 La Cienega Park (17 acres),34.05958,-118.37645,1
@@ -3800,14 +3382,12 @@ Pan Pacific Park (32 acres),34.07599,-118.35335,1
 Pan Pacific Park (32 acres),34.07599,-118.35519,1
 Pan Pacific Park (32 acres),34.07464,-118.35624,1
 Kings Road Park (pocket park),34.08884,-118.37176,1
-Weho Art Park (pocket park),34.08216,-118.38809,1
-Weho Art Park (pocket park),34.08110,-118.38961,1
 West Hollywood Park (7 acres),34.08176,-118.38471,1
 West Hollywood Park (7 acres),34.08281,-118.38493,1
 West Hollywood Park (7 acres),34.08320,-118.38541,1
 West Hollywood Park (7 acres),34.08419,-118.38389,1
-West Hollywood Park Dog Park (pocket park),34.08398,-118.38392,1
-Amy's Garden to Plate (1 acre),34.08022,-118.39146,1
+West Hollywood Park (pocket park),34.08398,-118.38392,1
+Beverly Gardens Park (1 acre),34.08022,-118.39146,1
 Greystone Mansion & Gardens (19 acres),34.09400,-118.40193,1
 Greystone Mansion & Gardens (19 acres),34.09118,-118.40006,1
 MRCA Open Space (10 acres),34.09996,-118.38508,1
@@ -3818,13 +3398,9 @@ Wattles Garden Park (49 acres),34.10452,-118.35499,1
 Wattles Garden Park (49 acres),34.10528,-118.35506,1
 Wattles Garden Park (49 acres),34.10890,-118.35288,1
 Wattles Garden Park (49 acres),34.11245,-118.35348,1
-Wattles Farm (4 acres),34.10177,-118.35497,1
-Wattles Farm (4 acres),34.10234,-118.35497,1
 William S. Hart Park (pocket park),34.09508,-118.37168,1
 Havenhurst Park (pocket park),34.09579,-118.36753,1
 Laurel Avenue Park (pocket park),34.09537,-118.36448,1
-Crescent Heights Triangle (pocket park),34.09087,-118.36649,1
-Matthew Shepard Human Rights Triangle (pocket park),34.09091,-118.36543,1
 Plummer Park (8 acres),34.09087,-118.35100,1
 Plummer Park (8 acres),34.09318,-118.35174,1
 Plummer Park (8 acres),34.09285,-118.35019,1
@@ -3844,12 +3420,8 @@ Yucca Street Mini Park (1 acre),34.10325,-118.33517,1
 Yucca Street Mini Park (1 acre),34.10326,-118.33605,1
 Selma Park (pocket park),34.09998,-118.33257,1
 Carlton Way Park (pocket park),34.10046,-118.31903,1
-Gordon Street Park (pocket park),34.09920,-118.31969,1
 Seily Rodriguez Park (pocket park),34.09284,-118.31415,1
 Lemon Grove Recreation Center (4 acres),34.08662,-118.30502,1
-Production Park (pocket park),34.08520,-118.31794,1
-Production Park (pocket park),34.08454,-118.31807,1
-Lucy Park (pocket park),34.08538,-118.32218,1
 Poinsettia Recreation Center (6 acres),34.08721,-118.35041,1
 Poinsettia Recreation Center (6 acres),34.08880,-118.35044,1
 Poinsettia Recreation Center (6 acres),34.08801,-118.35045,1
@@ -3857,7 +3429,6 @@ Poinsettia Recreation Center (6 acres),34.08790,-118.34876,1
 Poinsettia Recreation Center (6 acres),34.08884,-118.34878,1
 Robert Burns Park (2 acres),34.07533,-118.31585,1
 Robert Burns Park (2 acres),34.07590,-118.31586,1
-xeriscape garden (pocket park),34.07643,-118.29263,1
 Madison West Park (pocket park),34.07990,-118.28929,1
 Madison West Park (pocket park),34.07975,-118.28792,1
 Echo Park (26 acres),34.07101,-118.26004,1
@@ -3873,9 +3444,7 @@ Madison Avenue Park Community Garden (pocket park),34.09338,-118.29022,1
 Barnsdall Art Park (14 acres),34.09928,-118.29499,1
 Barnsdall Art Park (14 acres),34.10164,-118.29509,1
 Barnsdall Art Park (14 acres),34.10165,-118.29355,1
-Vermont Triangle Pocket Park (pocket park),34.10166,-118.29252,1
 Tesla Pocket Park (pocket park),34.10417,-118.26444,1
-Crystal Street Bike Park (pocket park),34.10774,-118.25576,1
 Rattlesnake Park (pocket park),34.10793,-118.25343,1
 Rattlesnake Park (pocket park),34.10787,-118.25417,1
 Lewis MacAdams Riverfront Park (3 acres),34.10732,-118.24817,1
@@ -3894,7 +3463,6 @@ Elysian Valley Recreation Center (2 acres),34.09927,-118.24558,1
 Elysian Valley Gateway Park (pocket park),34.10302,-118.24333,1
 Bowtie/G1 Parcel (13 acres),34.11038,-118.24634,1
 Lewis MacAdams Riverfront Park (pocket park),34.10711,-118.24598,1
-Loma Lada Community Park (1 acre),34.10757,-118.22773,1
 Elyria Canyon Park (51 acres),34.10154,-118.22662,1
 Elyria Canyon Park (51 acres),34.10039,-118.22510,1
 Elyria Canyon Park (51 acres),34.10175,-118.22539,1
@@ -3921,6 +3489,27 @@ Cypress Park Recreation Center (3 acres),34.08825,-118.22510,1
 River Garden Park (1 acre),34.08564,-118.22537,1
 Steelhead Park (pocket park),34.08658,-118.22884,1
 Oso Park (pocket park),34.08555,-118.22993,1
+Elysian Park (565 acres),34.07186,-118.22732,1
+Elysian Park (565 acres),34.07017,-118.23411,1
+Elysian Park (565 acres),34.07310,-118.23398,1
+Elysian Park (565 acres),34.07641,-118.23101,1
+Elysian Park (565 acres),34.07689,-118.23135,1
+Elysian Park (565 acres),34.07594,-118.22690,1
+Elysian Park (565 acres),34.07770,-118.23210,1
+Elysian Park (565 acres),34.08035,-118.23800,1
+Elysian Park (565 acres),34.08055,-118.23862,1
+Elysian Park (565 acres),34.07932,-118.23547,1
+Elysian Park (565 acres),34.08315,-118.24317,1
+Elysian Park (565 acres),34.07736,-118.24875,1
+Elysian Park (565 acres),34.07896,-118.24411,1
+Elysian Park (565 acres),34.08596,-118.24795,1
+Elysian Park (565 acres),34.09263,-118.24185,1
+Elysian Park (565 acres),34.09143,-118.24381,1
+Elysian Park (565 acres),34.07677,-118.25085,1
+Elysian Park (565 acres),34.07716,-118.24986,1
+Elysian Park (565 acres),34.08020,-118.25159,1
+Elysian Park (565 acres),34.08220,-118.25009,1
+Elysian Park (565 acres),34.07934,-118.22726,1
 Egret Park (pocket park),34.08445,-118.22844,1
 Confluence Park (pocket park),34.08179,-118.22579,1
 Solano Canyon Community Garden (2 acres),34.07595,-118.23151,1
@@ -3928,7 +3517,6 @@ Solano Canyon Community Garden (2 acres),34.07477,-118.23180,1
 Ed P. Reyes River Greenway (1 acre),34.07503,-118.22455,1
 Ed P. Reyes River Greenway (1 acre),34.07603,-118.22386,1
 Lincoln Heights Recreation Center (pocket park),34.07185,-118.21560,1
-Dodger's Dreamfield (1 acre),34.07790,-118.21675,1
 Ela Park (pocket park),34.07666,-118.20789,1
 Lincoln Park (42 acres),34.06547,-118.20110,1
 Lincoln Park (42 acres),34.06562,-118.20201,1
@@ -3936,7 +3524,6 @@ Lincoln Park (42 acres),34.06620,-118.20546,1
 Lincoln Park (42 acres),34.06570,-118.20467,1
 Lincoln Park (42 acres),34.06574,-118.20375,1
 El Parque De Mexico (1 acre),34.06569,-118.20533,1
-LA-USC Health Sciences Plaza (pocket park),34.06068,-118.20518,1
 Hazard Park (26 acres),34.05901,-118.20377,1
 Hazard Park (26 acres),34.06069,-118.20075,1
 Hazard Park (26 acres),34.06119,-118.20211,1
@@ -3986,7 +3573,6 @@ Downey Recreation Center (11 acres),34.07114,-118.22322,1
 Downey Recreation Center (11 acres),34.07186,-118.22371,1
 Everett Park (pocket park),34.06939,-118.24906,1
 Everett Park (pocket park),34.07034,-118.24838,1
-Marion Park (pocket park),34.06784,-118.25194,1
 Vista Hermosa Park (10 acres),34.06252,-118.25693,1
 Vista Hermosa Park (10 acres),34.06240,-118.25562,1
 Patton Street Park (pocket park),34.06569,-118.25902,1
@@ -4000,7 +3586,6 @@ Lake Street Park (2 acres),34.06847,-118.27060,1
 Lake Street Park (2 acres),34.06923,-118.27012,1
 Lake Street Park (2 acres),34.06956,-118.27085,1
 Lake Street Park (2 acres),34.06879,-118.27134,1
-Bimini Slough Ecology Park (pocket park),34.07033,-118.29074,1
 Shatto Recreation Center (6 acres),34.06721,-118.28925,1
 Lafayette Recreation Center (11 acres),34.06103,-118.28366,1
 Lafayette Recreation Center (11 acres),34.06154,-118.28409,1
@@ -4009,8 +3594,6 @@ Lafayette Recreation Center (11 acres),34.06198,-118.28532,1
 Lafayette Recreation Center (11 acres),34.06197,-118.28457,1
 Lafayette Recreation Center (11 acres),34.06335,-118.28371,1
 Lafayette Recreation Center (11 acres),34.06359,-118.28431,1
-Unnamed park (1 acre),34.06331,-118.27692,1
-Unnamed park (1 acre),34.06349,-118.27573,1
 MacArthur Park (31 acres),34.05671,-118.27689,1
 MacArthur Park (31 acres),34.05714,-118.27791,1
 MacArthur Park (31 acres),34.05769,-118.27911,1
@@ -4023,18 +3606,7 @@ MacArthur Park (31 acres),34.06001,-118.27622,1
 MacArthur Park (31 acres),34.05948,-118.27510,1
 MacArthur Park (31 acres),34.06030,-118.27687,1
 MacArthur Park (31 acres),34.06082,-118.27861,1
-Robert F. Kennedy Inspiration Park (pocket park),34.06176,-118.29793,1
 Hope and Peace Park (pocket park),34.05252,-118.27658,1
-Blue Ribbon Garden (pocket park),34.05556,-118.25053,1
-California Plaza Park (4 acres),34.05140,-118.25093,1
-California Plaza Park (4 acres),34.05188,-118.25062,1
-California Plaza Park (4 acres),34.05206,-118.25192,1
-California Plaza Park (4 acres),34.05271,-118.25133,1
-California Plaza Park (4 acres),34.05291,-118.24984,1
-California Plaza Park (4 acres),34.05262,-118.25069,1
-California Plaza Park (4 acres),34.05342,-118.25053,1
-Angels Knoll Park (2 acres),34.05148,-118.25061,1
-Angels Knoll Park (2 acres),34.05100,-118.25126,1
 Maguire Gardens (1 acre),34.05079,-118.25580,1
 Maguire Gardens (1 acre),34.05093,-118.25647,1
 Pershing Square (4 acres),34.04864,-118.25211,1
@@ -4043,10 +3615,8 @@ Pershing Square (4 acres),34.04755,-118.25317,1
 Pershing Square (4 acres),34.04803,-118.25267,1
 Pershing Square (4 acres),34.04806,-118.25401,1
 Pershing Square (4 acres),34.04880,-118.25333,1
-Biddy Mason Memorial Park (pocket park),34.04997,-118.24878,1
 Spring Street Park (1 acre),34.04814,-118.24888,1
 Grand Hope Park (3 acres),34.04495,-118.26037,1
-L.A. LIVE Dog Park (pocket park),34.04522,-118.27001,1
 Terrace Park (1 acre),34.04461,-118.28125,1
 Terrace Park (1 acre),34.04521,-118.28076,1
 Toberman Recreation Center (3 acres),34.03909,-118.27918,1
@@ -4054,16 +3624,11 @@ Toberman Recreation Center (3 acres),34.03932,-118.27851,1
 Toberman Recreation Center (3 acres),34.04013,-118.27909,1
 Pico Union Vest Pocket Park (pocket park),34.04080,-118.28429,1
 Estrella Park (pocket park),34.03381,-118.27541,1
-Venice Hope Park (pocket park),34.03661,-118.26772,1
 Gilbert Lindsay Plaza (2 acres),34.04112,-118.26872,1
 Gilbert Lindsay Plaza (2 acres),34.04225,-118.26796,1
 South Park Commons (pocket park),34.04116,-118.26222,1
 Gladys Park (pocket park),34.04064,-118.24284,1
 San Julian Park (pocket park),34.04417,-118.24536,1
-James Irvine Japanese Garden (pocket park),34.04735,-118.24110,1
-LAPD Lawn Park (pocket park),34.05158,-118.24560,1
-Unnamed park (1 acre),34.04881,-118.22556,1
-Unnamed park (1 acre),34.04963,-118.22555,1
 Pecan Playground (4 acres),34.04538,-118.22199,1
 Pecan Playground (4 acres),34.04640,-118.22189,1
 Pecan Playground (4 acres),34.04662,-118.22288,1
@@ -4082,14 +3647,10 @@ Obregon Park (11 acres),34.03793,-118.17830,1
 Obregon Park (11 acres),34.03860,-118.17727,1
 Obregon Park (11 acres),34.03860,-118.17660,1
 Obregon Park (11 acres),34.03728,-118.17855,1
-Morin Memorial Square (pocket park),34.04033,-118.19304,1
-Morin Memorial Square (pocket park),34.04064,-118.19283,1
 City Terrace Park (15 acres),34.04792,-118.17985,1
 City Terrace Park (15 acres),34.04921,-118.17947,1
 Sunnyslopes Park (4 acres),34.04510,-118.15146,1
 Sunnyslopes Park (4 acres),34.04690,-118.15028,1
-Unnamed park (2 acres),34.04225,-118.16015,1
-Unnamed park (2 acres),34.04167,-118.15885,1
 Belvedere Park (31 acres),34.03717,-118.15760,1
 Belvedere Park (31 acres),34.03714,-118.15881,1
 Belvedere Park (31 acres),34.04052,-118.15862,1
@@ -4134,7 +3695,6 @@ Jay Imperial Park (5 acres),34.05667,-118.09221,1
 Sierra Vista Park (3 acres),34.06494,-118.11451,1
 Sierra Vista Park (3 acres),34.06506,-118.11525,1
 Garvey Park (13 acres),34.06628,-118.09772,1
-Langley Park (2 acres),34.06615,-118.12841,1
 Granada Park (15 acres),34.06782,-118.14418,1
 Granada Park (15 acres),34.06777,-118.14661,1
 Granada Park (15 acres),34.06911,-118.14661,1
@@ -4142,15 +3702,12 @@ Granada Park (15 acres),34.06957,-118.14559,1
 Highlands Park (9 acres),34.05736,-118.15430,1
 Highlands Park (9 acres),34.05897,-118.15422,1
 Pine Tree Park (pocket park),34.05355,-118.15983,1
-Triangle Park (pocket park),34.06564,-118.17136,1
 Ascot Hills Park (87 acres),34.06965,-118.18972,1
 Ascot Hills Park (87 acres),34.07494,-118.19169,1
 Ascot Hills Park (87 acres),34.07081,-118.18676,1
 Ascot Hills Park (87 acres),34.07681,-118.18702,1
 Ascot Hills Park (87 acres),34.07677,-118.19094,1
 El Sereno Recreation Center (12 acres),34.07691,-118.18209,1
-Gateway Plaza Park (pocket park),34.07702,-118.15228,1
-Gateway Plaza Park (pocket park),34.07763,-118.15229,1
 El Sereno Arroyo Playground (1 acre),34.07971,-118.16201,1
 Emery Park (pocket park),34.08464,-118.15398,1
 Rose Hill Recreation Center (2 acres),34.08593,-118.19090,1
@@ -4239,7 +3796,6 @@ Rosemead Park (27 acres),34.08319,-118.06937,1
 Rosemead Park (27 acres),34.08753,-118.07010,1
 Rosemead Park (27 acres),34.08785,-118.06781,1
 Sally Tanner Park (1 acre),34.08980,-118.08768,1
-Marcach Park (pocket park),34.09894,-118.06793,1
 Lashbrook Park (2 acres),34.06461,-118.06523,1
 Lashbrook Park (2 acres),34.06386,-118.06605,1
 Zapopan Park (7 acres),34.06280,-118.08771,1
@@ -4254,7 +3810,7 @@ Whittier Narrows Recreation Area - Athletic Area (170 acres),34.04158,-118.07197
 Whittier Narrows Recreation Area - Athletic Area (170 acres),34.04734,-118.06453,1
 Whittier Narrows Recreation Area - Athletic Area (170 acres),34.05171,-118.06875,1
 Legg Lake Whittier Narrows Recreation Area (228 acres),34.03739,-118.06407,1
-Unnamed park (2 acres),33.99878,-118.06618,1
+Whittier Greenway Trail (2 acres),33.99878,-118.06618,1
 Amigo Park (4 acres),33.99860,-118.06955,1
 Amigo Park (4 acres),33.99835,-118.06883,1
 Guirado Park (4 acres),33.99647,-118.06728,1
@@ -4269,7 +3825,6 @@ Grant Rea Park (22 acres),34.01821,-118.08871,1
 Grant Rea Park (22 acres),34.01941,-118.08977,1
 Streamland Park (15 acres),34.01949,-118.07072,1
 Streamland Park (15 acres),34.02074,-118.07118,1
-Unnamed park (2 acres),34.03143,-118.10149,1
 Taylor Ranch (4 acres),34.02103,-118.10584,1
 Taylor Ranch (4 acres),34.02133,-118.10494,1
 Acuna Park (7 acres),34.02247,-118.11571,1
@@ -4290,15 +3845,9 @@ Bristow Park (11 acres),34.01354,-118.16663,1
 Bandini Park (4 acres),34.00764,-118.17036,1
 Rosewood Park (5 acres),34.00350,-118.15546,1
 Rosewood Park (5 acres),34.00172,-118.15472,1
-Unnamed park (2 acres),34.01037,-118.13553,1
-Unnamed park (2 acres),34.00983,-118.13173,1
-Unnamed park (2 acres),34.01035,-118.13417,1
 Saybrook Park (5 acres),34.01243,-118.13622,1
 Saybrook Park (5 acres),34.01351,-118.13726,1
 Saybrook Park (5 acres),34.01398,-118.13607,1
-Unnamed park (3 acres),34.01377,-118.13491,1
-Unnamed park (3 acres),34.01307,-118.13104,1
-Unnamed park (3 acres),34.01368,-118.13319,1
 Montebello City Park (13 acres),34.00943,-118.11463,1
 Montebello City Park (13 acres),34.00997,-118.11447,1
 Montebello City Park (13 acres),34.01076,-118.11423,1
@@ -4315,13 +3864,11 @@ Pine Avenue Park (pocket park),33.99264,-118.18699,1
 Maywood Park (6 acres),33.98743,-118.17882,1
 Maywood Park (6 acres),33.98722,-118.17672,1
 Maywood Park (6 acres),33.98936,-118.17820,1
-GrowGood Urban Farm (1 acre),33.98898,-118.16926,1
 Riverfront Park (7 acres),33.98508,-118.17438,1
 Riverfront Park (7 acres),33.98484,-118.17212,1
 Riverfront Park (7 acres),33.98624,-118.17230,1
 Riverfront Park (7 acres),33.98386,-118.17150,1
 Treder Park (2 acres),33.98006,-118.18881,1
-Futsal Park (pocket park),33.97872,-118.18901,1
 Marlow Park (1 acre),33.97186,-118.16705,1
 Veterans Memorial Park (3 acres),33.97691,-118.17667,1
 Veterans Memorial Park (3 acres),33.97510,-118.17695,1
@@ -4348,9 +3895,9 @@ Rivera Park (15 acres),33.96448,-118.09825,1
 Smith Park (16 acres),33.99084,-118.09155,1
 Smith Park (16 acres),33.99199,-118.09006,1
 Smith Park (16 acres),33.99065,-118.08788,1
-Unnamed park (1 acre),33.99204,-118.06714,1
-Unnamed park (1 acre),33.99103,-118.06561,1
-Unnamed park (1 acre),33.99048,-118.06485,1
+Dorland Park (1 acre),33.99204,-118.06714,1
+Dorland Park (1 acre),33.99103,-118.06561,1
+Dorland Park (1 acre),33.99048,-118.06485,1
 Sorensen Park (10 acres),33.97818,-118.06099,1
 Sorensen Park (10 acres),33.97910,-118.06228,1
 Fryman Canyon Park (159 acres),34.12291,-118.38675,1
@@ -4375,9 +3922,6 @@ Alexandria Park (2 acres),34.18307,-118.39714,1
 Alexandria Park (2 acres),34.18453,-118.39869,1
 Moorpark Park (3 acres),34.15049,-118.39384,1
 Moorpark Park (3 acres),34.15094,-118.39630,1
-Radford Art Walk (pocket park),34.14735,-118.39224,1
-Radford Art Walk (pocket park),34.14856,-118.39223,1
-Radford Art Walk (pocket park),34.14970,-118.39211,1
 North Hollywood Park (23 acres),34.16472,-118.38047,1
 North Hollywood Park (23 acres),34.16478,-118.38166,1
 Valley Village Park (7 acres),34.16009,-118.38107,1
@@ -4402,11 +3946,13 @@ MRCA Open Space (4 acres),34.12012,-118.37788,1
 MRCA Open Space (4 acres),34.11999,-118.37717,1
 MRCA Open Space (4 acres),34.12114,-118.37788,1
 MRCA Open Space (4 acres),34.12118,-118.37715,1
+Briar Summit Open Space Preserve (53 acres),34.12492,-118.36736,1
+Briar Summit Open Space Preserve (53 acres),34.12576,-118.36737,1
+Briar Summit Open Space Preserve (53 acres),34.12472,-118.37114,1
 North Weddington Park (11 acres),34.14564,-118.36576,1
 North Weddington Park (11 acres),34.14497,-118.36586,1
 MRCA Open Space (9 acres),34.12895,-118.36682,1
 MRCA Open Space (1 acre),34.12859,-118.36441,1
-St. Barks (pocket park),34.13863,-118.36590,1
 South Weddington Park (14 acres),34.14133,-118.36384,1
 South Weddington Park (14 acres),34.14038,-118.36306,1
 South Weddington Park (14 acres),34.14123,-118.36218,1
@@ -4426,17 +3972,6 @@ Trebek Open Space (81 acres),34.11169,-118.35575,1
 Trebek Open Space (81 acres),34.11246,-118.35565,1
 MRCA Open Space (1 acre),34.11529,-118.35522,1
 Oakshire Canyon Open Space (17 acres),34.12853,-118.35729,1
-LADWP Open Space (14 acres),34.11365,-118.35362,1
-LADWP Open Space (14 acres),34.11570,-118.35238,1
-LADWP Open Space (14 acres),34.10971,-118.35793,1
-LADWP Open Space (14 acres),34.10918,-118.35783,1
-LADWP Open Space (14 acres),34.10802,-118.35869,1
-LADWP Open Space (14 acres),34.11102,-118.35608,1
-LADWP Open Space (14 acres),34.11168,-118.35575,1
-LADWP Open Space (14 acres),34.11731,-118.35177,1
-LADWP Open Space (14 acres),34.11791,-118.35141,1
-LADWP Open Space (14 acres),34.11513,-118.35309,1
-LADWP Open Space (14 acres),34.11635,-118.35236,1
 Runyon Canyon Park (148 acres),34.10868,-118.35231,1
 Runyon Canyon Park (148 acres),34.11245,-118.35348,1
 Runyon Canyon Park (148 acres),34.11365,-118.35362,1
@@ -4457,7 +3992,6 @@ Runyon Canyon Park (148 acres),34.11588,-118.35301,1
 Runyon Canyon Park (148 acres),34.11635,-118.35236,1
 Runyon Canyon Park (148 acres),34.11942,-118.35300,1
 El Paseo Cahuenga Park (1 acre),34.13060,-118.35043,1
-Courthouse Square (pocket park),34.14126,-118.34973,1
 Ralph Foy Park (10 acres),34.18487,-118.34744,1
 Ralph Foy Park (10 acres),34.18485,-118.34619,1
 Ralph Foy Park (10 acres),34.18606,-118.34479,1
@@ -4483,7 +4017,6 @@ MRCA Open Space (26 acres),34.23685,-118.35660,1
 MRCA Open Space (26 acres),34.23752,-118.35567,1
 SMMC Open Space (31 acres),34.22845,-118.34872,1
 SMMC Open Space (31 acres),34.23118,-118.34560,1
-The Wendell Dayton Sculpture Park (2 acres),34.24858,-118.36504,1
 Stonehurst Recreation Center (14 acres),34.24805,-118.37469,1
 "Hansen Dam Recreation Area (1,154 acres)",34.25811,-118.37368,1
 "Hansen Dam Recreation Area (1,154 acres)",34.25864,-118.37407,1
@@ -4526,8 +4059,6 @@ Stonehurst Recreation Center (14 acres),34.24805,-118.37469,1
 "Hansen Dam Recreation Area (1,154 acres)",34.26843,-118.40032,1
 "Hansen Dam Recreation Area (1,154 acres)",34.26912,-118.40090,1
 "Hansen Dam Recreation Area (1,154 acres)",34.27021,-118.40062,1
-Elmer Ave Green Street (1 acre),34.21201,-118.37686,1
-Elmer Ave Green Street (1 acre),34.21034,-118.37687,1
 Valley Plaza Park (18 acres),34.19045,-118.40140,1
 Valley Plaza Park (18 acres),34.18865,-118.39987,1
 Valley Plaza Park (18 acres),34.18940,-118.39987,1
@@ -4537,8 +4068,6 @@ Valley Plaza Park (15 acres),34.19755,-118.40100,1
 Valley Plaza Park (15 acres),34.19408,-118.40205,1
 Valley Plaza Park (15 acres),34.19755,-118.40241,1
 Hansen Dam Park (13 acres),34.26992,-118.39598,1
-Lopez Canyon Park (3 acres),34.28740,-118.40081,1
-Lopez Canyon Park (3 acres),34.28662,-118.39990,1
 The Bluffs at Hansen Dam (2 acres),34.27271,-118.39132,1
 Hansen Dam Aquatic Center (36 acres),34.27184,-118.39222,1
 Hansen Dam Aquatic Center (36 acres),34.27284,-118.38748,1
@@ -4570,8 +4099,6 @@ Orcas Park (16 acres),34.26925,-118.36703,1
 Orcas Park (16 acres),34.27240,-118.36784,1
 Orcas Park (16 acres),34.27138,-118.36934,1
 Orcas Park (16 acres),34.26969,-118.36588,1
-Fond Nature Preserve (35 acres),34.27684,-118.34163,1
-Fond Nature Preserve (35 acres),34.27366,-118.33965,1
 Oro Vista Park (7 acres),34.27065,-118.31614,1
 Oro Vista Park (7 acres),34.27075,-118.31686,1
 Oro Vista Park (7 acres),34.27194,-118.31584,1
@@ -4617,8 +4144,6 @@ Wildwood Canyon Park (578 acres),34.21308,-118.30398,1
 Wildwood Canyon Park (578 acres),34.21135,-118.30383,1
 Wildwood Canyon Park (578 acres),34.21216,-118.30451,1
 Skyline Motorway Welcome Garden (pocket park),34.19534,-118.29365,1
-Agave Path (pocket park),34.19945,-118.29227,1
-Agave Path (pocket park),34.19885,-118.29293,1
 Palm Ball Park (1 acre),34.19360,-118.29807,1
 "La Tuna Canyon Park (1,021 acres)",34.22143,-118.32301,1
 "La Tuna Canyon Park (1,021 acres)",34.22349,-118.32774,1
@@ -4648,7 +4173,6 @@ Stough Landfill Park (81 acres),34.20442,-118.31580,1
 Bel Aire Park (2 acres),34.20237,-118.31539,1
 Sunland Recreation Center (15 acres),34.26031,-118.32020,1
 Sunland Recreation Center (15 acres),34.26139,-118.32265,1
-Sunland Community Garden (pocket park),34.26008,-118.32827,1
 Villa Cabrini Park (6 acres),34.21540,-118.33695,1
 Verdugo Mountain Park (627 acres),34.22349,-118.32774,1
 Verdugo Mountain Park (627 acres),34.22100,-118.34837,1
@@ -4682,7 +4206,7 @@ George Izay Park (16 acres),34.17324,-118.31875,1
 George Izay Park (16 acres),34.17229,-118.31800,1
 Buena Vista Park (4 acres),34.15060,-118.32936,1
 Buena Vista Park (4 acres),34.15265,-118.32681,1
-Unnamed park (1 acre),34.15223,-118.32991,1
+Johnny Carson Park (1 acre),34.15223,-118.32991,1
 Johnny Carson Park (10 acres),34.15403,-118.32858,1
 Johnny Carson Park (10 acres),34.15532,-118.33012,1
 Johnny Carson Park (10 acres),34.15353,-118.33054,1
@@ -4699,9 +4223,6 @@ Verdugo Park (7 acres),34.16585,-118.34086,1
 Whitnall Highway Park South (5 acres),34.16232,-118.34291,1
 Whitnall Highway Park South (5 acres),34.16341,-118.34447,1
 Whitnall Highway Park South (5 acres),34.16430,-118.34496,1
-New York Park (pocket park),34.14883,-118.33758,1
-Stars Hollow (pocket park),34.14861,-118.33635,1
-Warner Bros. Jungle (3 acres),34.14923,-118.33463,1
 Abraham Lincoln Park (6 acres),34.16286,-118.33023,1
 Abraham Lincoln Park (6 acres),34.16375,-118.32965,1
 Hillpark Open Space (21 acres),34.11913,-118.34355,1
@@ -4709,15 +4230,6 @@ Hillpark Open Space (21 acres),34.11827,-118.34208,1
 Highland Camrose Park (1 acre),34.10838,-118.33722,1
 Highland Camrose Park (1 acre),34.10905,-118.33674,1
 Highland Camrose Park (1 acre),34.10966,-118.33659,1
-Lake Hollywood Open Space (398 acres),34.12829,-118.33997,1
-Lake Hollywood Open Space (398 acres),34.12416,-118.34187,1
-Lake Hollywood Open Space (398 acres),34.12695,-118.34126,1
-Lake Hollywood Open Space (398 acres),34.13205,-118.33791,1
-Lake Hollywood Open Space (398 acres),34.11610,-118.33350,1
-Lake Hollywood Open Space (398 acres),34.11794,-118.32676,1
-Lake Hollywood Open Space (398 acres),34.11610,-118.32968,1
-Lake Hollywood Open Space (398 acres),34.12005,-118.32683,1
-Lake Hollywood Open Space (398 acres),34.12663,-118.33080,1
 Lake Hollywood Park (3 acres),34.12674,-118.32642,1
 Camp Hollywoodland (13 acres),34.12479,-118.31400,1
 Camp Hollywoodland (13 acres),34.12707,-118.31649,1
@@ -4784,7 +4296,6 @@ Toyon Canyon Closed Landfill (94 acres),34.14738,-118.29816,1
 Mountain View Park (3 acres),34.15764,-118.31534,1
 Mountain View Park (3 acres),34.15840,-118.31527,1
 Mountain View Park (3 acres),34.15845,-118.31628,1
-Burbank Centennial Park (pocket park),34.18352,-118.30931,1
 Santa Anita Playlot (pocket park),34.17117,-118.31116,1
 COMPASS TREE PARK (pocket park),34.17174,-118.30927,1
 Robert R. Ovrom Park (1 acre),34.17637,-118.30373,1
@@ -4812,7 +4323,6 @@ North Atwater Park (8 acres),34.13131,-118.27182,1
 North Atwater Park (8 acres),34.13264,-118.27360,1
 North Atwater Park (8 acres),34.13334,-118.27181,1
 North Atwater Park (8 acres),34.13341,-118.27273,1
-Griffith-Riverside Pay Tennis Facility (pocket park),34.11633,-118.27047,1
 Bond Park (1 acre),34.12269,-118.26949,1
 Sunnynook Park (2 acres),34.11390,-118.26639,1
 Sunnynook Park (2 acres),34.11539,-118.26767,1
@@ -4835,7 +4345,7 @@ Brand Park (12 acres),34.18239,-118.27772,1
 Pelanconi Park (3 acres),34.16228,-118.28221,1
 Pelanconi Park (3 acres),34.16397,-118.28172,1
 Pelanconi Park (3 acres),34.16363,-118.28039,1
-Unnamed dog park (1 acre),34.15551,-118.28574,1
+Griffith Park (1 acre),34.15551,-118.28574,1
 Brand Park (652 acres),34.18180,-118.27500,1
 Brand Park (652 acres),34.18236,-118.27498,1
 Brand Park (652 acres),34.18082,-118.27504,1
@@ -4943,9 +4453,7 @@ Deukmejian Wilderness Park (729 acres),34.26405,-118.25666,1
 Two Strike Park (8 acres),34.23349,-118.23741,1
 Two Strike Park (8 acres),34.23220,-118.23518,1
 Two Strike Park (8 acres),34.23377,-118.23516,1
-Crescenta Commons (pocket park),34.23022,-118.23517,1
 Pickens Canyon Park (pocket park),34.21901,-118.23116,1
-Foley Field (pocket park),34.21164,-118.23036,1
 Oakmont View Park (1 acre),34.20067,-118.24294,1
 Catalina Verdugo Adobe Park (1 acre),34.18001,-118.23294,1
 Bachman Open Space (8 acres),34.17517,-118.23657,1
@@ -4962,10 +4470,8 @@ Glendale Heritage Garden (pocket park),34.14499,-118.24442,1
 Maple Park (4 acres),34.13907,-118.24627,1
 Maple Park (4 acres),34.13815,-118.24513,1
 Maple Park (4 acres),34.13906,-118.24414,1
-Palmer Park Community Garden (pocket park),34.13197,-118.24710,1
 Palmer Park (3 acres),34.13141,-118.24875,1
 Palmer Park (3 acres),34.13258,-118.24773,1
-The Green (pocket park),34.14411,-118.25665,1
 Maryland Avenue Park (pocket park),34.13638,-118.25358,1
 Cerritos Park (1 acre),34.12333,-118.25388,1
 Cerritos Park (1 acre),34.12387,-118.25504,1
@@ -4981,9 +4487,7 @@ Polygon Open Space (29 acres),34.16089,-118.23086,1
 Polygon Open Space (29 acres),34.16374,-118.22705,1
 Mayors Bicentennial Park (5 acres),34.17174,-118.22181,1
 Mayors Bicentennial Park (5 acres),34.17517,-118.22104,1
-Bella Park (pocket park),34.16451,-118.21666,1
 Rancho San Rafael Tennis Courts (pocket park),34.16604,-118.21710,1
-Amable Park (pocket park),34.16363,-118.22183,1
 Glenoaks Park (3 acres),34.15138,-118.20971,1
 Glenoaks Park (3 acres),34.15171,-118.20904,1
 Glenoaks Park (3 acres),34.15217,-118.21025,1
@@ -5049,7 +4553,6 @@ Yosemite Recreation Center (10 acres),34.13048,-118.20789,1
 Yosemite Recreation Center (10 acres),34.13069,-118.20706,1
 Yosemite Recreation Center (10 acres),34.13208,-118.20707,1
 Yosemite Recreation Center (10 acres),34.13369,-118.20819,1
-Sycamore Glen (2 acres),34.12683,-118.21033,1
 Cleland Avenue Bicentennial Park (1 acre),34.11399,-118.21196,1
 Heidelberg Park (19 acres),34.10992,-118.21130,1
 Heidelberg Park (19 acres),34.10857,-118.21374,1
@@ -5144,11 +4647,6 @@ Cherry Canyon Park (137 acres),34.19606,-118.21099,1
 Cherry Canyon Park (137 acres),34.19562,-118.21043,1
 Memorial Park (3 acres),34.20692,-118.20525,1
 Memorial Park (3 acres),34.20720,-118.20467,1
-Descanso Gardens (93 acres),34.20057,-118.21554,1
-Descanso Gardens (93 acres),34.20320,-118.21571,1
-Descanso Gardens (93 acres),34.20335,-118.21036,1
-Descanso Gardens (93 acres),34.20293,-118.20933,1
-Descanso Gardens (93 acres),34.20376,-118.21134,1
 Glenhaven Park (pocket park),34.20960,-118.22040,1
 Mayor's Discovery Park (3 acres),34.21143,-118.21575,1
 Montrose Community Park (15 acres),34.20054,-118.22718,1
@@ -5157,9 +4655,6 @@ Glorietta Park (9 acres),34.18746,-118.22685,1
 Glorietta Park (9 acres),34.18749,-118.22592,1
 Glorietta Park (9 acres),34.18847,-118.22624,1
 Glorietta Park (9 acres),34.18920,-118.22687,1
-La Cañada Irrigation District Open Space (126 acres),34.24206,-118.22414,1
-Casa Del Caballero (1 acre),34.19546,-118.11450,1
-Casa Del Caballero (1 acre),34.19605,-118.11438,1
 Rubio Canyon (43 acres),34.19977,-118.12160,1
 Rubio Canyon (43 acres),34.20260,-118.12192,1
 Rubio Canyon (43 acres),34.20328,-118.12229,1
@@ -5174,8 +4669,6 @@ Rubio Canyon (43 acres),34.20298,-118.11779,1
 MRCA Open Space (3 acres),34.19910,-118.12083,1
 MRCA Open Space (3 acres),34.19831,-118.12008,1
 MRCA Open Space (3 acres),34.19938,-118.12016,1
-Mount Lowe Park (2 acres),34.19624,-118.12846,1
-Mount Lowe Park (2 acres),34.19834,-118.12616,1
 The Cobb Estate (40 acres),34.20390,-118.12830,1
 The Cobb Estate (40 acres),34.20623,-118.12649,1
 The Cobb Estate (40 acres),34.20403,-118.13058,1
@@ -5187,12 +4680,10 @@ Charles S. Farnsworth Park (15 acres),34.19978,-118.13286,1
 Charles S. Farnsworth Park (15 acres),34.20133,-118.13205,1
 Charles S. Farnsworth Park (15 acres),34.19957,-118.13219,1
 Charles S. Farnsworth Park (15 acres),34.20050,-118.13101,1
-Angelus Mountain Center (6 acres),34.20931,-118.14053,1
 Millard Canyon Open Space (13 acres),34.21309,-118.15990,1
 Millard Canyon Open Space (13 acres),34.21157,-118.16146,1
 Millard Canyon Open Space (13 acres),34.21033,-118.16210,1
 Millard Canyon Open Space (13 acres),34.21104,-118.16185,1
-LA County Open Space (7 acres),34.21033,-118.16210,1
 Hahamongna Watershed Natural Park (289 acres),34.18516,-118.17287,1
 Hahamongna Watershed Natural Park (289 acres),34.18579,-118.17668,1
 Hahamongna Watershed Natural Park (289 acres),34.18650,-118.17809,1
@@ -5229,7 +4720,6 @@ Brookside Park (32 acres),34.15187,-118.16341,1
 Brookside Park (32 acres),34.15332,-118.16321,1
 Brookside Park (32 acres),34.15444,-118.16346,1
 Brookside Park (32 acres),34.15688,-118.16511,1
-Sculpture garden (4 acres),34.14589,-118.16059,1
 Defenders Park (2 acres),34.14557,-118.16082,1
 Defenders Park (2 acres),34.14536,-118.16279,1
 Defenders Park (pocket park),34.14585,-118.16128,1
@@ -5256,7 +4746,6 @@ South Pasadena Library Park (2 acres),34.11424,-118.15517,1
 South Pasadena Library Park (2 acres),34.11483,-118.15633,1
 Legion Park (1 acre),34.12182,-118.15045,1
 Legion Park (1 acre),34.12262,-118.15044,1
-Storrier Stearns Japanese Garden (1 acre),34.12829,-118.15539,1
 Grevelia Pocket Park (pocket park),34.11887,-118.15514,1
 Arlington Garden (2 acres),34.12829,-118.15471,1
 Singer Park (3 acres),34.13471,-118.15563,1
@@ -5275,8 +4764,6 @@ Garfield Park (8 acres),34.11758,-118.14569,1
 Garfield Park (8 acres),34.11883,-118.14603,1
 Eddie Park (1 acre),34.10900,-118.14217,1
 Eddie Park (1 acre),34.10945,-118.14142,1
-Sidney F. Tyler Park (pocket park),34.13388,-118.13239,1
-Sidney F. Tyler Park (pocket park),34.13275,-118.13237,1
 Playhouse Village Park (1 acre),34.14763,-118.13611,1
 Playhouse Village Park (1 acre),34.14784,-118.13683,1
 Playhouse Village Park (1 acre),34.14802,-118.13548,1
@@ -5303,54 +4790,26 @@ Grant Park (2 acres),34.14198,-118.12586,1
 Grant Park (2 acres),34.14205,-118.12462,1
 Grant Park (2 acres),34.14253,-118.12512,1
 Tournament Park (1 acre),34.13344,-118.12529,1
-Throop Memorial Garden (pocket park),34.13696,-118.12538,1
-Garden of the Associates (pocket park),34.13735,-118.12502,1
 Lacy Park (27 acres),34.11897,-118.12421,1
 Lacy Park (27 acres),34.12149,-118.12228,1
 Lacy Park (27 acres),34.12154,-118.12301,1
 Lacy Park (27 acres),34.11984,-118.12500,1
 Rose Garden (pocket park),34.11896,-118.12422,1
-Old Mill Garden and Arboretum (1 acre),34.11976,-118.12723,1
 Plantain Court (pocket park),34.12762,-118.11642,1
-Japanese Garden (10 acres),34.12515,-118.11530,1
-Japanese Garden (10 acres),34.12614,-118.11656,1
-Japanese Garden (10 acres),34.12633,-118.11528,1
-Japanese Garden (10 acres),34.12705,-118.11644,1
-"The Huntington Library, Art Collections, and Botanical Gardens (208 acres)",34.12434,-118.11048,1
-"The Huntington Library, Art Collections, and Botanical Gardens (208 acres)",34.12359,-118.11495,1
-"The Huntington Library, Art Collections, and Botanical Gardens (208 acres)",34.12766,-118.10957,1
-"The Huntington Library, Art Collections, and Botanical Gardens (208 acres)",34.13264,-118.11707,1
-"The Huntington Library, Art Collections, and Botanical Gardens (208 acres)",34.13272,-118.11322,1
-Desert Garden (12 acres),34.12477,-118.11059,1
-Desert Garden (12 acres),34.12755,-118.11010,1
-Desert Garden (12 acres),34.12745,-118.11085,1
 Celebration Garden (pocket park),34.12737,-118.11116,1
 Palm Garden (3 acres),34.12660,-118.11151,1
 Palm Garden (3 acres),34.12691,-118.11032,1
 Library Lawn (pocket park),34.12711,-118.11229,1
-Jungle Garden (2 acres),34.12577,-118.11210,1
-Jungle Garden (2 acres),34.12576,-118.11276,1
-Jungle Garden (2 acres),34.12634,-118.11142,1
 San Marino Community Center (pocket park),34.11897,-118.11361,1
-Subtropical Garden (4 acres),34.12546,-118.11370,1
-Subtropical Garden (4 acres),34.12576,-118.11276,1
-Subtropical Garden (4 acres),34.12605,-118.11359,1
-Subtropical Garden (4 acres),34.12603,-118.11436,1
-Subtropical Garden (4 acres),34.12508,-118.11524,1
-Australian Garden (6 acres),34.12416,-118.11304,1
-Australian Garden (6 acres),34.12547,-118.11325,1
-Australian Garden (6 acres),34.12518,-118.11474,1
 Rose Garden (1 acre),34.12603,-118.11460,1
 Rose Garden (1 acre),34.12651,-118.11392,1
-Del Mar Field (3 acres),34.12065,-118.09995,1
-Tennis Courts (1 acre),34.12779,-118.10015,1
-Unnamed park (5 acres),34.14028,-118.08604,1
+Eaton Blanche Park (5 acres),34.14028,-118.08604,1
 Victory Park (22 acres),34.15947,-118.09545,1
 Victory Park (22 acres),34.16015,-118.09432,1
 Victory Park (22 acres),34.16120,-118.09389,1
 Victory Park (22 acres),34.16162,-118.09744,1
 Viña Vieja Park (7 acres),34.15841,-118.08723,1
-Vina Vieja Park (2 acres),34.15697,-118.08638,1
+Viña Vieja Park (2 acres),34.15697,-118.08638,1
 Gwinn Park (3 acres),34.15759,-118.08811,1
 Gwinn Park (3 acres),34.15843,-118.08786,1
 Eaton Sunnyslope Park (2 acres),34.15861,-118.08917,1
@@ -5391,9 +4850,6 @@ LA County Fire Open Space (21 acres),34.20282,-118.08270,1
 LA County Fire Open Space (21 acres),34.20101,-118.08070,1
 LA County Fire Open Space (21 acres),34.20282,-118.08196,1
 Bailey Canyon Wilderness Park (71 acres),34.17438,-118.06218,1
-Kinneloa Irrigation District Open Space (127 acres),34.17899,-118.07897,1
-Kinneloa Irrigation District Open Space (127 acres),34.17842,-118.07922,1
-Kinneloa Irrigation District Open Space (127 acres),34.18002,-118.07894,1
 Hamilton Park (7 acres),34.16437,-118.07403,1
 Michillinda Park (2 acres),34.13087,-118.06952,1
 Michillinda Park (2 acres),34.13075,-118.07112,1
@@ -5402,3 +4858,182 @@ Tripolis Park (pocket park),34.12818,-118.06058,1
 "Sierra Madre Historical Wilderness Area (1,167 acres)",34.20260,-118.06526,1
 "Sierra Madre Historical Wilderness Area (1,167 acres)",34.20854,-118.06423,1
 "Sierra Madre Historical Wilderness Area (1,167 acres)",34.20352,-118.06524,1
+Seaside Lagoon Park (4 acres),33.84385,-118.39375,1
+Seaside Lagoon Park (4 acres),33.84489,-118.39535,1
+Seaside Lagoon Park (4 acres),33.84513,-118.39444,1
+Grandview Park (17 acres),33.79091,-118.38317,1
+Grandview Park (17 acres),33.79352,-118.38199,1
+Palm Park (11 acres),34.19450,-118.29726,1
+Palm Park (11 acres),34.19474,-118.29917,1
+Palm Park (11 acres),34.19409,-118.29915,1
+Palm Park (11 acres),34.19356,-118.29889,1
+Palm Park (11 acres),34.19608,-118.29777,1
+Highland Camrose Park (71 acres),34.10849,-118.33721,1
+Highland Camrose Park (71 acres),34.10900,-118.33678,1
+Highland Camrose Park (71 acres),34.10966,-118.33659,1
+Highland Camrose Park (71 acres),34.11120,-118.33637,1
+Santa Susana Pass State Historic Park (683 acres),34.24945,-118.62592,1
+Santa Susana Pass State Historic Park (683 acres),34.24950,-118.61983,1
+Santa Susana Pass State Historic Park (683 acres),34.25122,-118.63263,1
+Santa Susana Pass State Historic Park (683 acres),34.25305,-118.63142,1
+Santa Susana Pass State Historic Park (683 acres),34.25414,-118.62804,1
+Santa Susana Pass State Historic Park (683 acres),34.25504,-118.62804,1
+Santa Susana Pass State Historic Park (683 acres),34.25657,-118.62803,1
+Santa Susana Pass State Historic Park (683 acres),34.25671,-118.61484,1
+Santa Susana Pass State Historic Park (683 acres),34.25913,-118.62112,1
+Santa Susana Pass State Historic Park (683 acres),34.25866,-118.62067,1
+Santa Susana Pass State Historic Park (683 acres),34.25865,-118.61969,1
+Santa Susana Pass State Historic Park (683 acres),34.25738,-118.62796,1
+Santa Susana Pass State Historic Park (683 acres),34.26008,-118.62205,1
+Santa Susana Pass State Historic Park (683 acres),34.25959,-118.62157,1
+Santa Susana Pass State Historic Park (683 acres),34.26029,-118.61489,1
+Santa Susana Pass State Historic Park (683 acres),34.26060,-118.63188,1
+Santa Susana Pass State Historic Park (683 acres),34.26136,-118.61669,1
+Santa Susana Pass State Historic Park (683 acres),34.26157,-118.61579,1
+Santa Susana Pass State Historic Park (683 acres),34.26142,-118.61504,1
+Santa Susana Pass State Historic Park (683 acres),34.26249,-118.61522,1
+Santa Susana Pass State Historic Park (683 acres),34.26246,-118.61693,1
+Santa Susana Pass State Historic Park (683 acres),34.26401,-118.61711,1
+Santa Susana Pass State Historic Park (683 acres),34.26401,-118.61848,1
+Santa Susana Pass State Historic Park (683 acres),34.26078,-118.62273,1
+Santa Susana Pass State Historic Park (683 acres),34.26121,-118.62345,1
+Santa Susana Pass State Historic Park (683 acres),34.26176,-118.62407,1
+Santa Susana Pass State Historic Park (683 acres),34.26420,-118.63257,1
+Santa Susana Pass State Historic Park (683 acres),34.26504,-118.63260,1
+Santa Susana Pass State Historic Park (683 acres),34.26563,-118.63262,1
+Santa Susana Pass State Historic Park (683 acres),34.26791,-118.61823,1
+Santa Susana Pass State Historic Park (683 acres),34.26924,-118.63188,1
+Santa Susana Pass State Historic Park (683 acres),34.27081,-118.61744,1
+Santa Susana Pass State Historic Park (683 acres),34.27228,-118.62349,1
+Santa Susana Pass State Historic Park (683 acres),34.27113,-118.61680,1
+Santa Susana Pass State Historic Park (683 acres),34.27177,-118.61829,1
+Santa Susana Pass State Historic Park (683 acres),34.27258,-118.61947,1
+Santa Susana Pass State Historic Park (683 acres),34.27243,-118.62196,1
+Woods Avenue Park (pocket park),34.01888,-118.15943,1
+River Pocket Park (pocket park),33.96327,-118.17185,1
+Pío Pico State Historic Park (6 acres),33.99304,-118.07078,1
+Pío Pico State Historic Park (6 acres),33.99424,-118.07065,1
+Clutter's Park (4 acres),33.93129,-118.41597,1
+Clutter's Park (4 acres),33.93086,-118.41356,1
+Clutter's Park (4 acres),33.93086,-118.41214,1
+Little Green Acres Park (pocket park),33.94169,-118.29161,1
+Eagle Rock Hillside Park (30 acres),34.14722,-118.21618,1
+Eagle Rock Hillside Park (30 acres),34.14726,-118.21385,1
+Levitt Park (1 acre),33.76882,-118.36422,1
+Calbrisas Park (pocket park),33.80188,-118.18069,1
+Gladys Jean Wesson Park (pocket park),34.03351,-118.34054,1
+Moon Canyon Park (4 acres),34.10722,-118.21283,1
+Moon Canyon Park (4 acres),34.10777,-118.21249,1
+Moon Canyon Park (4 acres),34.10772,-118.21454,1
+Moon Canyon Park (4 acres),34.10837,-118.21390,1
+Gothic Rinaldi Park (4 acres),34.27742,-118.48226,1
+Gothic Rinaldi Park (4 acres),34.27862,-118.48067,1
+Willow Springs Park (47 acres),33.80654,-118.18057,1
+Willow Springs Park (47 acres),33.80766,-118.17642,1
+Willow Springs Park (47 acres),33.80699,-118.17643,1
+Willow Springs Park (47 acres),33.81016,-118.17875,1
+Willow Springs Park (47 acres),33.81152,-118.17880,1
+Skate Park (2 acres),34.11713,-118.16651,1
+Skate Park (2 acres),34.11753,-118.16593,1
+Ken Genser Square (pocket park),34.01140,-118.49141,1
+Ken Genser Square (pocket park),34.01176,-118.49228,1
+Camden Park (pocket park),34.10711,-118.13859,1
+Chatsworth Oaks Park (3 acres),34.24007,-118.62856,1
+Mount Olympus Park (9 acres),34.08383,-118.21148,1
+Mount Olympus Park (9 acres),34.08528,-118.20954,1
+Tarbox Park (pocket park),33.72121,-118.06777,1
+Poly High Gateway Park (pocket park),33.78987,-118.18502,1
+Poly High Gateway Park (pocket park),33.78986,-118.18116,1
+Hugo Reid Park (5 acres),34.13946,-118.06753,1
+Rocky Peak Park (825 acres),34.31410,-118.64772,1
+Rocky Peak Park (825 acres),34.29588,-118.63375,1
+Rocky Peak Park (825 acres),34.30171,-118.64165,1
+Rocky Peak Park (825 acres),34.31574,-118.63226,1
+Rocky Peak Park (825 acres),34.31828,-118.63220,1
+Rocky Peak Park (825 acres),34.31751,-118.64940,1
+Rocky Peak Park (825 acres),34.32115,-118.63843,1
+Los Angeles Riverfront Park (6 acres),34.15909,-118.45769,1
+Los Angeles Riverfront Park (6 acres),34.16113,-118.46369,1
+Los Angeles Riverfront Park (6 acres),34.16132,-118.46503,1
+Los Angeles Riverfront Park (6 acres),34.16134,-118.46588,1
+Los Angeles Riverfront Park (6 acres),34.14393,-118.40094,1
+Los Angeles Riverfront Park (6 acres),34.14449,-118.39937,1
+Los Angeles Riverfront Park (6 acres),34.14340,-118.40506,1
+Los Angeles Riverfront Park (6 acres),34.14456,-118.39766,1
+Wallace Ranch Park (pocket park),33.77121,-118.38278,1
+Lookout Park (pocket park),33.75214,-118.11462,1
+Vets Park Paddle Tennis (2 acres),34.00998,-118.40536,1
+Saint Charles Place Park (2 acres),34.04289,-118.33205,1
+Riviera Park (pocket park),33.81186,-118.38345,1
+Walnut Street Park (pocket park),33.87570,-118.26842,1
+Bi-Centennial Park (pocket park),33.85704,-118.39422,1
+Carriage Crest Park (5 acres),33.80948,-118.28497,1
+Carriage Crest Park (5 acres),33.80888,-118.28469,1
+Centinela Adobe Park (1 acre),33.96717,-118.37248,1
+Friendship Mini Park (pocket park),33.82854,-118.24085,1
+Aubrey E. Austin Jr. Park and North Jetty (1 acre),33.96549,-118.45618,1
+Aubrey E. Austin Jr. Park and North Jetty (1 acre),33.96696,-118.45314,1
+Aubrey E. Austin Jr. Park and North Jetty (1 acre),33.96749,-118.45286,1
+Avenue 57 Pocket Park (pocket park),34.10385,-118.19240,1
+Heritage Square (8 acres),34.08612,-118.21276,1
+Rio Vista Park (5 acres),33.99174,-118.09575,1
+Water Conservation Park (2 acres),34.04955,-118.11199,1
+Water Conservation Park (2 acres),34.05066,-118.11267,1
+Obregon Park (1 acre),34.01700,-118.06096,1
+Obregon Park (1 acre),34.01779,-118.06225,1
+A.J. Padelford Park (2 acres),33.87746,-118.07974,1
+A.J. Padelford Park (2 acres),33.87678,-118.07812,1
+Milton & Harriet Goldberg Recreation Area (pocket park),34.15929,-118.06468,1
+Franklin Ivar Park (1 acre),34.10544,-118.32898,1
+Franklin Ivar Park (1 acre),34.10616,-118.32867,1
+Vermont Miracle Park (pocket park),33.96539,-118.29125,1
+South Victoria Avenue Park (pocket park),33.97953,-118.33236,1
+11th Avenue Park (pocket park),33.98403,-118.32940,1
+Drum Barracks Park (pocket park),33.78417,-118.25896,1
+Orthopedic Hospital Universal Access Playground (pocket park),34.02716,-118.27358,1
+Mira Vista Park (pocket park),34.20876,-118.23122,1
+Park Learning Grove County Park (pocket park),33.82630,-118.29692,1
+Arbor Street Park (pocket park),33.84335,-118.19092,1
+Santa Cruz Park (2 acres),33.76696,-118.19633,1
+Santa Cruz Park (2 acres),33.76713,-118.19734,1
+Santa Cruz Park (2 acres),33.76702,-118.19499,1
+Overlook Park (Naples Plaza) (pocket park),33.75278,-118.11745,1
+Overlook Park (Naples Plaza) (pocket park),33.75302,-118.11820,1
+Craftsman Village Park (pocket park),33.77793,-118.17744,1
+NAACP Freedom Park (1 acre),33.79854,-118.18059,1
+NAACP Freedom Park (1 acre),33.79827,-118.17858,1
+Barber Park (pocket park),33.87492,-118.09071,1
+Rainbow Canyon Park (5 acres),34.09860,-118.21143,1
+Rainbow Canyon Park (5 acres),34.10126,-118.21387,1
+Elk Mini Park (pocket park),34.14168,-118.24567,1
+Vista Catalina Park (pocket park),33.73234,-118.34738,1
+Triangle Park (pocket park),34.04087,-118.08177,1
+Sanchez Adobe Park (2 acres),34.02488,-118.08590,1
+Veterans & Ladies Auxiliary Park (pocket park),34.00061,-118.07720,1
+Veterans & Ladies Auxiliary Park (pocket park),34.00114,-118.07870,1
+Raymond Arbor Park (pocket park),33.79130,-118.16440,1
+Olney Park (pocket park),34.07289,-118.08159,1
+Angelus Park (pocket park),34.05474,-118.08712,1
+Arts District Park (pocket park),34.04177,-118.23517,1
+Marina Pacifica Park (1 acre),33.76074,-118.11970,1
+Gemmrig Park (2 acres),33.82784,-118.09045,1
+Gumbiner Park (1 acre),33.77508,-118.18040,1
+Rancho Cienega Sports Center Park (29 acres),34.02453,-118.35353,1
+Via Del Rey Park (pocket park),34.11176,-118.15970,1
+San Fernando Road Park (pocket park),34.29538,-118.45481,1
+Via Del Rey/Camino Verde Park (pocket park),34.09875,-118.16934,1
+Vermont Gage Park (pocket park),33.98220,-118.29150,1
+Louis and William J. Teuchert Park (pocket park),33.78753,-118.31127,1
+Hidden Hills Demonstration Gardens (1 acre),34.17167,-118.65972,1
+Lummis Public Forest Park (pocket park),34.09374,-118.20712,1
+Edgington Park (pocket park),33.98109,-118.45956,1
+South Palos Verdes Street Park (pocket park),33.74175,-118.28138,1
+Senator Bill Greene Memorial Park (pocket park),33.98927,-118.28269,1
+Keswick Park (pocket park),34.21038,-118.39765,1
+Butterfly Garden Park (1 acre),33.88746,-118.11084,1
+Reflections Mini Park (pocket park),33.83682,-118.27831,1
+Lockhaven Center Playground (pocket park),33.93386,-118.33937,1
+21st to Hill Mini Park (1 acre),33.79536,-118.20407,1
+Marina del Rey Pocket Park (pocket park),33.97626,-118.45957,1
+York Boulevard Pocket Park (pocket park),34.12148,-118.20690,1
+Pio Pico Library Pocket Park (pocket park),34.05979,-118.30766,1

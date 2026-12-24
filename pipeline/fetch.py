@@ -14,8 +14,8 @@ BBOX = (-118.70, 33.70, -118.06, 34.345)
 
 COLS = {
     "transportation/segment": ["id", "names", "subtype", "class", "subclass", "connectors", "access_restrictions", "road_flags", "geometry"],
-    "places/place": ["id", "names", "brand", "categories", "taxonomy", "basic_category", "confidence", "operating_status", "addresses", "geometry"],
-    "base/land_use": ["id", "names", "subtype", "class", "geometry"],
+    "places/place": ["id", "names", "brand", "categories", "taxonomy", "basic_category", "confidence", "operating_status", "websites", "addresses", "geometry"],
+    "base/land_use": ["id", "names", "subtype", "class", "source_tags", "geometry"],
     "base/water": ["id", "names", "subtype", "class", "geometry"],
     "base/infrastructure": ["id", "names", "subtype", "class", "geometry"],
     "divisions/division": ["id", "names", "subtype", "class", "geometry"],
@@ -23,6 +23,11 @@ COLS = {
 }
 GTFS = {"rail": "https://gitlab.com/LACMTA/gtfs_rail/-/raw/master/gtfs_rail.zip",
         "bus": "https://gitlab.com/LACMTA/gtfs_bus/-/raw/master/gtfs_bus.zip"}
+
+# California Protected Areas Database (who may enter each public parcel) and CAL FIRE's public land ownership,
+# from the open copy that Source Cooperative keeps on S3
+CPAD = "https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/cboettig/cpad/"
+PUBLIC_LAND = {"cpad": "cpad-2025b-holdings.parquet", "own": "ca-land-ownership-2026.parquet"}
 
 def main(raw):
     os.makedirs(raw, exist_ok=True)
@@ -38,6 +43,8 @@ def main(raw):
         tab = d.to_table(columns=[c for c in cols if c in d.schema.names], filter=f)
         pq.write_table(tab, out)
         print(typ, tab.num_rows, f"{time.time()-t:.0f}s", flush=True)
+    for k, u in PUBLIC_LAND.items():
+        if not os.path.exists(f"{raw}/{k}.parquet"): urllib.request.urlretrieve(CPAD + u, f"{raw}/{k}.parquet")
     for k, u in GTFS.items():
         if os.path.exists(f"{raw}/{k}/stops.txt"): continue
         urllib.request.urlretrieve(u, f"{raw}/{k}.zip")
