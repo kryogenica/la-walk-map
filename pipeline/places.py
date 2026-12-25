@@ -5,7 +5,7 @@ Writes sets/<id>.csv (name,lat,lon,count), directory.csv, shapes.json and hoods.
 import csv, json, os, re, sys, time
 from collections import Counter, defaultdict
 import duckdb, numpy as np, shapely
-import busy, gyms
+import busy, coffee, gyms
 from scipy.spatial import cKDTree
 from access import Access
 from graph import W, S, E, N, MX, MY, UNIT, to_xy, quant
@@ -112,10 +112,10 @@ def main(raw, out):
         print(f"{name:12s}{len(rows):6d}", flush=True)
 
     P = db.sql(f"""select names.primary, geometry, basic_category, taxonomy."primary", coalesce(brand.names.primary,''), confidence,
-        coalesce(addresses[1].freeform,''), coalesce(addresses[1].locality,'') from '{raw}/place.parquet'
+        coalesce(addresses[1].freeform,''), coalesce(addresses[1].locality,''), coalesce(websites[1],'') from '{raw}/place.parquet'
         where names.primary is not null and confidence >= .6 and coalesce(operating_status,'open')='open' order by confidence desc, id""").fetchall()
     g = shapely.get_coordinates(shapely.from_wkb([bytes(r[1]) for r in P]))
-    P = [dict(n=r[0].strip(), lat=g[i, 1], lon=g[i, 0], bc=r[2], tax=r[3], brand=r[4], conf=r[5], addr=r[6], city=r[7]) for i, r in enumerate(P)]
+    P = [dict(n=r[0].strip(), lat=g[i, 1], lon=g[i, 0], bc=r[2], tax=r[3], brand=r[4], conf=r[5], addr=r[6], city=r[7], web=r[8]) for i, r in enumerate(P)]
     tri = lambda ps: [(p["n"], p["lat"], p["lon"]) for p in ps]
 
     chain = re.compile(rf"^({CHAINS})\b", re.I)
@@ -123,7 +123,8 @@ def main(raw, out):
     mk = [(m.group(1).lower(), p) for p in P if p["tax"] in GROCERY and not bad.search(p["n"])
           and (m := chain.match(p["n"]) or chain.match(p["brand"]))]
     save("supermarkets", [r[:3] for r in dedupe([(p["n"], p["lat"], p["lon"], c) for c, p in mk], 220, key=lambda r: r[3])])
-    save("coffee", dedupe(tri(p for p in P if p["bc"] == "coffee_shop" and p["conf"] >= .75), 120))
+    cups = [p for p in P if p["bc"] == "coffee_shop" and p["conf"] >= .75 and W < p["lon"] < E and S < p["lat"] < N]
+    cups, _ = coffee.shops(cups, lambda a, b: float(np.hypot(*np.subtract(xy(a["lon"], a["lat"]), xy(b["lon"], b["lat"]))))); save("coffee", dedupe(tri(cups), 120))
     # listings named after the branch ("DOWNEY-FIRESTONE") come from the chain itself; other names under the brand are mistakes
     la = [p for p in P if p["bc"] == "gym" and p["conf"] >= .7 and re.match(r"\d", p["addr"])
           and (re.match("la fitness", p["n"], re.I) or p["brand"] == "LA Fitness" and p["n"].isupper())]

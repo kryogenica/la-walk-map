@@ -16,9 +16,9 @@ It's free, there's nothing to install, and it works on a phone.
 
 Click anywhere on the map. You get that spot's score, the nearest place of each kind and how long the walk takes. The black lines are the actual routes.
 
-![A spot in Los Feliz scoring 69, with black walking routes to a supermarket, a park and a train station, and the walking times listed beside it](docs/images/spot.jpg)
+![A spot in Los Feliz scoring 68, with black walking routes to a supermarket, a park and a train station, and the walking times listed beside it](docs/images/spot.jpg)
 
-This spot in Los Feliz scores 69. A supermarket is 9 minutes away and the train is 11, but the nearest LA Fitness is a 45-minute walk, so gyms add nothing.
+This spot in Los Feliz scores 68. A supermarket is 9 minutes away and the train is 11, but the nearest LA Fitness is a 45-minute walk, so gyms add nothing.
 
 Walks follow real streets and paths, not a straight line, so a freeway or a hillside in the way counts against a place.
 
