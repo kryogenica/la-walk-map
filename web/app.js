@@ -16,17 +16,18 @@ const STARTERS = [
   { id: "rail", name: "Metro rail entrances", unit: "entrances", good: 6, max: 20, k: 1 },
   { id: "bus", name: "Frequent bus stops", unit: "stops", good: 4, max: 12, k: 1 },
   { id: "parks", name: "Parks", unit: "ways in", good: 5, max: 20, k: 1 },
-  { id: "hikes", name: "Trailheads", unit: "trailheads", good: 15, max: 45, k: 1 }];
-const FIELDS = ["name", "unit", "w", "good", "max", "k", "must", "on", "show", "base", "order", "added", "removed", "kinds"];
+  { id: "hikes", name: "Trailheads", unit: "trailheads", good: 15, max: 45, k: 1 },
+  { id: "parking", name: "Street parking", unit: "spaces", good: 0, max: 0, k: 1, kinds: ["free", "permit"], far: 200 }];  // not a walk: see the parking section
+const FIELDS = ["name", "unit", "w", "good", "max", "k", "must", "on", "show", "base", "order", "added", "removed", "kinds", "far"];
 /* Kinds a starter list is split into, to tick in the category's own tab; the ids are the first column of its CSV (pipeline/gyms.py, busy.py). */
-const KINDS = { shops: [["Levels", [["major", "Busiest, like Old Pasadena or Abbot Kinney"], ["busy", "Busy, like Echo Park or Belmont Shore"], ["local", "Smaller strips, and the edges of the busy ones"]]]], gyms: [
+const KINDS = { parking: [["Count these", [["free", "Free curb spaces"], ["permit", "Permit streets, for when you live there"], ["meter", "Metered spaces"]]]], shops: [["Levels", [["major", "Busiest, like Old Pasadena or Abbot Kinney"], ["busy", "Busy, like Echo Park or Belmont Shore"], ["local", "Smaller strips, and the edges of the busy ones"]]]], gyms: [
   ["Budget", [["planet", "Planet Fitness"], ["crunch", "Crunch Fitness"], ["eos", "EōS Fitness"], ["fitness19", "Fitness 19"], ["chuze", "Chuze Fitness"], ["blink", "Blink Fitness"]]],
   ["Mid-range", [["la-fitness", "LA Fitness"], ["24hour", "24 Hour Fitness"], ["ymca", "YMCA"], ["anytime", "Anytime Fitness"], ["golds", "Gold’s Gym"], ["ufc", "UFC Gym"], ["snap", "Snap Fitness"], ["powerhouse", "Powerhouse"], ["worldgym", "World Gym"], ["curves", "Curves"]]],
   ["Premium", [["equinox", "Equinox"], ["johnreed", "John Reed"], ["clubstudio", "Club Studio"], ["bay", "Bay Club"]]],
   ["Independent", [["independent", "Mom and pop gyms"], ["private", "Private and personal training"], ["studio", "Yoga, pilates and boxing studios"]]],
   ["Class chains", [["orangetheory", "Orangetheory"], ["f45", "F45"], ["barrys", "Barry’s"], ["crossfit", "CrossFit"], ["clubpilates", "Club Pilates"], ["purebarre", "Pure Barre"], ["corepower", "CorePower Yoga"], ["solidcore", "[solidcore]"], ["cycling", "Cycling and rowing"], ["boxing", "Boxing"]]]] };
 const kindName = id => Object.values(KINDS).flat().flatMap(g => g[1]).find(k => k[0] === id)?.[1];
-const KINDTEXT = { shops: ["How busy", "Streets and centers packed with restaurants, bars and shops. The nearest one at a level you tick is scored."], gyms: ["Which gyms count", "The nearest one you tick is the one scored."] };
+const KINDTEXT = { parking: ["Which spaces count", "Estimated legal spaces in the City of LA."], shops: ["How busy", "Streets and centers packed with restaurants, bars and shops. The nearest one at a level you tick is scored."], gyms: ["Which gyms count", "The nearest one you tick is the one scored."] };
 const ticked = c => c.base && KINDS[c.id] ? c.kinds : [];
 /* Map symbols: a colour and an icon drawn in a 24-unit box. Your own categories take a colour from SPARE and show their first letter. */
 const MARKS = {
@@ -37,14 +38,15 @@ const MARKS = {
   rail: ["#274b9f", "M7.5 5h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM6.5 11h11M9 16l-2 3.5M15 16l2 3.5"],
   bus: ["#353a45", "M6 5h12v12H6zM6 11.5h12M8.5 17v2M15.5 17v2"],
   parks: ["#1f6a30", "M12 20v-6M12 4l5.5 10h-11z"],
-  hikes: ["#8f3d00", "M3.5 18.5 10 7l3.5 6 2-2.5 5 8z"]
+  hikes: ["#8f3d00", "M3.5 18.5 10 7l3.5 6 2-2.5 5 8z"],
+  parking: ["#5c5c1f", "M8.5 20V5h5a4.5 4.5 0 0 1 0 9h-5"]
 };
 const SPARE = ["#3a3fa8", "#7d1f2e", "#4c5a00", "#5a3a75", "#005d86", "#7a4a00"];
 const markOf = c => MARKS[c.id] || [SPARE[[...c.id].reduce((n, x) => n * 31 + x.charCodeAt(0) >>> 0, 7) % SPARE.length], null];
 const KM = 1.60934;
 let cats = STARTERS.map((c, i) => ({ w: null, must: false, on: true, show: false, base: true, starter: true, order: i, added: [], removed: [], ...c }));
 let pins = [], conf = { speed: 4.8, size: 200, palette: "bluered", cut: { on: false, at: {} }, home: { on: false, dots: "both", far: 200, minus: true, pts: 100 } };
-let meta, G, shapes, transit = null, busyAreas = null, hoodOf, grid = null, total = null, top1 = 1, areas = [];
+let meta, G, shapes, transit = null, busyAreas = null, park = null, hoodOf, grid = null, total = null, top1 = 1, areas = [];
 let spot = null, colour = "all", editing = null, adding = false, focusLeg = null;
 const files = {};                                       // starter places by category id
 const cat = id => cats.find(c => c.id === id);
@@ -96,6 +98,7 @@ const store = {
             c.kinds = first.kinds; if (id === "gyms" && c.name === "LA Fitness") c.name = first.name;
             if (id === "shops") { if (c.name === "Shops and restaurants") c.name = first.name; if (c.good === 4 && c.max === 15) { c.good = first.good; c.max = first.max; } c.unit = first.unit; c.k = 1; c.show = true; c.removed = []; }
           }
+          if (id === "parking") c.far = Math.max(50, Math.min(400, +c.far || 200));
           const known = KINDS[id].flatMap(g => g[1].map(k => k[0])); c.kinds = c.kinds.filter(k => known.includes(k));
         }
         if (!("w" in d) && "weight" in d) c.w = d.weight === (OLD[id] ?? 5) ? null : d.weight / 6;
@@ -129,10 +132,11 @@ function toast(text, undo) {
 }
 
 /* ---------- scoring ---------- */
-const sig = c => JSON.stringify([c.base, c.kinds, c.added, c.removed, c.k, conf.size]);
+const sig = c => JSON.stringify([c.base, c.kinds, c.far, c.added, c.removed, c.k, conf.size]);
 async function refresh(list) {                          // re-measure the categories whose places changed
   for (const c of [...list].sort((a, b) => wt(b) - wt(a))) {
-    const s = sig(c); c.sig = s; busy(1, "Walking to " + c.name + "…");
+    const s = sig(c); c.sig = s; if (c.id === "parking") { c.pts = null; rescore(); continue; }
+    busy(1, "Walking to " + c.name + "…");
     try {
       c.list = places(c);
       const missed = await ask("setPlaces", c.id, c.list.map(p => ({ lat: p.lat, lon: p.lon, count: p.count || 1 })));
@@ -145,23 +149,23 @@ async function refresh(list) {                          // re-measure the catego
   if (spot) inspect(spot.lat, spot.lon, true);
 }
 function measure(c) {
+  if (c.id === "parking") return measurePark(c);
   const N = grid.nx * grid.ny, out = c.pts = new Float32Array(N), K = c.dk, d = c.dist, k = 1 / (conf.speed * 10000 / 60);
   const g = c.good, m = c.max, r = 1 / Math.max(.01, m - g);
   for (let q = 0; q < N; q++) { let s = 0; for (let i = q * K; i < q * K + K; i++) { const t = d[i] * k; if (d[i] === 65535 || t >= m) break; s += t <= g ? 1 : (m - t) * r; } out[q] = s / K; }
 }
-const live = () => cats.filter(c => c.on && c.dist && wt(c) > 0);
+const live = () => cats.filter(c => c.on && (c.id === "parking" ? park : c.dist) && wt(c) > 0);
 let scoreT;
 const rescore = () => { cancelAnimationFrame(scoreT); scoreT = requestAnimationFrame(doScore); };
 function doScore() {
   if (!grid) return;
   const N = grid.nx * grid.ny, use = live(); total = new Float32Array(N).fill(-2);
   for (const c of use) if (!c.pts) measure(c);
-  const W = use.reduce((s, c) => s + wt(c), 0) || 1;
   top1 = 1; const less = minusGrid();
   for (let q = 0; q < N; q++) {
     if (grid.edge[q] < 0) continue;
-    let s = 0; for (const c of use) { const p = c.pts[q]; if (c.must && !p) { s = -1; break; } s += p * wt(c); }
-    total[q] = s < 0 ? -1 : Math.max(0, 100 * s / W - less[q]); if (total[q] > top1) top1 = total[q];
+    let s = 0, w = 0; for (const c of use) { const p = c.pts[q]; if (p < 0) continue; if (c.must && !p) { s = -1; break; } s += p * wt(c); w += wt(c); }   // under 0: no data, so the others share its weight
+    total[q] = s < 0 || !w && use.length ? -1 : Math.max(0, 100 * s / (w || 1) - less[q]); if (total[q] > top1) top1 = total[q];
   }
   rank(); paint(); drawAreas(); drawPins(); drawKey(); if (spot) drawSpot();
 }
@@ -202,16 +206,17 @@ function readColours() {
 }
 const shade = v => { const p = Math.max(0, Math.min(.9999, v)) * 4, i = p | 0, f = p - i, a = C.ramp[i], b = C.ramp[i + 1]; return [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])]; };
 /* the cutoff: a score, or minutes when the map is coloured by one category; anything worse takes the lowest colour */
-const cutAt = () => { const c = cat(colour); return c ? Math.min(conf.cut.at[c.id] ?? c.max, Math.round(c.max * 1.5)) : conf.cut.at.all ?? 50; };
+const walkTo = () => { const c = cat(colour); return c?.id === "parking" ? null : c; };
+const cutAt = () => { const c = walkTo(); return colour === "parking" ? conf.cut.at.parking ?? 50 : c ? Math.min(conf.cut.at[c.id] ?? c.max, Math.round(c.max * 1.5)) : conf.cut.at.all ?? 50; };
 function drawCut() {
-  const c = cat(colour), top = c ? Math.round(c.max * 1.5) : Math.round(top1), at = Math.min(cutAt(), top), r = $("cut"), p = 100 * (c ? top - at : at) / top, on = conf.cut.on;
+  const c = walkTo(), top = c ? Math.round(c.max * 1.5) : colour === "parking" ? 100 : Math.round(top1), at = Math.min(cutAt(), top), r = $("cut"), p = 100 * (c ? top - at : at) / top, on = conf.cut.on;
   r.max = top; r.value = c ? top - at : at; r.className = on ? "" : "off"; r.setAttribute("aria-valuetext", c ? `${at} minutes` : `score ${at}`);
   $("cuton").checked = on; $("cutt").textContent = c ? `Cut off past ${at} min` : `Cut off below ${at}`;
   const rgb = a => `rgb(${a.map(Math.round)})`, stops = C.ramp.map((a, i) => [i * 25, rgb(a)]).filter(([x]) => !on || x > p).map(([x, a]) => `${a} ${x}%`);
   $("ramp").style.background = `linear-gradient(90deg,${on ? [`${rgb(C.ramp[0])} 0 ${p}%`, `${rgb(shade(p / 100))} ${p}%`, ...stops] : stops})`;
 }
 const setCut = o => { conf.cut = { ...conf.cut, ...o }; store.put("settings/main", { ...conf }); drawCut(); paint(); };
-$("cut").oninput = e => { const c = cat(colour), v = +e.target.value; setCut({ on: true, at: { ...conf.cut.at, [c ? c.id : "all"]: c ? +e.target.max - v : v } }); };
+$("cut").oninput = e => { const c = walkTo(), v = +e.target.value; setCut({ on: true, at: { ...conf.cut.at, [colour]: c ? +e.target.max - v : v } }); };
 $("cuton").onchange = e => setCut({ on: e.target.checked });
 function paint() {                                      // colour the squares into a one-pixel-per-square image
   if (!grid || !total) return;
@@ -220,6 +225,7 @@ function paint() {                                      // colour the squares in
   for (let j = 0, q = 0; j < ny; j++) for (let i = 0; i < nx; i++, q++) {
     let v = -1;
     if (colour === "all") v = total[q] < 0 ? -1 : cut !== null && Math.round(total[q]) < cut ? 0 : total[q] / top1;
+    else if (c?.id === "parking") { if (!park) continue; const p = (c.pts || measure(c))[q]; v = grid.edge[q] < 0 || p < 0 ? -1 : cut !== null && Math.round(100 * p) < cut ? 0 : p; }
     else if (c?.dist) { const d = c.dist[q * c.dk]; v = grid.edge[q] < 0 ? -1 : d === 65535 || cut !== null && Math.round(mins(d)) > cut ? 0 : Math.max(0, 1 - mins(d) / (c.max * 1.5)); }
     if (v < 0) continue;                                 // blank means ruled out, or no street to walk on
     const o = ((ny - 1 - j) * nx + i) * 4, k = lut[Math.min(255, v * 255 | 0)]; im.data[o] = k[0]; im.data[o + 1] = k[1]; im.data[o + 2] = k[2]; im.data[o + 3] = 225;
@@ -228,9 +234,10 @@ function paint() {                                      // colour the squares in
 }
 function drawKey() {
   const c = cat(colour);
-  $("keyt").textContent = c ? `Walk to the nearest: ${c.name}` : "Overall score" + (cats.some(x => x.must && x.on && x.dist) ? " (blank = ruled out)" : "");
+  $("keyt").textContent = c?.id === "parking" ? "Street parking (blank = no estimate)" : c ? `Walk to the nearest: ${c.name}` : "Overall score" + (cats.some(x => x.must && x.on && x.dist) ? " (blank = ruled out)" : "");
   $("busk").hidden = !shown("bus"); $("busyk").hidden = !shown("shops"); if (shown("shops")) $("busyk").replaceChildren(...BUSY.map(([k, col], i) => cat("shops").kinds.includes(k) ? el("span", {}, el("i", { style: `background:${col}` }), ["Busiest", "Busy", "Smaller strips"][i]) : ""));
-  $("k0").textContent = c ? Math.round(c.max * 1.5) + "+ min" : "0"; $("k1").textContent = c ? "0 min" : Math.round(top1); drawCut();
+  $("parkk").hidden = !shown("parking");
+  $("k0").textContent = c?.id === "parking" ? "hard" : c ? Math.round(c.max * 1.5) + "+ min" : "0"; $("k1").textContent = c?.id === "parking" ? "easy" : c ? "0 min" : Math.round(top1); drawCut();
 }
 function indexRoads() {
   nxT = Math.ceil(meta.width / TILE) + 1; nyT = Math.ceil(meta.height / TILE) + 1;
@@ -280,6 +287,7 @@ function render() {
   cx.globalAlpha = .9; cx.strokeStyle = C.fwy; cx.lineWidth = px(1.6 + 8 * z); cx.stroke(paths.fwy); cx.globalAlpha = 1;
   if (home && conf.home.on) drawHome(s, world, flat);
   if (shown("shops")) drawBusy(s, world, px);
+  if (shown("parking")) drawPark(s);
   if (shown("bus")) drawBus(s, world, px);
   if (shown("parks")) { world(); cx.strokeStyle = C.parkink; cx.lineWidth = px(2.5); cx.stroke(paths.green); }
   if (shown("rail")) drawRail(s);
@@ -363,7 +371,43 @@ const setHome = o => { conf.home = { ...conf.home, ...o }; store.put("settings/m
 $("homeminus").onchange = e => setHome({ minus: e.target.checked }); $("homepts").oninput = e => { $("homeptsv").textContent = `Weight: up to ${e.target.value} points off`; setHome({ pts: +e.target.value }); }; $("homefar").oninput = e => { $("homefarv").textContent = `Keep my distance: ${farText(+e.target.value)}`; setHome({ far: +e.target.value }); };
 $("homeon").onchange = e => setHome({ on: e.target.checked }); $("homeby").onchange = e => setHome({ dots: e.target.value });
 /* ---------- showing where places are ---------- */
-const shown = id => { const c = cat(id); return !!((id === "shops" ? busyAreas : transit || id === "parks") && c && c.base && (c.show || editing === c || colour === id)); };
+const shown = id => { const c = cat(id); return !!((id === "shops" ? busyAreas : id === "parking" ? park : transit || id === "parks") && c && c.base && (c.show || editing === c || colour === id && id !== "parking")); };
+/* Street parking: legal spaces within the distance the user would walk from the car, against the cars of the people and visitors there. pipeline/parking.py makes the counts. */
+function readPark(m, buf) {
+  const R = new Uint32Array(buf, 0, 2 * m.runs), n = m.n, N = m.nx * m.ny; let o = 8 * m.runs; const cars = new Uint16Array(buf, o, n); o += 2 * n;
+  const all = T => { const g = new T(N), a = T === Float32Array ? cars : new Uint8Array(buf, o, n); if (T !== Float32Array) o += n; for (let r = 0, k = 0; r < m.runs; r++) { g.set(a.subarray(k, k + R[2 * r + 1]), R[2 * r]); k += R[2 * r + 1]; } return g; };
+  park = { ...m, cars: all(Float32Array).map(v => v / 10), free: all(Uint8Array), permit: all(Uint8Array), meter: all(Uint8Array), shops: all(Uint8Array), days: all(Uint8Array) };
+  park.sum = Object.fromEntries(["free", "permit", "meter"].map(k => [k, park[k].reduce((a, b) => a + b, 0)])); park.marks = [["permit", "#8a2be2"], ["meter", "#00798c"]].map(([k, col]) => { const at = []; park[k].forEach((v, q) => v && at.push(q)); return [col, at]; });
+}
+const ease = (spaces, cars) => spaces <= 0 ? 0 : Math.max(0, Math.min(1, Math.log(5 * spaces / cars) / Math.log(6)));   // 0 at 2 spaces for every 10 cars, 1 at 12
+const rows = far => { const r = Math.floor(far / park.cell), out = []; for (let d = -r; d <= r; d++) out.push([d, Math.floor(Math.sqrt(far * far / park.cell ** 2 - d * d))]); return out; };
+function measurePark(c) {
+  const { nx, ny, cell, visit, days } = park, N = grid.nx * grid.ny, out = c.pts = new Float32Array(N).fill(-1), w = nx + 1, U = new Float64Array(w * ny), D = new Float64Array(w * ny), [f, p, m] = ["free", "permit", "meter"].map(k => c.kinds.includes(k) ? 1 : 0), disc = rows(c.far);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const q = j * nx + i, t = j * w + i; U[t + 1] = U[t] + f * park.free[q] + p * park.permit[q] + m * park.meter[q]; D[t + 1] = D[t] + park.cars[q] + visit * park.shops[q]; }
+  for (let q = 0; q < N; q++) {
+    if (grid.edge[q] < 0) continue; const i = (q % grid.nx + .5) * grid.size / cell | 0, j = ((q / grid.nx | 0) + .5) * grid.size / cell | 0; if (i >= nx || j >= ny || !(days[j * nx + i] & 128)) continue;
+    let u = 0, d = 10; for (const [dy, h] of disc) { const y = j + dy; if (y < 0 || y >= ny) continue; const a = y * w + Math.max(0, i - h), b = y * w + Math.min(nx, i + h + 1); u += U[b] - U[a]; d += D[b] - D[a]; }
+    out[q] = ease(u, d);
+  }
+  return out;
+}
+function parkAt(x, y) {                                 // the same at one point, with what it is made of; null where there is no estimate
+  const c = cat("parking"); if (!park || !c) return null; const { nx, ny, cell, visit } = park, i = x / cell | 0, j = y / cell | 0; if (x < 0 || y < 0 || i >= nx || j >= ny || !(park.days[j * nx + i] & 128)) return null;
+  const s = { free: 0, permit: 0, meter: 0, shops: 0, cars: 0 }, day = [0, 0, 0, 0, 0]; let any = 0;
+  for (const [dy, h] of rows(c.far)) for (let k = Math.max(0, i - h); k <= Math.min(nx - 1, i + h); k++) { const b = j + dy; if (b < 0 || b >= ny) continue; const q = b * nx + k; for (const n in s) s[n] += park[n][q]; if (Math.max(Math.abs(dy), Math.abs(k - i)) <= 2 && park.days[q] & 31) { any++; for (let d = 0; d < 5; d++) if (park.days[q] >> d & 1) day[d]++; } }
+  s.use = c.kinds.reduce((n, k) => n + s[k], 0); s.p = ease(s.use, 10 + s.cars + visit * s.shops); s.days = ["Mon", "Tue", "Wed", "Thu", "Fri"].filter((_, d) => any && day[d] >= any / 4); return s;
+}
+const hard = p => p >= .75 ? "easy" : p >= .45 ? "fair" : p >= .2 ? "hard" : "very hard";
+const about10 = n => n < 20 ? Math.round(n) : (Math.round(n / 10) * 10).toLocaleString();
+function parkText(k, c) {
+  if (!k) return "No estimate here. It covers the City of LA where curbs are mapped.";
+  const also = ["permit", "meter"].filter(n => k[n] >= 1).map(n => `${about10(k[n])} ${n === "meter" ? "metered" : "on permit streets"}${c.kinds.includes(n) ? "" : " (not counted)"}`);
+  return `About ${about10(k.use)} legal spaces within ${c.far} m, for ${about10(k.cars)} residents’ cars${k.shops ? ` and ${k.shops} ${k.shops === 1 ? "shop or restaurant" : "shops and restaurants"}` : ""}.${also.length ? ` Nearby: ${also.join(", ")}.` : ""}${k.days.length ? ` Street cleaning tickets are written on ${k.days.join(", ")}.` : ""}`;
+}
+function drawPark(s) {                                  // permit streets and meters, as the 50 m squares they are counted in
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0); const r = Math.max(1.5, park.cell * s * .8); cx.globalAlpha = .75;
+  for (const [col, at] of park.marks) { cx.fillStyle = col; for (const q of at) { const x = sx((q % park.nx + .5) * park.cell), y = sy(((q / park.nx | 0) + .5) * park.cell); if (x > -r && y > -r && x < W + r && y < H + r) cx.fillRect(x - r / 2, y - r / 2, r, r); } } cx.globalAlpha = 1;
+}
 /* Busy areas are shaded, not dotted: each level is the ring between its outline and the next one's */
 const BUSY = [["major", "#ff9d00", .62], ["busy", "#ffc531", .6], ["local", "#ffe08a", .55]];
 function drawBusy(s, world, px) {
@@ -494,8 +538,8 @@ function hover([px, py]) {
   const t = $("tip"); if (!grid || !total) return;
   const i = Math.floor(mx(px) / grid.size), j = Math.floor(my(py) / grid.size), q = j * grid.nx + i;
   if (i < 0 || j < 0 || i >= grid.nx || j >= grid.ny || grid.edge[q] < 0) { t.style.display = "none"; return; }
-  const c = cat(colour), d = c?.dist?.[q * c.dk], name = hoodName(hoodOf[G.eu[grid.edge[q]]]);
-  const here = nearest(px, py); t.replaceChildren(...(here ? [el("b", { textContent: here }), el("br")] : []), el("b", { textContent: c ? d === undefined || d === 65535 ? "Over an hour" : showMin(mins(d)) : total[q] < 0 ? "Ruled out" : "Score " + Math.round(total[q]) }), el("br"), name, ...homeTip(mx(px), my(py)));
+  const c = cat(colour), pk = c?.id === "parking" ? (c.pts?.[q] ?? -1) : null, d = c?.dist?.[q * c.dk], name = hoodName(hoodOf[G.eu[grid.edge[q]]]);
+  const here = nearest(px, py); t.replaceChildren(...(here ? [el("b", { textContent: here }), el("br")] : []), el("b", { textContent: pk !== null ? pk < 0 ? "No parking estimate" : `Street parking ${hard(pk)}` : c ? d === undefined || d === 65535 ? "Over an hour" : showMin(mins(d)) : total[q] < 0 ? "Ruled out" : "Score " + Math.round(total[q]) }), el("br"), name, ...homeTip(mx(px), my(py)));
   t.style.display = "block"; t.style.left = Math.min(px + 14, W - t.offsetWidth - 6) + "px"; t.style.top = Math.min(py + 14, H - t.offsetHeight - 6) + "px";
 }
 function pickAt(x, y) {
@@ -516,6 +560,7 @@ async function inspect(lat, lon, quiet) {
 function scoreSpot(res, at) {
   let s = 0, w = 0, out = false; const legs = [];
   for (const c of cats) {
+    if (c.id === "parking") { if (!c.on || !park) continue; const k = parkAt(...toM(at.lat, at.lon)), p = k ? k.p : 0; legs.push({ c, p, park: k, none: !k }); if (k && wt(c) > 0) { s += p * wt(c); w += wt(c); if (c.must && !p) out = true; } continue; }
     if (!c.on || !c.list?.length || !res[c.id]) continue;
     const l = res[c.id].list; let p = 0, left = c.k;
     for (const x of l) { const n = Math.min(left, x.n); p += n * points(mins(x.d), c); left -= n; } p /= c.k;
@@ -529,7 +574,8 @@ function drawSpot() {
   const { score, out, legs, less } = scoreSpot(spot.res, spot), h = hoodAt(spot.lat, spot.lon), saved = pins.find(p => p.lat === spot.lat && p.lon === spot.lon), name = saved ? saved.name : hoodName(h);
   box.replaceChildren(
     el("div", { className: "top" }, el("div", { className: "big", textContent: Math.round(score) }), el("div", {}, el("h2", { textContent: name }), el("p", { className: "dim", textContent: out ? "Ruled out: a must-have is too far" : hoodCity(h) || "Score out of 100" })), el("button", { textContent: "×", "aria-label": "Close this spot", onclick: () => { spot = null; focusLeg = null; drawSpot(); draw(); } })),
-    el("div", { style: "margin-top:12px" }, ...legs.map(({ c, p, near, last }) => {
+    el("div", { style: "margin-top:12px" }, ...legs.map(({ c, p, near, last, park: k }) => {
+      if (c.id === "parking") return el("button", { className: "leg", title: "Colour the map by street parking", onclick: () => { colour = colour === c.id ? "all" : c.id; $("colour").value = colour; paint(); drawKey(); } }, el("span", { textContent: c.name }), el("span", { textContent: k ? hard(p) : "no data" }), el("small", { style: "grid-column:1/-1;white-space:normal", textContent: parkText(k, c) }), el("span", { className: "bar" }, el("i", { style: `width:${Math.round(p * 100)}%` })));
       const b = el("button", { className: "leg", "aria-pressed": String(focusLeg === c.id), title: "Show this walk", onclick: () => { focusLeg = focusLeg === c.id ? null : c.id; if (focusLeg && spot.res[c.id]?.path) frame(spot.res[c.id].path); drawSpot(); draw(); } },
         el("span", { textContent: c.name }), el("span", { textContent: near ? showMin(mins(near.d)) : "over an hour" }),
         el("small", { textContent: near ? c.list[near.i].name : "Nothing in reach" }), el("small", { textContent: c.k > 1 && last ? `${c.k} within ${Math.max(1, Math.ceil(mins(last.d)))} min` : "" }), el("span", { className: "bar" }, el("i", { style: `width:${Math.round(p * 100)}%` })));
@@ -547,17 +593,17 @@ async function drawPins() {
   for (const p of pins) { const r = await ask("spot", p.lat, p.lon, cats.filter(c => c.on && c.list?.length).map(c => ({ id: c.id, k: c.k }))); if (no !== pinNo) return; rows.push([p, r && scoreSpot(r, p)]); }
   rows.sort((a, b) => (b[1]?.score ?? 0) - (a[1]?.score ?? 0));
   $("pins").replaceChildren(...(rows.length ? rows.map(([p, r]) => {
-    const worst = r?.legs.filter(l => wt(l.c) > 0).sort((a, b) => (a.p - 1) * wt(a.c) - (b.p - 1) * wt(b.c))[0];
+    const worst = r?.legs.filter(l => wt(l.c) > 0 && !l.none).sort((a, b) => (a.p - 1) * wt(a.c) - (b.p - 1) * wt(b.c))[0];
     return el("div", { className: "pin" }, el("button", { onclick: () => { const [x, y] = toM(p.lat, p.lon); flyTo(x, y, .25); inspect(p.lat, p.lon); } }, p.name, el("small", { textContent: r?.out ? "Ruled out by a must-have" : r && r.less > (worst ? 100 * (1 - worst.p) * wt(worst.c) / r.W : 0) && r.less >= 1 ? `Held back most by homelessness (${off(r.less)})` : worst && worst.p < .95 ? `Held back most by ${worst.c.name.toLowerCase().replace("metro", "Metro")}` : "Strong on everything" })), el("strong", { textContent: r ? Math.round(r.score) : "–" }),
       el("button", { className: "text", textContent: "Remove", onclick: () => { pins = pins.filter(q => q !== p); store.put("spots/" + p.id, { deleted: true }); drawPins(); draw(); toast(`Removed ${p.name}.`, () => { pins.push(p); store.put("spots/" + p.id, { name: p.name, lat: p.lat, lon: p.lon }); drawPins(); draw(); }); } }));
   }) : [el("p", { className: "dim", textContent: "Click an address on the map and save it here to compare apartments side by side." })]));
 }
 
 /* ---------- panel ---------- */
-function drawColour() { $("colour").replaceChildren(el("option", { value: "all", textContent: "Overall score" }), ...cats.map(c => el("option", { value: c.id, textContent: "Walk to " + c.name }))); if (!cat(colour)) colour = "all"; $("colour").value = colour; }
+function drawColour() { $("colour").replaceChildren(el("option", { value: "all", textContent: "Overall score" }), ...cats.map(c => el("option", { value: c.id, textContent: c.id === "parking" ? c.name : "Walk to " + c.name }))); if (!cat(colour)) colour = "all"; $("colour").value = colour; }
 $("colour").onchange = e => { colour = e.target.value; paint(); drawKey(); };
 const which = c => { const k = ticked(c).map(kindName); return !k.length || c.id === "shops" ? "" : k.length < 3 ? ` (${k.join(" and ")})` : ` (${k.length} kinds)`; };
-const about = c => { const n = tally(c); return KINDS[c.id] && !n && c.list ? `No ${c.unit} picked yet. Press Choose.` : `${n.toLocaleString()} ${n === 1 ? c.unit.replace(/s$/, "") : c.unit}${which(c)}, ${c.k > 1 ? c.k + " " : ""}within ${c.good} to ${c.max} min${c.must ? ", must-have" : ""}`; };
+const about = c => { if (c.id === "parking") return c.kinds.length ? `Legal spaces against cars within ${c.far} m, City of LA only${c.must ? ", must-have" : ""}` : "No spaces picked yet. Press Choose."; const n = tally(c); return KINDS[c.id] && !n && c.list ? `No ${c.unit} picked yet. Press Choose.` : `${n.toLocaleString()} ${n === 1 ? c.unit.replace(/s$/, "") : c.unit}${which(c)}, ${c.k > 1 ? c.k + " " : ""}within ${c.good} to ${c.max} min${c.must ? ", must-have" : ""}`; };
 /* shares of the score */
 function shares() {                                     // percent of the score; for one that is off, what it would take if switched on
   const sum = cats.reduce((s, c) => s + (c.on ? wt(c) : 0), 0), out = new Map();
@@ -630,7 +676,7 @@ function addPlaces(c, list) {
   if (c.added.length + fresh.length > 3000) { toast("A list can hold up to 3,000 places of your own."); return; }
   c.added = [...fresh, ...c.added]; changed(c); toast(n === 1 ? `Added ${list[0].name}.` : `Added ${n.toLocaleString()} places.`, () => { Object.assign(c, before); changed(c); });
 }
-function closeEditor() { if (!editing) return; editing = null; adding = false; $("editor").hidden = true; $("home").hidden = false; drawCats(); draw(); }
+function closeEditor() { if (!editing) return; editing = null; adding = false; $("editor").hidden = true; $("home").hidden = false; drawCats(); drawKey(); draw(); }
 function openEditor(c) {
   editing = c; adding = false; $("home").hidden = true; const box = $("editor"); box.hidden = false; $("panel").scrollTop = 0;
   const slide = (id, text, min, max, get, set) => { const l = el("label", { className: "f", htmlFor: id, textContent: text(get()) }), i = el("input", { type: "range", id, min, max, step: 1, value: get(), oninput: () => { set(+i.value); l.textContent = text(get()); if (id !== "ek") c.pts = null; store.cat(c); if (id === "ek") changed(c); else { rescore(); if (colour !== "all") paint(); } } }); return [l, i]; };
@@ -639,33 +685,33 @@ function openEditor(c) {
   box.replaceChildren(
     el("button", { className: "text", textContent: "‹ Back to all categories", onclick: closeEditor }),
     el("input", { type: "text", id: "ename", value: c.name, maxLength: 40, "aria-label": "Category name", style: "font-size:24px;font-weight:800;margin-top:4px", onchange: e => { c.name = e.target.value.trim() || c.name; store.cat(c); drawColour(); drawKey(); } }),
-    ...(KINDS[c.id] && files[c.id] ? [el("section", { id: "kinds" })] : []),
-    ...good, ...max, ...slide("ek", v => v === 1 ? "Only the nearest one counts" : `Average over the nearest ${v}, for choice`, 1, 25, () => c.k, v => { c.k = v; }),
-    el("label", { className: "row", style: "margin-top:14px;cursor:pointer;min-height:44px" }, el("input", { type: "checkbox", id: "emust", className: "fix", checked: c.must, onchange: e => { c.must = e.target.checked; store.cat(c); rescore(); } }), el("span", { textContent: "Must-have: rule out squares beyond the limit" })),
-    el("section", {}, el("h2", { textContent: "Add places" }),
+    ...(KINDS[c.id] && (files[c.id] || c.id === "parking") ? [el("section", { id: "kinds" })] : []),
+    ...(c.id === "parking" ? [...slide("efar", v => `I’d park up to ${v} m away`, 50, 400, () => c.far, v => { c.far = v; }), el("p", { className: "dim", style: "margin-top:8px", textContent: "Full points at 12 legal spaces for every 10 cars, none at 2. Cars are the ones residents own plus 8 for each shop or restaurant. It is an estimate of how crowded the curb is; it can’t see garages, posted hours or whether a space is free tonight." })] : [...good, ...max, ...slide("ek", v => v === 1 ? "Only the nearest one counts" : `Average over the nearest ${v}, for choice`, 1, 25, () => c.k, v => { c.k = v; })]),
+    el("label", { className: "row", style: "margin-top:14px;cursor:pointer;min-height:44px" }, el("input", { type: "checkbox", id: "emust", className: "fix", checked: c.must, onchange: e => { c.must = e.target.checked; store.cat(c); rescore(); } }), el("span", { textContent: c.id === "parking" ? "Must-have: rule out squares with no points" : "Must-have: rule out squares beyond the limit" })),
+    ...(c.id === "parking" ? [] : [el("section", {}, el("h2", { textContent: "Add places" }),
       el("label", { className: "f", htmlFor: "find", textContent: "Search 110,000 LA places by name or street" }), el("input", { type: "search", id: "find", placeholder: "e.g. Erewhon, or yoga silver lake", oninput: search, onfocus: loadDirectory }), el("div", { id: "found" }),
       el("label", { className: "f", htmlFor: "paste", textContent: "Or paste a list or Google Maps links" }), el("textarea", { id: "paste", placeholder: "Name, 34.0522, -118.2437\nhttps://www.google.com/maps/place/…" }),
       el("div", { className: "row", style: "margin-top:8px" }, el("button", { textContent: "Add pasted", onclick: () => readPaste($("paste").value) }), el("button", { textContent: "Open CSV", onclick: () => $("csv").click() }), el("button", { id: "clickadd", textContent: "Click on map", "aria-pressed": "false", onclick: () => setAdding(!adding) })),
       el("input", { type: "file", id: "csv", accept: ".csv,.txt,text/csv,text/plain", hidden: true, onchange: async e => { const f = e.target.files[0]; if (f) readPaste(await f.text()); e.target.value = ""; } })),
-    el("section", {}, el("header", {}, el("h2", { id: "lcount" })), el("input", { type: "search", id: "filter", placeholder: "Filter this list", "aria-label": "Filter this list", oninput: drawList }), el("div", { className: "row", id: "bulk", style: "margin-top:8px" }), el("div", { className: "list", id: "elist" })),
+    el("section", {}, el("header", {}, el("h2", { id: "lcount" })), el("input", { type: "search", id: "filter", placeholder: "Filter this list", "aria-label": "Filter this list", oninput: drawList }), el("div", { className: "row", id: "bulk", style: "margin-top:8px" }), el("div", { className: "list", id: "elist" }))]),
     el("section", {}, el("button", { className: "text", textContent: "Delete this category", onclick: () => { const old = c; cats = cats.filter(x => x !== c); store.put("categories/" + c.id, { deleted: true }); closeEditor(); rescore(); drawCats(); toast(`Deleted ${c.name}.`, () => { cats.push(old); cats.sort((a, b) => a.order - b.order); store.cat(old); drawCats(); rescore(); }); } })));
-  drawKinds(); drawList(); draw();
+  drawKinds(); drawList(); drawKey(); draw();
 }
 let kindT;
 function drawKinds() {                                   // which kinds count, from KINDS; a kind's number is what is in the starter list
-  const c = editing, box = $("kinds"); if (!c || !box) return; const on = new Set(ticked(c)), many = {}, at = document.activeElement?.id, [head, note] = KINDTEXT[c.id]; if (c.id === "shops") busyAreas?.areas.forEach(a => { const k = KINDS.shops[0][1][a[1]][0]; many[k] = (many[k] || 0) + 1; }); else for (const p of files[c.id]) many[p.kind] = (many[p.kind] || 0) + 1;
+  const c = editing, box = $("kinds"); if (!c || !box) return; const on = new Set(ticked(c)), many = {}, at = document.activeElement?.id, [head, note] = KINDTEXT[c.id]; if (c.id === "shops") busyAreas?.areas.forEach(a => { const k = KINDS.shops[0][1][a[1]][0]; many[k] = (many[k] || 0) + 1; }); else if (c.id === "parking") Object.assign(many, park?.sum); else for (const p of files[c.id]) many[p.kind] = (many[p.kind] || 0) + 1;
   const set = next => { c.kinds = KINDS[c.id].flatMap(g => g[1].map(k => k[0])).filter(k => next.has(k)); c.base = true; drawKinds(); clearTimeout(kindT); kindT = setTimeout(() => changed(c), 250); };
   box.replaceChildren(el("header", {}, el("h2", { textContent: head })), el("p", { className: "dim", textContent: note }), ...KINDS[c.id].flatMap(([title, list]) => {
     const all = list.every(k => on.has(k[0]));
     return [el("div", { className: "kindhead" }, el("h3", { textContent: title }), el("button", { className: "text", id: "all-" + list[0][0], textContent: all ? "Untick all" : "Tick all", "aria-label": `${all ? "Untick" : "Tick"} all: ${title}`, onclick: () => { const n = new Set(on); for (const [k] of list) all ? n.delete(k) : n.add(k); set(n); } })),
-      el("div", { className: "kinds" }, ...list.map(([k, name]) => el("label", { className: title === "Independent" || c.id === "shops" ? "wide" : "" }, el("input", { type: "checkbox", id: "kind-" + k, checked: on.has(k), onchange: e => { const n = new Set(on); e.target.checked ? n.add(k) : n.delete(k); set(n); } }), el("span", { textContent: name }), el("small", { textContent: many[k] || 0 }))))];
+      el("div", { className: "kinds" }, ...list.map(([k, name]) => el("label", { className: title === "Independent" || c.id === "shops" || c.id === "parking" ? "wide" : "" }, el("input", { type: "checkbox", id: "kind-" + k, checked: on.has(k), onchange: e => { const n = new Set(on); e.target.checked ? n.add(k) : n.delete(k); set(n); } }), el("span", { textContent: name }), el("small", { textContent: (many[k] || 0).toLocaleString() }))))];
   }));
   if (at && box.contains($(at))) $(at).focus({ preventScroll: true });
 }
 function setAdding(on) { adding = on; const b = $("clickadd"); b.className = on ? "go" : ""; b.textContent = on ? "Stop adding" : "Click on map"; b.setAttribute("aria-pressed", on); if (on) toast("Click the map to drop places."); }
 const row = (p, sub, label, act) => el("div", {}, el("button", { className: "go2", title: "Show on map", onclick: () => { const [x, y] = toM(p.lat, p.lon); flyTo(x, y, .3); } }, p.name, sub ? el("small", { textContent: sub }) : null), el("button", { className: "text", textContent: label, "aria-label": `${label} ${p.name}`, onclick: act }));
 function drawList() {
-  const c = editing; if (!c) return; const f = $("filter").value.trim().toLowerCase(), all = places(c), hit = f ? all.filter(p => p.name.toLowerCase().includes(f)) : all, mine = new Set(c.added);
+  const c = editing; if (!c || !$("filter")) return; const f = $("filter").value.trim().toLowerCase(), all = places(c), hit = f ? all.filter(p => p.name.toLowerCase().includes(f)) : all, mine = new Set(c.added);
   const group = c.id === "shops" ? new Map() : null; if (group) for (const p of hit) group.has(p.name) ? group.get(p.name).push(p) : group.set(p.name, [p]);
   const many = group ? group.size : hit.length;
   $("lcount").textContent = `${many.toLocaleString()} ${f ? "matching" : "in this list"}${c.missed && !f ? ` (${c.missed} too far from a street)` : ""}`;
@@ -741,8 +787,9 @@ async function start(was = {}) {
     }).catch(e => { console.error(e); toast("Couldn’t load the busy areas."); });
     json("data/transit.json").then(t => { transit = t; paths.bus = {}; for (const l of [1, 2, 3]) { const p = paths.bus[l] = new Path2D(); for (const b of t.bus) if (b[0] === l) for (let i = 2; i < b.length; i += 2) i > 2 ? p.lineTo(b[i], b[i + 1]) : p.moveTo(b[i], b[i + 1]); } drawKey(); draw(); }).catch(e => { console.error(e); toast("Couldn’t load the transit lines."); });
     Promise.all([json("data/homeless.json"), get("data/homeless.bin")]).then(([m, b]) => { readHome(m, b); drawHomeKey(); if (booted) { rescore(); drawPins(); } if (spot) drawSpot(); draw(); }).catch(e => { console.error(e); toast("Couldn’t load the homelessness data."); });
+    Promise.all([json("data/parking.json"), get("data/parking.bin")]).then(([m, b]) => { readPark(m, b); if (booted) { rescore(); drawPins(); } if (spot) drawSpot(); drawKey(); drawKinds(); draw(); }).catch(e => { console.error(e); toast("Couldn’t load the parking estimate."); });
     await layGrid();
-    await Promise.all(cats.filter(c => c.starter).map(async c => { files[c.id] = readCSV(new TextDecoder().decode(await get(`data/sets/${c.id}.csv`))).slice(1).filter(r => r.length === (KINDS[c.id] ? 5 : 4)).map(r => { const kind = KINDS[c.id] && r.shift(); return { name: r[0], lat: +r[1], lon: +r[2], count: +r[3], ...(kind ? { kind } : {}) }; }); }));
+    await Promise.all(cats.filter(c => c.starter && c.id !== "parking").map(async c => { files[c.id] = readCSV(new TextDecoder().decode(await get(`data/sets/${c.id}.csv`))).slice(1).filter(r => r.length === (KINDS[c.id] ? 5 : 4)).map(r => { const kind = KINDS[c.id] && r.shift(); return { name: r[0], lat: +r[1], lon: +r[2], count: +r[3], ...(kind ? { kind } : {}) }; }); }));
     for (const c of cats) c.list = places(c); drawCats(); booted = true;
     if (was.spot) { spot = null; }
     await refresh(cats); if (was.spot) inspect(...was.spot, true); drawCats(); drawPins();
@@ -752,5 +799,5 @@ const recolour = () => { readColours(); drawHomeKey(); drawCut(); paint(); draw(
 const mo = new MutationObserver(recolour); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); matchMedia("(prefers-color-scheme:dark)").addEventListener("change", recolour);
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ view, spot: spot && [spot.lat, spot.lon] }));
 if (hot?.ready) hot.ready(d => start(d || {})); else start(hot?.data ?? {});
-window.walkmap = { get state() { return { cats, pins, areas: areas.map(a => [hoodName(a.h), hoodCity(a.h), +a.score.toFixed(1)]), view, total, booted, pending, spot }; }, inspect, parsePlaces, minusAt: (la, lo) => minusAt(...toM(la, lo)), field, get home() { return conf.home; } };
+window.walkmap = { parkAt: (la, lo) => parkAt(...toM(la, lo)), get state() { return { cats, pins, areas: areas.map(a => [hoodName(a.h), hoodCity(a.h), +a.score.toFixed(1)]), view, total, booted, pending, spot }; }, inspect, parsePlaces, minusAt: (la, lo) => minusAt(...toM(la, lo)), field, get home() { return conf.home; } };
 }
