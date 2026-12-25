@@ -5,7 +5,7 @@ Writes sets/<id>.csv (name,lat,lon,count), directory.csv, shapes.json and hoods.
 import csv, json, os, re, sys, time
 from collections import Counter, defaultdict
 import duckdb, numpy as np, shapely
-import gyms
+import busy, gyms
 from scipy.spatial import cKDTree
 from access import Access
 from graph import W, S, E, N, MX, MY, UNIT, to_xy, quant
@@ -132,11 +132,6 @@ def main(raw, out):
     la = dedupe([("LA Fitness, " + re.sub(r"(\d)Th\b", r"\1th", p["addr"].split(",")[0].title()), p["lat"], p["lon"]) for p in one.values()], 300, key=lambda r: "")
     gyms.save(gyms.gyms(raw, [r for r in la if W < r[2] < E and S < r[1] < N]), out)
 
-    st = [r for r in dedupe([(p["n"], p["lat"], p["lon"]) for p in P if p["bc"] in STREET and p["conf"] >= .7], 80)]
-    grid = defaultdict(list)
-    for r in st: x, y = xy(r[2], r[1]); grid[int(x // 60), int(y // 60)].append(r)
-    save("shops", [(v[0][0], float(np.mean([r[1] for r in v])), float(np.mean([r[2] for r in v])), len(v)) for v in grid.values()])
-
     # --- transit ---
     stops = db.sql(f"select * from read_csv('{raw}/rail/stops.txt', all_varchar=true)").fetchall()
     ent = [r for r in stops if r[7] == "2"]; has = {r[8] for r in ent}
@@ -238,6 +233,7 @@ def main(raw, out):
     shapes["hoods"] = [[r[0], rank(r), *quant(dp[i]).tolist(), re.sub(" Council District.*", "", A[dc[i]][0]) if dc[i] >= 0 else ""] for i, r in enumerate(D)]
     json.dump(shapes, open(f"{out}/shapes.json", "w"), separators=(",", ":"))
     print("shapes done", f"{time.time()-t0:.0f}s", [(D[i][0]) for i in np.argsort(-np.bincount(hood[hood < 65535], minlength=len(D)))[:8]])
+    busy.busy(raw, out, STREET)
 
 if __name__ == "__main__":
     main(*sys.argv[1:3])

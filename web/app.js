@@ -10,7 +10,7 @@ const wt = c => c.w ?? 1, OLD = { supermarkets: 9, shops: 8, coffee: 6, gyms: 6,
 /* Starter categories. good = minutes for full points, max = minutes at which points reach zero, k = how many places count. */
 const STARTERS = [
   { id: "supermarkets", name: "Supermarkets", unit: "stores", good: 5, max: 20, k: 1 },
-  { id: "shops", name: "Shops and restaurants", unit: "places", good: 4, max: 15, k: 20 },
+  { id: "shops", name: "Busy areas", unit: "areas", good: 5, max: 20, k: 1, kinds: ["major", "busy"], show: true },
   { id: "coffee", name: "Coffee shops", unit: "shops", good: 5, max: 15, k: 3 },
   { id: "gyms", name: "Gyms", unit: "gyms", good: 10, max: 30, k: 1, kinds: ["la-fitness"] },
   { id: "rail", name: "Metro rail entrances", unit: "entrances", good: 6, max: 20, k: 1 },
@@ -18,14 +18,15 @@ const STARTERS = [
   { id: "parks", name: "Parks", unit: "ways in", good: 5, max: 20, k: 1 },
   { id: "hikes", name: "Trailheads", unit: "trailheads", good: 15, max: 45, k: 1 }];
 const FIELDS = ["name", "unit", "w", "good", "max", "k", "must", "on", "show", "base", "order", "added", "removed", "kinds"];
-/* Kinds a starter list is split into, to tick in the category's own tab; the ids are the first column of its CSV (pipeline/gyms.py). */
-const KINDS = { gyms: [
+/* Kinds a starter list is split into, to tick in the category's own tab; the ids are the first column of its CSV (pipeline/gyms.py, busy.py). */
+const KINDS = { shops: [["Levels", [["major", "Busiest, like Old Pasadena or Abbot Kinney"], ["busy", "Busy, like Echo Park or Belmont Shore"], ["local", "Smaller strips, and the edges of the busy ones"]]]], gyms: [
   ["Budget", [["planet", "Planet Fitness"], ["crunch", "Crunch Fitness"], ["eos", "EōS Fitness"], ["fitness19", "Fitness 19"], ["chuze", "Chuze Fitness"], ["blink", "Blink Fitness"]]],
   ["Mid-range", [["la-fitness", "LA Fitness"], ["24hour", "24 Hour Fitness"], ["ymca", "YMCA"], ["anytime", "Anytime Fitness"], ["golds", "Gold’s Gym"], ["ufc", "UFC Gym"], ["snap", "Snap Fitness"], ["powerhouse", "Powerhouse"], ["worldgym", "World Gym"], ["curves", "Curves"]]],
   ["Premium", [["equinox", "Equinox"], ["johnreed", "John Reed"], ["clubstudio", "Club Studio"], ["bay", "Bay Club"]]],
   ["Independent", [["independent", "Mom and pop gyms"], ["private", "Private and personal training"], ["studio", "Yoga, pilates and boxing studios"]]],
   ["Class chains", [["orangetheory", "Orangetheory"], ["f45", "F45"], ["barrys", "Barry’s"], ["crossfit", "CrossFit"], ["clubpilates", "Club Pilates"], ["purebarre", "Pure Barre"], ["corepower", "CorePower Yoga"], ["solidcore", "[solidcore]"], ["cycling", "Cycling and rowing"], ["boxing", "Boxing"]]]] };
 const kindName = id => Object.values(KINDS).flat().flatMap(g => g[1]).find(k => k[0] === id)?.[1];
+const KINDTEXT = { shops: ["How busy", "Streets and centers packed with restaurants, bars and shops. The nearest one at a level you tick is scored."], gyms: ["Which gyms count", "The nearest one you tick is the one scored."] };
 const ticked = c => c.base && KINDS[c.id] ? c.kinds : [];
 /* Map symbols: a colour and an icon drawn in a 24-unit box. Your own categories take a colour from SPARE and show their first letter. */
 const MARKS = {
@@ -43,13 +44,13 @@ const markOf = c => MARKS[c.id] || [SPARE[[...c.id].reduce((n, x) => n * 31 + x.
 const KM = 1.60934;
 let cats = STARTERS.map((c, i) => ({ w: null, must: false, on: true, show: false, base: true, starter: true, order: i, added: [], removed: [], ...c }));
 let pins = [], conf = { speed: 4.8, size: 200, palette: "bluered", cut: { on: false, at: {} }, home: { on: false, dots: "both", far: 200, minus: true, pts: 100 } };
-let meta, G, shapes, transit = null, hoodOf, grid = null, total = null, top1 = 1, areas = [];
+let meta, G, shapes, transit = null, busyAreas = null, hoodOf, grid = null, total = null, top1 = 1, areas = [];
 let spot = null, colour = "all", editing = null, adding = false, focusLeg = null;
 const files = {};                                       // starter places by category id
 const cat = id => cats.find(c => c.id === id);
 const key = p => p.name + "|" + p.lat + "|" + p.lon;
 const places = c => { const gone = new Set(c.removed); return [...(c.base && files[c.id] || []).filter(p => (!p.kind || c.kinds.includes(p.kind)) && !gone.has(key(p))), ...c.added]; };
-const tally = c => c.list ? c.list.reduce((s, p) => s + (p.count || 1), 0) : 0;
+const tally = c => c.list ? c.id === "shops" ? new Set(c.list.map(p => p.name)).size : c.list.reduce((s, p) => s + (p.count || 1), 0) : 0;
 const mins = dm => dm / 10 / (conf.speed * 1000 / 60);
 const points = (m, c) => m <= c.good ? 1 : m >= c.max ? 0 : (c.max - m) / (c.max - c.good);
 const showMin = m => m < 1 ? "under 1 min" : Math.round(m) + " min";
@@ -90,7 +91,13 @@ const store = {
       let c = cat(id); if (d.deleted) { cats = cats.filter(x => x !== c); } else {
         if (!c) cats.push(c = { id, must: false, on: true, show: false, base: false, order: 99, added: [], removed: [], w: null, good: 5, max: 20, k: 1, unit: "places", name: id });
         for (const f of FIELDS) if (f in d) c[f] = d[f];
-        if (KINDS[id]) { if (id === "gyms" && !d.kinds && c.name === "LA Fitness") c.name = "Gyms"; c.kinds = Array.isArray(c.kinds) ? c.kinds.filter(kindName) : ["la-fitness"]; }   // saves from when the category was LA Fitness alone
+        if (KINDS[id]) {
+          const first = STARTERS.find(x => x.id === id); if (!Array.isArray(d.kinds)) {   // saves from when these were LA Fitness alone, and the 20 nearest shops
+            c.kinds = first.kinds; if (id === "gyms" && c.name === "LA Fitness") c.name = first.name;
+            if (id === "shops") { if (c.name === "Shops and restaurants") c.name = first.name; if (c.good === 4 && c.max === 15) { c.good = first.good; c.max = first.max; } c.unit = first.unit; c.k = 1; c.show = true; c.removed = []; }
+          }
+          const known = KINDS[id].flatMap(g => g[1].map(k => k[0])); c.kinds = c.kinds.filter(k => known.includes(k));
+        }
         if (!("w" in d) && "weight" in d) c.w = d.weight === (OLD[id] ?? 5) ? null : d.weight / 6;
         c.w = c.w == null || !(c.w >= 0) ? null : +c.w;
         c.added = (c.added || []).map(p => ({ name: String(p.name), lat: +p.lat, lon: +p.lon })).filter(p => isFinite(p.lat) && isFinite(p.lon));
@@ -222,7 +229,7 @@ function paint() {                                      // colour the squares in
 function drawKey() {
   const c = cat(colour);
   $("keyt").textContent = c ? `Walk to the nearest: ${c.name}` : "Overall score" + (cats.some(x => x.must && x.on && x.dist) ? " (blank = ruled out)" : "");
-  $("busk").hidden = !shown("bus");
+  $("busk").hidden = !shown("bus"); $("busyk").hidden = !shown("shops"); if (shown("shops")) $("busyk").replaceChildren(...BUSY.map(([k, col], i) => cat("shops").kinds.includes(k) ? el("span", {}, el("i", { style: `background:${col}` }), ["Busiest", "Busy", "Smaller strips"][i]) : ""));
   $("k0").textContent = c ? Math.round(c.max * 1.5) + "+ min" : "0"; $("k1").textContent = c ? "0 min" : Math.round(top1); drawCut();
 }
 function indexRoads() {
@@ -272,6 +279,7 @@ function render() {
   lines(1, .8 + 10 * z, .9); cx.setLineDash([]);
   cx.globalAlpha = .9; cx.strokeStyle = C.fwy; cx.lineWidth = px(1.6 + 8 * z); cx.stroke(paths.fwy); cx.globalAlpha = 1;
   if (home && conf.home.on) drawHome(s, world, flat);
+  if (shown("shops")) drawBusy(s, world, px);
   if (shown("bus")) drawBus(s, world, px);
   if (shown("parks")) { world(); cx.strokeStyle = C.parkink; cx.lineWidth = px(2.5); cx.stroke(paths.green); }
   if (shown("rail")) drawRail(s);
@@ -355,7 +363,14 @@ const setHome = o => { conf.home = { ...conf.home, ...o }; store.put("settings/m
 $("homeminus").onchange = e => setHome({ minus: e.target.checked }); $("homepts").oninput = e => { $("homeptsv").textContent = `Weight: up to ${e.target.value} points off`; setHome({ pts: +e.target.value }); }; $("homefar").oninput = e => { $("homefarv").textContent = `Keep my distance: ${farText(+e.target.value)}`; setHome({ far: +e.target.value }); };
 $("homeon").onchange = e => setHome({ on: e.target.checked }); $("homeby").onchange = e => setHome({ dots: e.target.value });
 /* ---------- showing where places are ---------- */
-const shown = id => { const c = cat(id); return !!((transit || id === "parks") && c && c.base && (c.show || editing === c || colour === id)); };
+const shown = id => { const c = cat(id); return !!((id === "shops" ? busyAreas : transit || id === "parks") && c && c.base && (c.show || editing === c || colour === id)); };
+/* Busy areas are shaded, not dotted: each level is the ring between its outline and the next one's */
+const BUSY = [["major", "#ff9d00", .62], ["busy", "#ffc531", .6], ["local", "#ffe08a", .55]];
+function drawBusy(s, world, px) {
+  const c = cat("shops"); world();
+  for (const [k, col, a] of BUSY) if (c.kinds.includes(k)) { cx.fillStyle = col; cx.globalAlpha = a; cx.fill(paths.busy[k].ring, "evenodd"); }
+  cx.globalAlpha = 1; cx.strokeStyle = "#7a4300"; cx.lineWidth = px(s < .03 ? 1 : 1.8); for (const [k] of BUSY) if (c.kinds.includes(k)) cx.stroke(paths.busy[k].line);
+}
 const spots = new WeakMap(), where = c => { let a = spots.get(c.list); if (!a) { a = new Float32Array(c.list.length * 2); c.list.forEach((p, i) => { [a[2 * i], a[2 * i + 1]] = toM(p.lat, p.lon); }); spots.set(c.list, a); } return a; };
 function drawBus(s, world, px) {                        // streets, not stops: thicker where buses come more often
   world(); const near = s > .03;
@@ -383,7 +398,7 @@ function drawPlaces(s, fits) {                          // dots when there are m
   const names = [];
   for (const c of cats) {
     if (!c.list?.length || !(c.show || editing === c || colour === c.id)) continue;
-    const at = where(c), own = c.added.length, line = shown(c.id) && (c.id === "bus" ? s < .2 : c.id === "rail" ? s < .1 : c.id === "parks" && s < .05), hit = [];
+    const at = where(c), own = c.added.length, line = shown(c.id) && (c.id === "shops" || s < ({ bus: .2, rail: .1, parks: .05 }[c.id] || 0)), hit = [];
     for (let i = 0, n = c.list.length; i < n; i++) { if (line && i < n - own) continue; const x = sx(at[2 * i]), y = sy(at[2 * i + 1]); if (x > -12 && y > -12 && x < W + 12 && y < H + 12) hit.push(i, x, y); }
     const n = hit.length / 3, r = n > 6000 ? .7 : n > 2000 ? 1.8 : n > 500 ? 3 : n > 140 ? 4.5 : 10;
     if (r < 2) { if (r > 1) { cx.fillStyle = "#fff"; for (let i = 0; i < hit.length; i += 3) cx.fillRect(hit[i + 1] - r - .6, hit[i + 2] - r - .6, 2 * r + 1.2, 2 * r + 1.2); } cx.fillStyle = r > 1 || !dark() ? markOf(c)[0] : "#ffd0e6"; for (let i = 0; i < hit.length; i += 3) cx.fillRect(hit[i + 1] - r, hit[i + 2] - r, 2 * r, 2 * r); continue; }
@@ -400,6 +415,7 @@ function drawPlaces(s, fits) {                          // dots when there are m
     const got = new Map(); cx.font = "700 12px Overpass,Arial";
     for (const b of transit.bus) { if (b[0] < 2 && s < .1) continue; for (let i = 4; i < b.length; i += 2) { const x = (sx(b[i] * meta.unit) + sx(b[i - 2] * meta.unit)) / 2, y = (sy(b[i + 1] * meta.unit) + sy(b[i - 1] * meta.unit)) / 2; if (x < 20 || y < 20 || x > W - 20 || y > H - 20) continue; const g = got.get(b[1]) || []; if (g.some(p => Math.hypot(p[0] - x, p[1] - y) < 360)) continue; const t = b[1].replace(/\//g, " · "); cx.font = "700 12px Overpass,Arial"; const w = cx.measureText(t).width + 10; if (!fits(x, y, w + 8, 24)) continue; g.push([x, y]); got.set(b[1], g); cx.fillStyle = C.ink; cx.beginPath(); cx.roundRect(x - w / 2, y - 9, w, 18, 4); cx.fill(); cx.fillStyle = C.bg; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(t, x, y + 1); } }
   }
+  if (shown("shops")) { const c = cat("shops"), have = new Set(c.list?.map(p => p.name)); for (const [n, k, x, y] of busyAreas.areas) if (s > [.03, .07, .13][k] && c.kinds.includes(BUSY[k][0]) && have.has(n)) label(n.split(",")[0], sx(x * meta.unit), sy(y * meta.unit), 13, fits); }
   for (const [t, x, y] of names) label(t, x, y, 13, fits);
 }
 const label = (t, x, y, size, fits) => { if (x < 0 || y < 0 || x > W || y > H) return; cx.font = `600 ${size}px Overpass,Arial`; if (fits(x, y, cx.measureText(t).width + 4, size + 3)) halo(t, x, y, size, 600); };
@@ -514,7 +530,7 @@ function drawSpot() {
   box.replaceChildren(
     el("div", { className: "top" }, el("div", { className: "big", textContent: Math.round(score) }), el("div", {}, el("h2", { textContent: name }), el("p", { className: "dim", textContent: out ? "Ruled out: a must-have is too far" : hoodCity(h) || "Score out of 100" })), el("button", { textContent: "×", "aria-label": "Close this spot", onclick: () => { spot = null; focusLeg = null; drawSpot(); draw(); } })),
     el("div", { style: "margin-top:12px" }, ...legs.map(({ c, p, near, last }) => {
-      const b = el("button", { className: "leg", "aria-pressed": String(focusLeg === c.id), title: "Show this walk", onclick: () => { focusLeg = focusLeg === c.id ? null : c.id; if (focusLeg && spot.res[c.id].path) frame(spot.res[c.id].path); drawSpot(); draw(); } },
+      const b = el("button", { className: "leg", "aria-pressed": String(focusLeg === c.id), title: "Show this walk", onclick: () => { focusLeg = focusLeg === c.id ? null : c.id; if (focusLeg && spot.res[c.id]?.path) frame(spot.res[c.id].path); drawSpot(); draw(); } },
         el("span", { textContent: c.name }), el("span", { textContent: near ? showMin(mins(near.d)) : "over an hour" }),
         el("small", { textContent: near ? c.list[near.i].name : "Nothing in reach" }), el("small", { textContent: c.k > 1 && last ? `${c.k} within ${Math.max(1, Math.ceil(mins(last.d)))} min` : "" }), el("span", { className: "bar" }, el("i", { style: `width:${Math.round(p * 100)}%` })));
       return b;
@@ -540,8 +556,8 @@ async function drawPins() {
 /* ---------- panel ---------- */
 function drawColour() { $("colour").replaceChildren(el("option", { value: "all", textContent: "Overall score" }), ...cats.map(c => el("option", { value: c.id, textContent: "Walk to " + c.name }))); if (!cat(colour)) colour = "all"; $("colour").value = colour; }
 $("colour").onchange = e => { colour = e.target.value; paint(); drawKey(); };
-const which = c => { const k = ticked(c).map(kindName); return !k.length ? "" : k.length < 3 ? ` (${k.join(" and ")})` : ` (${k.length} kinds)`; };
-const about = c => { const n = tally(c); return KINDS[c.id] && !n && c.list ? "No gyms picked yet. Press Choose." : `${n.toLocaleString()} ${n === 1 ? c.unit.replace(/s$/, "") : c.unit}${which(c)}, ${c.k > 1 ? c.k + " " : ""}within ${c.good} to ${c.max} min${c.must ? ", must-have" : ""}`; };
+const which = c => { const k = ticked(c).map(kindName); return !k.length || c.id === "shops" ? "" : k.length < 3 ? ` (${k.join(" and ")})` : ` (${k.length} kinds)`; };
+const about = c => { const n = tally(c); return KINDS[c.id] && !n && c.list ? `No ${c.unit} picked yet. Press Choose.` : `${n.toLocaleString()} ${n === 1 ? c.unit.replace(/s$/, "") : c.unit}${which(c)}, ${c.k > 1 ? c.k + " " : ""}within ${c.good} to ${c.max} min${c.must ? ", must-have" : ""}`; };
 /* shares of the score */
 function shares() {                                     // percent of the score; for one that is off, what it would take if switched on
   const sum = cats.reduce((s, c) => s + (c.on ? wt(c) : 0), 0), out = new Map();
@@ -603,7 +619,8 @@ $("size").onchange = async e => { conf.size = +e.target.value; store.put("settin
 async function layGrid() { busy(1, "Laying out the grid…"); for (const c of cats) { c.dist = null; c.pts = null; } total = null; try { grid = await ask("setGrid", conf.size); } finally { busy(-1); } }
 
 /* ---------- editing one category ---------- */
-let editT; const changed = c => { store.cat(c); c.list = places(c); clearTimeout(editT); editT = setTimeout(() => refresh([c]), 250); drawKinds(); drawList(); drawCats(); draw(); };
+let editT; const changed = c => { store.cat(c); c.list = places(c); if (spot) delete spot.res[c.id];   // its numbers point into the old list
+  clearTimeout(editT); editT = setTimeout(() => refresh([c]), 250); drawKinds(); drawList(); drawCats(); draw(); };
 function addPlaces(c, list) {
   const have = new Set(places(c).map(key)), back = new Set(list.map(key)), before = { added: c.added, removed: c.removed };
   c.removed = c.removed.filter(k => !back.has(k)); const now = new Set(places(c).map(key));
@@ -636,12 +653,12 @@ function openEditor(c) {
 }
 let kindT;
 function drawKinds() {                                   // which kinds count, from KINDS; a kind's number is what is in the starter list
-  const c = editing, box = $("kinds"); if (!c || !box) return; const on = new Set(ticked(c)), many = {}, at = document.activeElement?.id; for (const p of files[c.id]) many[p.kind] = (many[p.kind] || 0) + 1;
+  const c = editing, box = $("kinds"); if (!c || !box) return; const on = new Set(ticked(c)), many = {}, at = document.activeElement?.id, [head, note] = KINDTEXT[c.id]; if (c.id === "shops") busyAreas?.areas.forEach(a => { const k = KINDS.shops[0][1][a[1]][0]; many[k] = (many[k] || 0) + 1; }); else for (const p of files[c.id]) many[p.kind] = (many[p.kind] || 0) + 1;
   const set = next => { c.kinds = KINDS[c.id].flatMap(g => g[1].map(k => k[0])).filter(k => next.has(k)); c.base = true; drawKinds(); clearTimeout(kindT); kindT = setTimeout(() => changed(c), 250); };
-  box.replaceChildren(el("header", {}, el("h2", { textContent: "Which gyms count" })), el("p", { className: "dim", textContent: "The nearest one you tick is the one scored." }), ...KINDS[c.id].flatMap(([title, list]) => {
+  box.replaceChildren(el("header", {}, el("h2", { textContent: head })), el("p", { className: "dim", textContent: note }), ...KINDS[c.id].flatMap(([title, list]) => {
     const all = list.every(k => on.has(k[0]));
     return [el("div", { className: "kindhead" }, el("h3", { textContent: title }), el("button", { className: "text", id: "all-" + list[0][0], textContent: all ? "Untick all" : "Tick all", "aria-label": `${all ? "Untick" : "Tick"} all: ${title}`, onclick: () => { const n = new Set(on); for (const [k] of list) all ? n.delete(k) : n.add(k); set(n); } })),
-      el("div", { className: "kinds" }, ...list.map(([k, name]) => el("label", { className: title === "Independent" ? "wide" : "" }, el("input", { type: "checkbox", id: "kind-" + k, checked: on.has(k), onchange: e => { const n = new Set(on); e.target.checked ? n.add(k) : n.delete(k); set(n); } }), el("span", { textContent: name }), el("small", { textContent: many[k] || 0 }))))];
+      el("div", { className: "kinds" }, ...list.map(([k, name]) => el("label", { className: title === "Independent" || c.id === "shops" ? "wide" : "" }, el("input", { type: "checkbox", id: "kind-" + k, checked: on.has(k), onchange: e => { const n = new Set(on); e.target.checked ? n.add(k) : n.delete(k); set(n); } }), el("span", { textContent: name }), el("small", { textContent: many[k] || 0 }))))];
   }));
   if (at && box.contains($(at))) $(at).focus({ preventScroll: true });
 }
@@ -649,11 +666,16 @@ function setAdding(on) { adding = on; const b = $("clickadd"); b.className = on 
 const row = (p, sub, label, act) => el("div", {}, el("button", { className: "go2", title: "Show on map", onclick: () => { const [x, y] = toM(p.lat, p.lon); flyTo(x, y, .3); } }, p.name, sub ? el("small", { textContent: sub }) : null), el("button", { className: "text", textContent: label, "aria-label": `${label} ${p.name}`, onclick: act }));
 function drawList() {
   const c = editing; if (!c) return; const f = $("filter").value.trim().toLowerCase(), all = places(c), hit = f ? all.filter(p => p.name.toLowerCase().includes(f)) : all, mine = new Set(c.added);
-  $("lcount").textContent = `${hit.length.toLocaleString()} ${f ? "matching" : "in this list"}${c.missed && !f ? ` (${c.missed} too far from a street)` : ""}`;
+  const group = c.id === "shops" ? new Map() : null; if (group) for (const p of hit) group.has(p.name) ? group.get(p.name).push(p) : group.set(p.name, [p]);
+  const many = group ? group.size : hit.length;
+  $("lcount").textContent = `${many.toLocaleString()} ${f ? "matching" : "in this list"}${c.missed && !f ? ` (${c.missed} too far from a street)` : ""}`;
   const swap = (msg, next) => { const was = { base: c.base, added: c.added, removed: c.removed, kinds: c.kinds }; Object.assign(c, next); $("filter").value = ""; changed(c); toast(msg, () => { Object.assign(c, was); changed(c); }); };
-  $("bulk").replaceChildren(...(f && hit.length && hit.length < all.length ? [el("button", { textContent: `Keep only these ${hit.length.toLocaleString()}`, disabled: hit.length > 3000, onclick: () => swap(`Kept ${hit.length}.`, { base: false, added: hit.map(({ name, lat, lon }) => ({ name, lat, lon })), removed: [] }) }),
-      el("button", { textContent: "Remove these", disabled: hit.length > 3000, onclick: () => swap(`Removed ${hit.length}.`, { added: c.added.filter(p => !hit.includes(p)), removed: [...c.removed, ...hit.filter(p => !mine.has(p)).map(key)] }) })]
+  $("bulk").replaceChildren(...(f && hit.length && hit.length < all.length ? [el("button", { textContent: `Keep only these ${many.toLocaleString()}`, disabled: hit.length > 3000, onclick: () => swap(`Kept ${many}.`, { base: false, added: hit.map(({ name, lat, lon }) => ({ name, lat, lon })), removed: [] }) }),
+      el("button", { textContent: "Remove these", disabled: hit.length > 3000, onclick: () => swap(`Removed ${many}.`, { added: c.added.filter(p => !hit.includes(p)), removed: [...c.removed, ...hit.filter(p => !mine.has(p)).map(key)] }) })]
     : f ? [] : [all.length ? el("button", { textContent: "Empty the list", onclick: () => swap("List emptied.", { base: false, added: [], removed: [] }) }) : null, c.starter && (!c.base || c.removed.length) ? el("button", { textContent: "Restore starter list", onclick: () => swap("Starter list restored.", { base: true, removed: [] }) }) : null].filter(Boolean)));
+  if (group) { const sum = ps => ps.reduce((s, p) => s + (p.count || 1), 0), rows = [...group.values()].sort((a, b) => sum(b) - sum(a));
+    $("elist").replaceChildren(...rows.slice(0, 80).map(ps => row(ps.reduce((a, b) => (b.count || 1) > (a.count || 1) ? b : a), ps[0].count ? `${sum(ps).toLocaleString()} restaurants, bars and shops` : "", "Remove", () => { const own = new Set(ps); swap(`Removed ${ps[0].name}.`, { added: c.added.filter(p => !own.has(p)), removed: [...c.removed, ...ps.filter(p => !mine.has(p)).map(key)] }); })),
+      ...(rows.length > 80 ? [el("p", { className: "dim", style: "padding:10px 0", textContent: `${rows.length - 80} more. Filter to find one.` })] : rows.length ? [] : [el("p", { className: "dim", style: "padding:10px 0", textContent: f ? "No match in this list." : "Empty. Tick a level or add places above." })])); return; }
   $("elist").replaceChildren(...hit.slice(0, 80).map(p => row(p, p.count > 1 ? `and ${p.count - 1} more on this block` : "", "Remove", () => { const was = { added: c.added, removed: c.removed }; if (mine.has(p)) c.added = c.added.filter(q => q !== p); else c.removed = [...c.removed, key(p)]; changed(c); toast(`Removed ${p.name}.`, () => { Object.assign(c, was); changed(c); }); })),
     ...(hit.length > 80 ? [el("p", { className: "dim", style: "padding:10px 0", textContent: `${(hit.length - 80).toLocaleString()} more. Filter to find one.` })] : hit.length ? [] : [el("p", { className: "dim", style: "padding:10px 0", textContent: f ? "No match in this list." : "Empty. Search or paste places above." })]));
 }
@@ -713,6 +735,10 @@ async function start(was = {}) {
     if (!W) { const r = $("map").getBoundingClientRect(); W = r.width; H = r.height; }
     was.view ? view = was.view : fit(); $("wait").hidden = true; draw(); document.fonts?.load("700 14px Overpass").then(draw, () => {});
     busy(1, "Building the walking network…"); await ask("load", m, buf); await opened; busy(-1); setInputs(); recolour(); drawCats();
+    json("data/busy.json").then(b => {
+      const poly = rs => { const p = new Path2D(); for (const r of rs) { for (let i = 0; i < r.length; i += 2) i ? p.lineTo(r[i], r[i + 1]) : p.moveTo(r[i], r[i + 1]); p.closePath(); } return p; };
+      paths.busy = {}; BUSY.forEach(([k], i) => paths.busy[k] = { line: poly(b.shades[k]), ring: poly([...b.shades[k], ...(i ? b.shades[BUSY[i - 1][0]] : [])]) }); busyAreas = b; drawKey(); draw(); drawKinds();
+    }).catch(e => { console.error(e); toast("Couldn’t load the busy areas."); });
     json("data/transit.json").then(t => { transit = t; paths.bus = {}; for (const l of [1, 2, 3]) { const p = paths.bus[l] = new Path2D(); for (const b of t.bus) if (b[0] === l) for (let i = 2; i < b.length; i += 2) i > 2 ? p.lineTo(b[i], b[i + 1]) : p.moveTo(b[i], b[i + 1]); } drawKey(); draw(); }).catch(e => { console.error(e); toast("Couldn’t load the transit lines."); });
     Promise.all([json("data/homeless.json"), get("data/homeless.bin")]).then(([m, b]) => { readHome(m, b); drawHomeKey(); if (booted) { rescore(); drawPins(); } if (spot) drawSpot(); draw(); }).catch(e => { console.error(e); toast("Couldn’t load the homelessness data."); });
     await layGrid();

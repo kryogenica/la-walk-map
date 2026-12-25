@@ -74,6 +74,7 @@ label.f{display:block;font-weight:600;font-size:15px;margin-top:14px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;z-index:9;max-width:calc(100vw - 32px);font-size:15px;min-height:48px}
 #toast button{background:none;color:inherit;text-decoration:underline}
 .near{border-top:1px solid var(--line);padding-top:10px;font-size:14px;line-height:1.4}.near p{margin-top:4px}.near b{display:flex;justify-content:space-between;gap:10px}
+#busyk{display:flex;gap:12px;margin-top:8px;border-top:1px solid var(--line);padding-top:7px;flex-wrap:wrap}#busyk[hidden]{display:none}#busyk span{display:flex;gap:6px;align-items:center}#busyk i{width:18px;height:12px;border:1.5px solid #7a4300;border-radius:3px}
 #homk{margin-top:8px;border-top:1px solid var(--line);padding-top:7px;line-height:1.25;display:grid;gap:4px}#homk span{display:grid;grid-template-columns:20px 1fr;gap:6px;align-items:center}#homk i{justify-self:center;border-radius:50%;box-shadow:0 0 0 1px #d8d8d8}#homk .reach{width:18px;height:18px;background:radial-gradient(#0c0c0cd0,#0c0c0c40),#c9c5c7;box-shadow:none}#homk .none{width:20px;height:14px;border-radius:0;box-shadow:none;background:repeating-linear-gradient(-45deg,#777 0 1px,#c9c5c7 1px 5px)}
 .check{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
 [hidden]{display:none!important}
@@ -86,7 +87,7 @@ label.f{display:block;font-weight:600;font-size:15px;margin-top:14px}
   <label id="pick"><select id="colour" aria-label="Colour the map by"></select></label>
   <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" aria-label="Show all of LA" style="font-size:15px">All</button></div>
   <div id="busy" role="status" hidden></div>
-  <div id="key"><div id="keyt"></div><div id="scale"><div id="ramp"></div><input type="range" id="cut" min="0" step="1" aria-label="Cutoff"></div><div id="ends"><span id="k0"></span><span id="k1"></span></div><label id="cutrow"><input type="checkbox" id="cuton"><span id="cutt"></span></label><div id="busk" hidden>Buses every <span style="--h:5px">5 min</span><span style="--h:2.5px">10</span><span style="--h:1.2px">15, closer in</span></div><div id="homk" hidden></div><select id="palette" aria-label="Map colours"></select></div>
+  <div id="key"><div id="keyt"></div><div id="scale"><div id="ramp"></div><input type="range" id="cut" min="0" step="1" aria-label="Cutoff"></div><div id="ends"><span id="k0"></span><span id="k1"></span></div><label id="cutrow"><input type="checkbox" id="cuton"><span id="cutt"></span></label><div id="busyk" hidden></div><div id="busk" hidden>Buses every <span style="--h:5px">5 min</span><span style="--h:2.5px">10</span><span style="--h:1.2px">15, closer in</span></div><div id="homk" hidden></div><select id="palette" aria-label="Map colours"></select></div>
   <div id="tip"></div>
   <div id="wait"><h2>Loading LA’s streets</h2><progress id="bar" max="1" value="0"></progress><p class="dim" id="waitt">Getting the walking network</p></div>
 </main>
