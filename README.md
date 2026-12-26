@@ -31,6 +31,7 @@ Everyone wants something different, so nearly everything can be changed:
 - **Say how far is too far.** Press **Edit** (or **Choose**) on a category to set how many minutes you'd walk.
 - **Set a must-have.** Squares that are too far from it disappear from the map.
 - **Add your own places**, such as work or a friend's home. Search by name, paste a Google Maps link, or click the map.
+- **Need more room?** Click the title of the legend, at the lower left, to fold it away.
 - **See places on the map.** Tap the round symbol beside a category.
 
 Your choices are saved in your own browser. There's no account.
@@ -40,7 +41,7 @@ Your choices are saved in your own browser. There's no account.
 | | Full points within | No points beyond |
 |---|---|---|
 | **Supermarkets** | 5 min | 20 min |
-| **Busy areas** (streets full of shops, bars and restaurants) | 5 min | 20 min |
+| **Busy areas** (streets full of shops, bars and restaurants) | 3 blocks of its edge | 12 blocks |
 | **Coffee shops** (average of the nearest 3) | 5 min | 15 min |
 | **Gyms** | 10 min | 30 min |
 | **Metro rail entrances** | 6 min | 20 min |
@@ -53,7 +54,7 @@ These are the starting settings, and each one counts equally until you change it
 
 ### Busy areas
 
-The yellow and orange patches are where shops, bars and restaurants cluster, much like the shaded areas on Google Maps.
+The yellow and orange patches are where shops, bars and restaurants cluster, much like the shaded areas on Google Maps. Living inside one or up to 3 blocks away gets full points. After that the points fade, down to none at 12 blocks.
 
 ![Central LA with busy streets such as Melrose, Rodeo Drive and Hollywood shaded in yellow and orange](docs/images/busy.jpg)
 

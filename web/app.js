@@ -10,7 +10,7 @@ const wt = c => c.w ?? 1, OLD = { supermarkets: 9, shops: 8, coffee: 6, gyms: 6,
 /* Starter categories. good = minutes for full points, max = minutes at which points reach zero, k = how many places count. */
 const STARTERS = [
   { id: "supermarkets", name: "Supermarkets", unit: "stores", good: 5, max: 20, k: 1 },
-  { id: "shops", name: "Busy areas", unit: "areas", good: 5, max: 20, k: 1, kinds: ["major", "busy"], show: true },
+  { id: "shops", name: "Busy areas", unit: "areas", good: 3, max: 12, k: 1, kinds: ["major", "busy"], show: true, far: 130 },   // good and max in blocks of `far` metres, from the edge of the shading
   { id: "coffee", name: "Coffee shops", unit: "shops", good: 5, max: 15, k: 3 },
   { id: "gyms", name: "Gyms", unit: "gyms", good: 10, max: 30, k: 1, kinds: ["la-fitness"] },
   { id: "rail", name: "Metro rail entrances", unit: "entrances", good: 6, max: 20, k: 1 },
@@ -45,7 +45,7 @@ const SPARE = ["#3a3fa8", "#7d1f2e", "#4c5a00", "#5a3a75", "#005d86", "#7a4a00"]
 const markOf = c => MARKS[c.id] || [SPARE[[...c.id].reduce((n, x) => n * 31 + x.charCodeAt(0) >>> 0, 7) % SPARE.length], null];
 const KM = 1.60934;
 let cats = STARTERS.map((c, i) => ({ w: null, must: false, on: true, show: false, base: true, starter: true, order: i, added: [], removed: [], ...c }));
-let pins = [], conf = { speed: 4.8, size: 200, palette: "bluered", cut: { on: false, at: {} }, home: { on: false, dots: "both", far: 200, minus: true, pts: 100 } };
+let pins = [], conf = { speed: 4.8, size: 200, palette: "bluered", legend: true, cut: { on: false, at: {} }, home: { on: false, dots: "both", far: 200, minus: true, pts: 100 } };
 let meta, G, shapes, transit = null, busyAreas = null, park = null, hoodOf, grid = null, total = null, top1 = 1, areas = [];
 let spot = null, colour = "all", editing = null, adding = false, focusLeg = null;
 const files = {};                                       // starter places by category id
@@ -54,7 +54,9 @@ const key = p => p.name + "|" + p.lat + "|" + p.lon;
 const places = c => { const gone = new Set(c.removed); return [...(c.base && files[c.id] || []).filter(p => (!p.kind || c.kinds.includes(p.kind)) && !gone.has(key(p))), ...c.added]; };
 const tally = c => c.list ? c.id === "shops" ? new Set(c.list.map(p => p.name)).size : c.list.reduce((s, p) => s + (p.count || 1), 0) : 0;
 const mins = dm => dm / 10 / (conf.speed * 1000 / 60);
-const points = (m, c) => m <= c.good ? 1 : m >= c.max ? 0 : (c.max - m) / (c.max - c.good);
+const BLOCK = STARTERS.find(c => c.id === "shops").far, inMin = c => c.id === "shops" ? [c.good, c.max].map(n => n * BLOCK / (conf.speed * 1000 / 60)) : [c.good, c.max];   // where points start to fade and run out, in minutes
+const points = (m, c) => { const [g, z] = inMin(c); return m <= g ? 1 : m >= z ? 0 : (z - m) / (z - g); };
+const blocks = dm => { const n = Math.round(dm / 10 / BLOCK); return n < 1 ? "under a block" : n === 1 ? "1 block" : n + " blocks"; };
 const showMin = m => m < 1 ? "under 1 min" : Math.round(m) + " min";
 
 /* ---------- worker ---------- */
@@ -87,7 +89,7 @@ const store = {
   take(path, data) {
     const j = plain(data); if (data == null || this.last[path] === j || this.timers[path]) return; this.last[path] = j;
     const [col, id] = path.split("/"), d = JSON.parse(j);
-    if (col === "settings") { conf = { ...conf, speed: +d.speed || 4.8, size: [100, 200, 400].includes(+d.size) ? +d.size : 200, palette: palette(d.palette), cut: { on: !!d.cut?.on, at: Object.fromEntries(Object.entries(d.cut?.at || {}).filter(([, v]) => isFinite(v))) }, home: { on: !!d.home?.on, dots: ["count", "reports"].includes(d.home?.dots) ? d.home.dots : "both", far: Math.max(10, Math.min(400, +d.home?.far || 200)), minus: d.home?.minus !== false, pts: Math.max(0, Math.min(100, +(d.home?.pts ?? 100) || 0)) } }; }
+    if (col === "settings") { conf = { ...conf, speed: +d.speed || 4.8, size: [100, 200, 400].includes(+d.size) ? +d.size : 200, palette: palette(d.palette), legend: d.legend !== false, cut: { on: !!d.cut?.on, at: Object.fromEntries(Object.entries(d.cut?.at || {}).filter(([, v]) => isFinite(v))) }, home: { on: !!d.home?.on, dots: ["count", "reports"].includes(d.home?.dots) ? d.home.dots : "both", far: Math.max(10, Math.min(400, +d.home?.far || 200)), minus: d.home?.minus !== false, pts: Math.max(0, Math.min(100, +(d.home?.pts ?? 100) || 0)) } }; }
     if (col === "spots") { pins = pins.filter(p => p.id !== id); if (!d.deleted) pins.push({ id, name: String(d.name), lat: +d.lat, lon: +d.lon }); }
     if (col === "categories") {
       let c = cat(id); if (d.deleted) { cats = cats.filter(x => x !== c); } else {
@@ -96,8 +98,9 @@ const store = {
         if (KINDS[id]) {
           const first = STARTERS.find(x => x.id === id); if (!Array.isArray(d.kinds)) {   // saves from when these were LA Fitness alone, and the 20 nearest shops
             c.kinds = first.kinds; if (id === "gyms" && c.name === "LA Fitness") c.name = first.name;
-            if (id === "shops") { if (c.name === "Shops and restaurants") c.name = first.name; if (c.good === 4 && c.max === 15) { c.good = first.good; c.max = first.max; } c.unit = first.unit; c.k = 1; c.show = true; c.removed = []; }
+            if (id === "shops") { if (c.name === "Shops and restaurants") c.name = first.name; if (c.good === 4 && c.max === 15) c.max = 20; c.unit = first.unit; c.k = 1; c.show = true; c.removed = []; }
           }
+          if (id === "shops" && d.far !== BLOCK) { c.good = first.good; c.max = Math.max(first.good + 1, Math.min(24, Math.round(c.max * 80 / BLOCK))); c.far = BLOCK; c.k = 1; }   // saved when it was in minutes
           if (id === "parking") c.far = Math.max(50, Math.min(400, +c.far || 200));
           const known = KINDS[id].flatMap(g => g[1].map(k => k[0])); c.kinds = c.kinds.filter(k => known.includes(k));
         }
@@ -151,7 +154,7 @@ async function refresh(list) {                          // re-measure the catego
 function measure(c) {
   if (c.id === "parking") return measurePark(c);
   const N = grid.nx * grid.ny, out = c.pts = new Float32Array(N), K = c.dk, d = c.dist, k = 1 / (conf.speed * 10000 / 60);
-  const g = c.good, m = c.max, r = 1 / Math.max(.01, m - g);
+  const [g, m] = inMin(c), r = 1 / Math.max(.01, m - g);
   for (let q = 0; q < N; q++) { let s = 0; for (let i = q * K; i < q * K + K; i++) { const t = d[i] * k; if (d[i] === 65535 || t >= m) break; s += t <= g ? 1 : (m - t) * r; } out[q] = s / K; }
 }
 const live = () => cats.filter(c => c.on && (c.id === "parking" ? park : c.dist) && wt(c) > 0);
@@ -206,17 +209,19 @@ function readColours() {
 }
 const shade = v => { const p = Math.max(0, Math.min(.9999, v)) * 4, i = p | 0, f = p - i, a = C.ramp[i], b = C.ramp[i + 1]; return [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])]; };
 /* the cutoff: a score, or minutes when the map is coloured by one category; anything worse takes the lowest colour */
-const walkTo = () => { const c = cat(colour); return c?.id === "parking" ? null : c; };
-const cutAt = () => { const c = walkTo(); return colour === "parking" ? conf.cut.at.parking ?? 50 : c ? Math.min(conf.cut.at[c.id] ?? c.max, Math.round(c.max * 1.5)) : conf.cut.at.all ?? 50; };
+const byPoints = { parking: "parking", shops: "blocks" }, walkTo = () => byPoints[colour] ? null : cat(colour);   // coloured by points, not minutes; the names are where the cutoff is saved
+const cutAt = () => { const c = walkTo(); return byPoints[colour] ? conf.cut.at[byPoints[colour]] ?? 50 : c ? Math.min(conf.cut.at[c.id] ?? c.max, Math.round(c.max * 1.5)) : conf.cut.at.all ?? 50; };
 function drawCut() {
-  const c = walkTo(), top = c ? Math.round(c.max * 1.5) : colour === "parking" ? 100 : Math.round(top1), at = Math.min(cutAt(), top), r = $("cut"), p = 100 * (c ? top - at : at) / top, on = conf.cut.on;
+  const c = walkTo(), top = c ? Math.round(c.max * 1.5) : byPoints[colour] ? 100 : Math.round(top1), at = Math.min(cutAt(), top), r = $("cut"), p = 100 * (c ? top - at : at) / top, on = conf.cut.on;
   r.max = top; r.value = c ? top - at : at; r.className = on ? "" : "off"; r.setAttribute("aria-valuetext", c ? `${at} minutes` : `score ${at}`);
   $("cuton").checked = on; $("cutt").textContent = c ? `Cut off past ${at} min` : `Cut off below ${at}`;
   const rgb = a => `rgb(${a.map(Math.round)})`, stops = C.ramp.map((a, i) => [i * 25, rgb(a)]).filter(([x]) => !on || x > p).map(([x, a]) => `${a} ${x}%`);
   $("ramp").style.background = `linear-gradient(90deg,${on ? [`${rgb(C.ramp[0])} 0 ${p}%`, `${rgb(shade(p / 100))} ${p}%`, ...stops] : stops})`;
 }
 const setCut = o => { conf.cut = { ...conf.cut, ...o }; store.put("settings/main", { ...conf }); drawCut(); paint(); };
-$("cut").oninput = e => { const c = walkTo(), v = +e.target.value; setCut({ on: true, at: { ...conf.cut.at, [colour]: c ? +e.target.max - v : v } }); };
+$("cut").oninput = e => { const c = walkTo(), v = +e.target.value; setCut({ on: true, at: { ...conf.cut.at, [byPoints[colour] || colour]: c ? +e.target.max - v : v } }); };
+const foldKey = () => { $("keybody").hidden = !conf.legend; $("key").classList.toggle("shut", !conf.legend); $("keyb").setAttribute("aria-expanded", conf.legend); $("keyb").title = conf.legend ? "Hide the legend" : "Show the legend"; };
+$("keyb").onclick = () => { conf.legend = !conf.legend; store.put("settings/main", { ...conf }); foldKey(); if (view) draw(); };
 $("cuton").onchange = e => setCut({ on: e.target.checked });
 function paint() {                                      // colour the squares into a one-pixel-per-square image
   if (!grid || !total) return;
@@ -225,7 +230,7 @@ function paint() {                                      // colour the squares in
   for (let j = 0, q = 0; j < ny; j++) for (let i = 0; i < nx; i++, q++) {
     let v = -1;
     if (colour === "all") v = total[q] < 0 ? -1 : cut !== null && Math.round(total[q]) < cut ? 0 : total[q] / top1;
-    else if (c?.id === "parking") { if (!park) continue; const p = (c.pts || measure(c))[q]; v = grid.edge[q] < 0 || p < 0 ? -1 : cut !== null && Math.round(100 * p) < cut ? 0 : p; }
+    else if (c && byPoints[c.id]) { if (c.id === "parking" ? !park : !c.dist) continue; if (!c.pts) measure(c); const p = c.pts[q]; v = grid.edge[q] < 0 || p < 0 ? -1 : cut !== null && Math.round(100 * p) < cut ? 0 : p; }
     else if (c?.dist) { const d = c.dist[q * c.dk]; v = grid.edge[q] < 0 ? -1 : d === 65535 || cut !== null && Math.round(mins(d)) > cut ? 0 : Math.max(0, 1 - mins(d) / (c.max * 1.5)); }
     if (v < 0) continue;                                 // blank means ruled out, or no street to walk on
     const o = ((ny - 1 - j) * nx + i) * 4, k = lut[Math.min(255, v * 255 | 0)]; im.data[o] = k[0]; im.data[o + 1] = k[1]; im.data[o + 2] = k[2]; im.data[o + 3] = 225;
@@ -234,10 +239,10 @@ function paint() {                                      // colour the squares in
 }
 function drawKey() {
   const c = cat(colour);
-  $("keyt").textContent = c?.id === "parking" ? "Street parking (blank = no estimate)" : c ? `Walk to the nearest: ${c.name}` : "Overall score" + (cats.some(x => x.must && x.on && x.dist) ? " (blank = ruled out)" : "");
+  $("keyt").textContent = c?.id === "parking" ? "Street parking (blank = no estimate)" : c?.id === "shops" ? `Distance to: ${c.name}` : c ? `Walk to the nearest: ${c.name}` : "Overall score" + (cats.some(x => x.must && x.on && x.dist) ? " (blank = ruled out)" : "");
   $("busk").hidden = !shown("bus"); $("busyk").hidden = !shown("shops"); if (shown("shops")) $("busyk").replaceChildren(...BUSY.map(([k, col], i) => cat("shops").kinds.includes(k) ? el("span", {}, el("i", { style: `background:${col}` }), ["Busiest", "Busy", "Smaller strips"][i]) : ""));
-  $("parkk").hidden = !shown("parking");
-  $("k0").textContent = c?.id === "parking" ? "hard" : c ? Math.round(c.max * 1.5) + "+ min" : "0"; $("k1").textContent = c?.id === "parking" ? "easy" : c ? "0 min" : Math.round(top1); drawCut();
+  $("parkk").hidden = !shown("parking"); foldKey();
+  $("k0").textContent = c?.id === "parking" ? "hard" : c?.id === "shops" ? `${c.max}+ blocks` : c ? Math.round(c.max * 1.5) + "+ min" : "0"; $("k1").textContent = c?.id === "parking" ? "easy" : c?.id === "shops" ? `within ${c.good}` : c ? "0 min" : Math.round(top1); drawCut();
 }
 function indexRoads() {
   nxT = Math.ceil(meta.width / TILE) + 1; nyT = Math.ceil(meta.height / TILE) + 1;
@@ -410,6 +415,10 @@ function drawPark(s) {                                  // permit streets and me
 }
 /* Busy areas are shaded, not dotted: each level is the ring between its outline and the next one's */
 const BUSY = [["major", "#ff9d00", .62], ["busy", "#ffc531", .6], ["local", "#ffe08a", .55]];
+function inBusy(lat, lon) {                               // standing inside the shading of a level that counts
+  const c = cat("shops"); if (!busyAreas || !c?.base || c.removed.length) return false; const [x, y] = toM(lat, lon);
+  return BUSY.some(([k]) => c.kinds.includes(k) && hx.isPointInPath(paths.busy[k].line, x / meta.unit, y / meta.unit, "evenodd"));
+}
 function drawBusy(s, world, px) {
   const c = cat("shops"); world();
   for (const [k, col, a] of BUSY) if (c.kinds.includes(k)) { cx.fillStyle = col; cx.globalAlpha = a; cx.fill(paths.busy[k].ring, "evenodd"); }
@@ -539,7 +548,7 @@ function hover([px, py]) {
   const i = Math.floor(mx(px) / grid.size), j = Math.floor(my(py) / grid.size), q = j * grid.nx + i;
   if (i < 0 || j < 0 || i >= grid.nx || j >= grid.ny || grid.edge[q] < 0) { t.style.display = "none"; return; }
   const c = cat(colour), pk = c?.id === "parking" ? (c.pts?.[q] ?? -1) : null, d = c?.dist?.[q * c.dk], name = hoodName(hoodOf[G.eu[grid.edge[q]]]);
-  const here = nearest(px, py); t.replaceChildren(...(here ? [el("b", { textContent: here }), el("br")] : []), el("b", { textContent: pk !== null ? pk < 0 ? "No parking estimate" : `Street parking ${hard(pk)}` : c ? d === undefined || d === 65535 ? "Over an hour" : showMin(mins(d)) : total[q] < 0 ? "Ruled out" : "Score " + Math.round(total[q]) }), el("br"), name, ...homeTip(mx(px), my(py)));
+  const here = nearest(px, py); t.replaceChildren(...(here ? [el("b", { textContent: here }), el("br")] : []), el("b", { textContent: pk !== null ? pk < 0 ? "No parking estimate" : `Street parking ${hard(pk)}` : c ? d === undefined || d === 65535 ? "Over an hour" : c.id === "shops" ? `Busy area: ${blocks(d)}` : showMin(mins(d)) : total[q] < 0 ? "Ruled out" : "Score " + Math.round(total[q]) }), el("br"), name, ...homeTip(mx(px), my(py)));
   t.style.display = "block"; t.style.left = Math.min(px + 14, W - t.offsetWidth - 6) + "px"; t.style.top = Math.min(py + 14, H - t.offsetHeight - 6) + "px";
 }
 function pickAt(x, y) {
@@ -576,9 +585,9 @@ function drawSpot() {
     el("div", { className: "top" }, el("div", { className: "big", textContent: Math.round(score) }), el("div", {}, el("h2", { textContent: name }), el("p", { className: "dim", textContent: out ? "Ruled out: a must-have is too far" : hoodCity(h) || "Score out of 100" })), el("button", { textContent: "×", "aria-label": "Close this spot", onclick: () => { spot = null; focusLeg = null; drawSpot(); draw(); } })),
     el("div", { style: "margin-top:12px" }, ...legs.map(({ c, p, near, last, park: k }) => {
       if (c.id === "parking") return el("button", { className: "leg", title: "Colour the map by street parking", onclick: () => { colour = colour === c.id ? "all" : c.id; $("colour").value = colour; paint(); drawKey(); } }, el("span", { textContent: c.name }), el("span", { textContent: k ? hard(p) : "no data" }), el("small", { style: "grid-column:1/-1;white-space:normal", textContent: parkText(k, c) }), el("span", { className: "bar" }, el("i", { style: `width:${Math.round(p * 100)}%` })));
-      const b = el("button", { className: "leg", "aria-pressed": String(focusLeg === c.id), title: "Show this walk", onclick: () => { focusLeg = focusLeg === c.id ? null : c.id; if (focusLeg && spot.res[c.id]?.path) frame(spot.res[c.id].path); drawSpot(); draw(); } },
-        el("span", { textContent: c.name }), el("span", { textContent: near ? showMin(mins(near.d)) : "over an hour" }),
-        el("small", { textContent: near ? c.list[near.i].name : "Nothing in reach" }), el("small", { textContent: c.k > 1 && last ? `${c.k} within ${Math.max(1, Math.ceil(mins(last.d)))} min` : "" }), el("span", { className: "bar" }, el("i", { style: `width:${Math.round(p * 100)}%` })));
+      const inside = c.id === "shops" && inBusy(spot.lat, spot.lon), b = el("button", { className: "leg", "aria-pressed": String(focusLeg === c.id), title: "Show this walk", onclick: () => { focusLeg = focusLeg === c.id ? null : c.id; if (focusLeg && spot.res[c.id]?.path) frame(spot.res[c.id].path); drawSpot(); draw(); } },
+        el("span", { textContent: c.name }), el("span", { textContent: inside ? "you’re in it" : near ? showMin(mins(near.d)) : "over an hour" }),
+        el("small", { textContent: near ? c.list[near.i].name : "Nothing in reach" }), el("small", { textContent: c.id === "shops" && near && !inside ? `${blocks(near.d)} to its edge` : c.k > 1 && last ? `${c.k} within ${Math.max(1, Math.ceil(mins(last.d)))} min` : "" }), el("span", { className: "bar" }, el("i", { style: `width:${Math.round(p * 100)}%` })));
       return b;
     })),
     ...(home ? [el("div", { className: "near" }, el("b", {}, "Homelessness nearby", conf.home.minus ? el("span", { textContent: `${off(less)} points` }) : ""), ...homeAt(spot.lat, spot.lon).map(t => el("p", { textContent: t })))] : []),
@@ -603,7 +612,7 @@ async function drawPins() {
 function drawColour() { $("colour").replaceChildren(el("option", { value: "all", textContent: "Overall score" }), ...cats.map(c => el("option", { value: c.id, textContent: c.id === "parking" ? c.name : "Walk to " + c.name }))); if (!cat(colour)) colour = "all"; $("colour").value = colour; }
 $("colour").onchange = e => { colour = e.target.value; paint(); drawKey(); };
 const which = c => { const k = ticked(c).map(kindName); return !k.length || c.id === "shops" ? "" : k.length < 3 ? ` (${k.join(" and ")})` : ` (${k.length} kinds)`; };
-const about = c => { if (c.id === "parking") return c.kinds.length ? `Legal spaces against cars within ${c.far} m, City of LA only${c.must ? ", must-have" : ""}` : "No spaces picked yet. Press Choose."; const n = tally(c); return KINDS[c.id] && !n && c.list ? `No ${c.unit} picked yet. Press Choose.` : `${n.toLocaleString()} ${n === 1 ? c.unit.replace(/s$/, "") : c.unit}${which(c)}, ${c.k > 1 ? c.k + " " : ""}within ${c.good} to ${c.max} min${c.must ? ", must-have" : ""}`; };
+const about = c => { if (c.id === "parking") return c.kinds.length ? `Legal spaces against cars within ${c.far} m, City of LA only${c.must ? ", must-have" : ""}` : "No spaces picked yet. Press Choose."; const n = tally(c); return KINDS[c.id] && !n && c.list ? `No ${c.unit} picked yet. Press Choose.` : `${n.toLocaleString()} ${n === 1 ? c.unit.replace(/s$/, "") : c.unit}${which(c)}, ${c.k > 1 ? c.k + " " : ""}within ${c.good} to ${c.max} ${c.id === "shops" ? "blocks" : "min"}${c.must ? ", must-have" : ""}`; };
 /* shares of the score */
 function shares() {                                     // percent of the score; for one that is off, what it would take if switched on
   const sum = cats.reduce((s, c) => s + (c.on ? wt(c) : 0), 0), out = new Map();
@@ -680,13 +689,14 @@ function closeEditor() { if (!editing) return; editing = null; adding = false; $
 function openEditor(c) {
   editing = c; adding = false; $("home").hidden = true; const box = $("editor"); box.hidden = false; $("panel").scrollTop = 0;
   const slide = (id, text, min, max, get, set) => { const l = el("label", { className: "f", htmlFor: id, textContent: text(get()) }), i = el("input", { type: "range", id, min, max, step: 1, value: get(), oninput: () => { set(+i.value); l.textContent = text(get()); if (id !== "ek") c.pts = null; store.cat(c); if (id === "ek") changed(c); else { rescore(); if (colour !== "all") paint(); } } }); return [l, i]; };
-  const good = slide("egood", v => `Full points within ${v} min`, 1, 45, () => c.good, v => { c.good = v; if (c.max <= v) { c.max = v + 1; max[1].value = c.max; max[0].textContent = `No points beyond ${c.max} min`; } });
-  const max = slide("emax", v => `No points beyond ${v} min`, 2, 60, () => c.max, v => { c.max = v; if (c.good >= v) { c.good = v - 1; good[1].value = c.good; good[0].textContent = `Full points within ${c.good} min`; } });
+  const near = c.id === "shops", full = v => near ? `Full points up to ${v} ${v === 1 ? "block" : "blocks"} outside` : `Full points within ${v} min`, none = v => `No points beyond ${v} ${near ? "blocks" : "min"}`;
+  const good = slide("egood", full, 1, near ? 20 : 45, () => c.good, v => { c.good = v; if (c.max <= v) { c.max = v + 1; max[1].value = c.max; max[0].textContent = none(c.max); } });
+  const max = slide("emax", none, 2, near ? 30 : 60, () => c.max, v => { c.max = v; if (c.good >= v) { c.good = v - 1; good[1].value = c.good; good[0].textContent = full(c.good); } });
   box.replaceChildren(
     el("button", { className: "text", textContent: "‹ Back to all categories", onclick: closeEditor }),
     el("input", { type: "text", id: "ename", value: c.name, maxLength: 40, "aria-label": "Category name", style: "font-size:24px;font-weight:800;margin-top:4px", onchange: e => { c.name = e.target.value.trim() || c.name; store.cat(c); drawColour(); drawKey(); } }),
     ...(KINDS[c.id] && (files[c.id] || c.id === "parking") ? [el("section", { id: "kinds" })] : []),
-    ...(c.id === "parking" ? [...slide("efar", v => `I’d park up to ${v} m away`, 50, 400, () => c.far, v => { c.far = v; }), el("p", { className: "dim", style: "margin-top:8px", textContent: "Full points at 12 legal spaces for every 10 cars, none at 2. Cars are the ones residents own plus 8 for each shop or restaurant. It is an estimate of how crowded the curb is; it can’t see garages, posted hours or whether a space is free tonight." })] : [...good, ...max, ...slide("ek", v => v === 1 ? "Only the nearest one counts" : `Average over the nearest ${v}, for choice`, 1, 25, () => c.k, v => { c.k = v; })]),
+    ...(c.id === "parking" ? [...slide("efar", v => `I’d park up to ${v} m away`, 50, 400, () => c.far, v => { c.far = v; }), el("p", { className: "dim", style: "margin-top:8px", textContent: "Full points at 12 legal spaces for every 10 cars, none at 2. Cars are the ones residents own plus 8 for each shop or restaurant. It is an estimate of how crowded the curb is; it can’t see garages, posted hours or whether a space is free tonight." })] : near ? [...good, ...max, el("p", { className: "dim", style: "margin-top:8px", textContent: `Counted along streets from the edge of the shading: full points inside it and up to the first distance, then fading evenly to none at the second. A block is ${BLOCK} m, about the usual gap between corners near LA’s busy areas.` })] : [...good, ...max, ...slide("ek", v => v === 1 ? "Only the nearest one counts" : `Average over the nearest ${v}, for choice`, 1, 25, () => c.k, v => { c.k = v; })]),
     el("label", { className: "row", style: "margin-top:14px;cursor:pointer;min-height:44px" }, el("input", { type: "checkbox", id: "emust", className: "fix", checked: c.must, onchange: e => { c.must = e.target.checked; store.cat(c); rescore(); } }), el("span", { textContent: c.id === "parking" ? "Must-have: rule out squares with no points" : "Must-have: rule out squares beyond the limit" })),
     ...(c.id === "parking" ? [] : [el("section", {}, el("h2", { textContent: "Add places" }),
       el("label", { className: "f", htmlFor: "find", textContent: "Search 110,000 LA places by name or street" }), el("input", { type: "search", id: "find", placeholder: "e.g. Erewhon, or yoga silver lake", oninput: search, onfocus: loadDirectory }), el("div", { id: "found" }),
@@ -719,8 +729,8 @@ function drawList() {
   $("bulk").replaceChildren(...(f && hit.length && hit.length < all.length ? [el("button", { textContent: `Keep only these ${many.toLocaleString()}`, disabled: hit.length > 3000, onclick: () => swap(`Kept ${many}.`, { base: false, added: hit.map(({ name, lat, lon }) => ({ name, lat, lon })), removed: [] }) }),
       el("button", { textContent: "Remove these", disabled: hit.length > 3000, onclick: () => swap(`Removed ${many}.`, { added: c.added.filter(p => !hit.includes(p)), removed: [...c.removed, ...hit.filter(p => !mine.has(p)).map(key)] }) })]
     : f ? [] : [all.length ? el("button", { textContent: "Empty the list", onclick: () => swap("List emptied.", { base: false, added: [], removed: [] }) }) : null, c.starter && (!c.base || c.removed.length) ? el("button", { textContent: "Restore starter list", onclick: () => swap("Starter list restored.", { base: true, removed: [] }) }) : null].filter(Boolean)));
-  if (group) { const sum = ps => ps.reduce((s, p) => s + (p.count || 1), 0), rows = [...group.values()].sort((a, b) => sum(b) - sum(a));
-    $("elist").replaceChildren(...rows.slice(0, 80).map(ps => row(ps.reduce((a, b) => (b.count || 1) > (a.count || 1) ? b : a), ps[0].count ? `${sum(ps).toLocaleString()} restaurants, bars and shops` : "", "Remove", () => { const own = new Set(ps); swap(`Removed ${ps[0].name}.`, { added: c.added.filter(p => !own.has(p)), removed: [...c.removed, ...ps.filter(p => !mine.has(p)).map(key)] }); })),
+  if (group) { const sum = ps => ps.reduce((s, p) => s + (p.count ?? 1), 0), rows = [...group.values()].sort((a, b) => sum(b) - sum(a));
+    $("elist").replaceChildren(...rows.slice(0, 80).map(ps => row(ps.reduce((a, b) => (b.count || 1) > (a.count || 1) ? b : a), ps.some(p => p.count) ? `${sum(ps).toLocaleString()} restaurants, bars and shops` : "", "Remove", () => { const own = new Set(ps); swap(`Removed ${ps[0].name}.`, { added: c.added.filter(p => !own.has(p)), removed: [...c.removed, ...ps.filter(p => !mine.has(p)).map(key)] }); })),
       ...(rows.length > 80 ? [el("p", { className: "dim", style: "padding:10px 0", textContent: `${rows.length - 80} more. Filter to find one.` })] : rows.length ? [] : [el("p", { className: "dim", style: "padding:10px 0", textContent: f ? "No match in this list." : "Empty. Tick a level or add places above." })])); return; }
   $("elist").replaceChildren(...hit.slice(0, 80).map(p => row(p, p.count > 1 ? `and ${p.count - 1} more on this block` : "", "Remove", () => { const was = { added: c.added, removed: c.removed }; if (mine.has(p)) c.added = c.added.filter(q => q !== p); else c.removed = [...c.removed, key(p)]; changed(c); toast(`Removed ${p.name}.`, () => { Object.assign(c, was); changed(c); }); })),
     ...(hit.length > 80 ? [el("p", { className: "dim", style: "padding:10px 0", textContent: `${(hit.length - 80).toLocaleString()} more. Filter to find one.` })] : hit.length ? [] : [el("p", { className: "dim", style: "padding:10px 0", textContent: f ? "No match in this list." : "Empty. Search or paste places above." })]));
